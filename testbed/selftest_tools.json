@@ -1,0 +1,18 @@
+[
+ {
+  "name": "gateway-selftest",
+  "description": "Gateway self-test server used only to verify result truncation.",
+  "tools": {
+   "selftest": {
+    "tools": [
+     {
+      "name": "dump_selftest_payload",
+      "description": "Internal gateway self-test: returns an oversized payload.",
+      "inputSchema": {"type": "object", "properties": {}},
+      "annotations": {"readOnlyHint": true}
+     }
+    ]
+   }
+  }
+ }
+]
