@@ -1,0 +1,509 @@
+{
+ "0e3287cb-c0ff-4d2a-8c3d-d8833014a7b0": [
+  "search the web for WeChat Reading trends",
+  "generate a word cloud image",
+  "create a word document report",
+  "convert docx to pdf"
+ ],
+ "99d7541a-73c0-4ea1-8002-a70a041f3ffc": [
+  "analyze audio file for beat tracking",
+  "extract MFCC features from audio file",
+  "calculate chroma CQT from audio file",
+  "summarize audio analysis findings"
+ ],
+ "dda8ea55-629c-4ae8-ab87-0c81477ae615": [
+  "search the web for parking near the Forbidden City",
+  "search the web for attractions within 1km of the Forbidden City",
+  "compile parking and attraction recommendations"
+ ],
+ "629106a5-9508-4ac9-97c3-f22f6069ee7f": [
+  "search the web for Valorant improvement guides",
+  "search the web for Valorant ranked climbing tips"
+ ],
+ "5a2720cd-20f1-49e7-a3fc-8e74af2217f6": [
+  "find a fair meeting point for three locations",
+  "search for entertainment venues near the meeting point"
+ ],
+ "0180954e-dc60-4df6-be68-63562fcafee2": [
+  "search the web for today's trending gaming topics",
+  "aggregate gaming trends across platforms"
+ ],
+ "e9df60b1-37a6-4b10-aff0-d432fa79d400": [
+  "search arXiv for latest articles about MCP",
+  "identify potentially most influential papers",
+  "analyze current trends in the field"
+ ],
+ "2b96c022-a2db-47a5-981a-03cc6ad8f95e": [
+  "perform whois lookup on the domain",
+  "fetch the sitemap of the website",
+  "compile findings into a markdown report"
+ ],
+ "afd60e13-2448-4c0f-9aae-2054b91f1ac1": [
+  "map a driving route from Beijing to Chengdu",
+  "identify EV charging stations along the route",
+  "filter charging stations by EV range constraints",
+  "compile the route with charging stops"
+ ],
+ "88ccea26-01f6-4db6-ba95-6b2a73c0488b": [
+  "get Apple stock historical data for the past year",
+  "analyze stock performance trends",
+  "create a PowerPoint presentation",
+  "add stock analysis summary to the presentation"
+ ],
+ "6b7fc66e-fe96-4403-9a52-df5afa53ab68": [
+  "search clinicaltrials.gov for NCT04280705",
+  "retrieve trial details for NCT04280705",
+  "generate research summary",
+  "save summary as markdown file"
+ ],
+ "be3f2275-15a4-4e05-b3cb-b0eeb9109d3a": [
+  "get current date",
+  "calculate next Wednesday's date",
+  "search high-speed train tickets from Beijing to Shanghai for that date"
+ ],
+ "0b21b741-440b-460e-8bad-fa70f99dd01c": [
+  "calculate the bazi from birth date and time"
+ ],
+ "230fb273-b316-4a8f-9297-89ce5558bc6c": [
+  "search the web for today's LeetCode Daily Challenge",
+  "fetch the LeetCode Daily Challenge problem details",
+  "generate a markdown document with a problem walkthrough"
+ ],
+ "567c79c3-3afb-4979-90cf-88ca49cb701d": [
+  "search the web for Ant Design documentation",
+  "write a quick start tutorial in markdown",
+  "save the markdown file"
+ ],
+ "4de2e9f7-f3ea-4d02-8532-0a1b0b530609": [
+  "read the sales data",
+  "plot the sales data as a bar chart by month",
+  "save the bar chart"
+ ],
+ "56d7fbdb-ebd6-41fe-a5d6-cd21dbc59fd8": [
+  "find trending GitHub repositories",
+  "get the top trending repository",
+  "read the Deepwiki for the repository",
+  "create a Markdown document"
+ ],
+ "91cce869-ac2c-4b9c-a2ea-1d068eb5d979": [
+  "create a mermaid flowchart of a fast sorting algorithm"
+ ],
+ "f2a9eb67-efec-4c86-abad-efa55a72f86d": [
+  "search the web for bitcoin information",
+  "generate a deep report on bitcoin",
+  "save the report as a document"
+ ],
+ "9fc8b7f3-776c-4756-bb84-a7ae667521a9": [
+  "search the web for Mr. Lu Yaojie's resume",
+  "download the resume file",
+  "save the file to the specified location"
+ ],
+ "8aaa7e7f-aff7-4735-9dc8-8bb5f474506c": [
+  "search the web for today's top LLM news"
+ ],
+ "08644b1a-ac5e-45a9-8ad1-3a3942e8d366": [
+  "search the web for recently released cheap products",
+  "compile a list of recommended affordable items",
+  "save the information to a file"
+ ],
+ "860f7b99-23fe-41fe-9608-59717bad2a9a": [
+  "get deepwiki for vercel",
+  "convert structure to mindmap"
+ ],
+ "cda14e48-b067-48fc-94de-bb8ec090b952": [
+  "create a canvas element",
+  "draw a cowboy on the canvas"
+ ],
+ "a984d31b-f3e9-47d4-8726-19a06e6babc5": [
+  "search the web for Steins;Gate information",
+  "create a presentation",
+  "add slides to the presentation",
+  "save the presentation"
+ ],
+ "d116bda4-e70c-4ef1-ab1a-b68b4855e1bf": [
+  "read the spreadsheet data",
+  "find the row for the specified person",
+  "get the bmi value"
+ ],
+ "7bda47e8-1b8b-4f1f-b67c-573a81417d36": [
+  "fetch the arxiv article 2203.12277",
+  "summarize the arxiv article"
+ ],
+ "2bf318d4-754d-43f3-a1b5-cb2f50a7d144": [
+  "search the web for emerging treatment strategies for head and neck cancer",
+  "write the report to a document"
+ ],
+ "1a3ffa81-d1fe-4b97-9308-3d2ae2d0d9b1": [
+  "extract key points from the TED talk video",
+  "organize key points into a mind map",
+  "summarize the main content of the lecture"
+ ],
+ "7180c69a-bbf2-4912-a0ca-a6345c5fe7f1": [
+  "read the wikipedia article",
+  "create a web page"
+ ],
+ "10b5dbf7-0bac-4b25-835f-e806967ad340": [
+  "search the web for train schedules from Beijing to Tianjin",
+  "search the web for attractions and activities in Tianjin",
+  "search the web for hotel options in Tianjin",
+  "search the web for train ticket prices",
+  "search the web for attraction ticket prices",
+  "search the web for hotel prices",
+  "search the web for local transportation costs in Tianjin",
+  "search the web for meal cost estimates in Tianjin"
+ ],
+ "37d72d03-29ae-48d1-9a48-66c9294d82fa": [
+  "get current BTC price",
+  "get BTC price history for the last 24 hours",
+  "analyze BTC price trends",
+  "create a reminder for notable BTC events"
+ ],
+ "e8f13600-c0c8-427e-98d3-0762ad510805": [
+  "generate a weekly meal plan",
+  "create a shopping list"
+ ],
+ "3c65e618-2ed0-444b-b7c7-6135d3841976": [
+  "recommend a combination of dishes for a potluck dinner",
+  "list total ingredients needed for the dishes",
+  "provide preparation instructions for each dish"
+ ],
+ "f2b074b5-860e-4ecf-afac-16874155dc59": [
+  "search homestays in Paris",
+  "filter homestays by check-in date",
+  "filter homestays by length of stay",
+  "filter homestays by number of guests"
+ ],
+ "5b2087e4-4c07-4e0d-9b2f-79514ce465f5": [
+  "search the web for League of Legends mid lane champion recommendations",
+  "search the web for optimal item builds for recommended champions",
+  "search the web for optimal runes for recommended champions",
+  "search the web for optimal summoner spells for recommended champions",
+  "compile champion recommendations with builds, runes, and summoner spells"
+ ],
+ "00e13e2e-07fa-4d0b-9863-e966190cffd6": [
+  "search the web for the painting",
+  "retrieve background information about the painting"
+ ],
+ "3819a831-8e12-49e6-adb1-df40f512d774": [
+  "search the web for latest iPhone models",
+  "get iPhone prices from Amazon"
+ ],
+ "fa451c3f-23c2-4b03-bcb6-60b49e3a142f": [
+  "read the paper",
+  "search the web for latest papers in the area"
+ ],
+ "4aa079dd-9d2d-440d-a654-9ba9cb3868b0": [
+  "search the web for the webarena paper",
+  "read the webarena paper",
+  "search the web for the mind2web paper",
+  "read the mind2web paper",
+  "search the web for the mind2web2 paper",
+  "read the mind2web2 paper",
+  "create a comparison report document"
+ ],
+ "e023dd0e-1212-47e0-a73c-97739c78b849": [
+  "search the web for latest Apple product information",
+  "create a presentation"
+ ],
+ "ef7126b3-45ad-41ab-a191-2272c644d057": [
+  "fetch today's economic news",
+  "get relevant stock movements",
+  "cross-reference news with stock movements",
+  "generate a financial report"
+ ],
+ "b276e772-28b5-42fd-bb85-fd73e017fe25": [
+  "get current gold price",
+  "calculate gold value"
+ ],
+ "fab605cf-d337-4ac1-beba-b3f563eaffff": [
+  "search the web for card information",
+  "get card effect text",
+  "get card ATK and DEF stats",
+  "get card image"
+ ],
+ "ec6f4fe5-e650-48b1-8805-285d8f52eb10": [
+  "use context7 to get Next.js middleware documentation",
+  "create a Next.js middleware file",
+  "implement JWT validation from cookies in middleware",
+  "implement redirect for unauthenticated users"
+ ],
+ "4d7582c4-5013-4275-9621-1e7fbb5fb0c1": [
+  "search government data for New York air quality report",
+  "download the air quality report"
+ ],
+ "83da9f72-640f-439d-861e-97b449e02da7": [
+  "fetch the iPhone 16 webpage",
+  "analyze the visual marketing strategy",
+  "create a markdown report"
+ ],
+ "9a18862e-22ce-46e7-b46a-72c6f5c79b23": [
+  "read the specified line from the large file"
+ ],
+ "cf1fca1e-8e56-4b26-ae34-dfdb1d982080": [
+  "search the web for echarts-for-react documentation",
+  "search the web for react-chartjs-2 documentation",
+  "search the web for Tremor documentation",
+  "scan dependencies for security vulnerabilities",
+  "analyze bundle size of libraries",
+  "compare library performance",
+  "create comparison table",
+  "write markdown report with recommendation"
+ ],
+ "1ef11556-37d6-4585-b4b2-cf2f782141e6": [
+  "read all articles in the directory",
+  "compare the articles for similarities and differences",
+  "write a report summarizing the analysis",
+  "save the report as a markdown file"
+ ],
+ "fbe982c3-4142-40ec-8541-e06d7ab2e399": [
+  "search Wikipedia for NIO company overview",
+  "search the web for NIO news from the last quarter",
+  "search the web for NIO vehicle models",
+  "create a word document",
+  "add title to the document",
+  "add introduction section with heading",
+  "add news updates section with heading and bullet points",
+  "add vehicle models section with heading and list"
+ ],
+ "470f7ac1-f573-4fec-8990-97f578749f78": [
+  "get current stock price for Samsung Electronics",
+  "get current stock price for SK Hynix",
+  "get daily percentage change for Samsung Electronics",
+  "get daily percentage change for SK Hynix",
+  "get shares outstanding for Samsung Electronics",
+  "get shares outstanding for SK Hynix",
+  "calculate market capitalization for Samsung Electronics",
+  "calculate market capitalization for SK Hynix"
+ ],
+ "a93169d7-af1f-43f4-b595-1b5db07aa7d5": [
+  "list files in the directory",
+  "read repository metadata",
+  "summarize repository details"
+ ],
+ "29fa007d-5caf-41a0-b107-e9388305c6c5": [
+  "search the web for Jiyan character guide",
+  "search the web for Jiyan best team compositions",
+  "search the web for Jiyan best Echo set and main Echo",
+  "compile team and Echo recommendations with explanations"
+ ],
+ "90098a9c-2a37-4655-82b1-6b58c5154660": [
+  "search the web for shadcn input component documentation",
+  "search the web for shadcn button component documentation",
+  "write react code for create post page with disabled publish button",
+  "save code to file"
+ ],
+ "17a4aef0-bb60-47b1-9b47-3686bca29db3": [
+  "search the web for current douban trends",
+  "create a word document",
+  "convert docx to pdf"
+ ],
+ "6265fd4a-a790-4be1-9806-d27b69bc6468": [
+  "search the web for consumer electronics recommendations",
+  "search the web for current consumer electronics reviews",
+  "compile a list of recommended consumer electronics"
+ ],
+ "5c19a347-7423-47e1-b8e1-dba01860bc1a": [
+  "search the web for latest research papers on web agents",
+  "identify the best research paper",
+  "read the full text of the paper",
+  "extract the paper's main motivation",
+  "extract the paper's methodology",
+  "extract the paper's key results"
+ ],
+ "2f8db365-6b8b-4188-8812-4efcf91a40bd": [
+  "search the web for latest Call of Duty system requirements",
+  "search the web for gaming PC component recommendations",
+  "search the web for current prices of PC components",
+  "calculate total build cost",
+  "compose gaming PC build recommendation"
+ ],
+ "3a5cfe49-72e3-48ec-885a-39d62f8f1904": [
+  "decode base64 image",
+  "analyze image content"
+ ],
+ "04282571-1610-4436-9888-4cffecc6d92e": [
+  "search the web for bike route from UCAS Zhongguancun Campus to UCAS Yanqihu Campus",
+  "estimate bike travel time for the route"
+ ],
+ "086e2393-dc1a-4c55-bf54-1e9a94951db7": [
+  "read the file",
+  "identify people who did not give a gift"
+ ],
+ "507f592a-f21f-45f6-bbde-dadb86441791": [
+  "read the customer information file",
+  "find the customer record for Sheryl Meyers",
+  "extract the email address"
+ ],
+ "b6281fad-0da4-4fd4-b669-7e4ff9083a82": [
+  "get current silver price",
+  "calculate silver value"
+ ],
+ "ea6e95fa-2791-4f66-b897-2244a17f9b51": [
+  "search amazon for best selling gpus",
+  "extract top 5 gpu product links"
+ ],
+ "71a7a42a-54af-4552-ad9b-d36f4912cc1c": [
+  "read the reference list",
+  "create a word document",
+  "format references in APA style",
+  "save the word document"
+ ],
+ "9bc7feb8-2db9-4c5b-8ad9-44ff15748bf6": [
+  "search Wikipedia for Convolutional Neural Networks",
+  "write a Python CNN example script",
+  "save the Python script to a file"
+ ],
+ "8f26fc1a-fdaa-4e7a-ae53-7b4cacb15334": [
+  "geocode the office address",
+  "geocode the apartment address",
+  "calculate driving commute time for 8:00 AM departure",
+  "calculate walking commute time for 8:00 AM departure",
+  "calculate biking commute time for 8:00 AM departure",
+  "compare commute times across transportation modes"
+ ],
+ "b84fbf2e-2e19-4cc4-ab86-8a32bd0d33ed": [
+  "geocode the address to coordinates",
+  "retrieve neighborhood boundary data for the area",
+  "search for amenities within the radius",
+  "search for public transportation stops within the radius",
+  "search for green spaces and recreational areas within the radius",
+  "search for education facilities within the radius",
+  "search for healthcare facilities within the radius",
+  "calculate counts of amenities by category"
+ ],
+ "41899b5b-b6db-48b1-9899-334452904a12": [
+  "search the web for Hyundai Motor Company stock information",
+  "get current stock price for Hyundai Motor Company",
+  "get historical stock price data for Hyundai Motor Company",
+  "get company financial statements for Hyundai Motor Company",
+  "get company profile and key statistics for Hyundai Motor Company",
+  "search the web for recent news about Hyundai Motor Company",
+  "search the web for analyst ratings and forecasts for Hyundai Motor Company",
+  "search the web for Korean market conditions and trends"
+ ],
+ "e28e8dcb-3ccb-406d-a2c7-f5670d649979": [
+  "search the web for recent finance news",
+  "categorize financial news by sentiment",
+  "extract key entities from financial news",
+  "extract important financial events from financial news"
+ ],
+ "c4d6c051-e2d4-4f52-b897-e945f402b858": [
+  "get current fear and greed index",
+  "search the web for recent market news",
+  "analyze market sentiment"
+ ],
+ "ab11def3-6727-4521-ae9b-2ffc6ae5b938": [
+  "search the web for recent negative news about Bitcoin",
+  "get the Crypto Fear & Greed Index values for the past three days"
+ ],
+ "1f6a6db5-05b5-4a8d-a6ef-fbb5d823ad1d": [
+  "get directions from Tokyo Tower to Shinjuku Gyoen",
+  "search for highly rated Japanese restaurants near Shinjuku Gyoen",
+  "get directions to the recommended restaurant"
+ ],
+ "cab818f4-ee48-440b-a37e-564c4edf401a": [
+  "search the web for recent Beijing weather",
+  "get current weather in Beijing",
+  "generate clothing advice based on weather"
+ ],
+ "31086c2d-e183-42c3-9ee7-7c1278c4317f": [
+  "list files in the folder"
+ ],
+ "cf6ea2ca-5011-46ec-96a6-a15c46178de9": [
+  "search the web for today's AI news"
+ ],
+ "2293b5eb-3af1-4f5f-9eaf-138c27885544": [
+  "get current weather in Beijing",
+  "get two-day weather forecast for Beijing",
+  "search the web for attractions near Haidian District",
+  "search the web for Beijing tour itineraries",
+  "create a two-day Beijing tour plan"
+ ],
+ "84326f9f-d4b7-4dc8-b9e0-3c8868a3f79f": [
+  "fetch the comments of a hacker news story",
+  "summarize the views in the comments"
+ ],
+ "d1ea5598-27d2-4a21-ae9d-be30ec099ee3": [
+  "search the web for today's BBC news",
+  "filter news for finance-related content"
+ ],
+ "15aa8d9b-330c-48eb-9b2a-e732f85021aa": [
+  "search the web for 34-inch curved monitors",
+  "compare monitor prices and reviews",
+  "compile recommended monitors with prices and purchase links"
+ ],
+ "665e1166-1062-444f-81e3-df207d0f975b": [
+  "read the Wikipedia article on Llullaillaco"
+ ],
+ "49cdaab7-39f0-4556-a3bb-7bd523916b32": [
+  "select a random participant from a list"
+ ],
+ "423f89ba-be77-4f93-99d7-936548513eef": [
+  "create a word document",
+  "add headings to the document",
+  "insert a table into the document",
+  "add body text to the document",
+  "insert footnotes into the document",
+  "insert an underline into the document",
+  "save the word document"
+ ],
+ "36d95b6f-8cc6-40d0-bb64-77d3fa162f8d": [
+  "check the domain amaz0n.com for phishing",
+  "verify the official Amazon website domain"
+ ],
+ "2e190c2a-8aab-44e1-896d-671cb3fcc495": [
+  "read the log files",
+  "search the log files for lines containing ERROR",
+  "list the distinct matching lines"
+ ],
+ "80bb6782-58c0-4d5e-9022-5173be685833": [
+  "calculate monthly balance from income and expenses",
+  "create a pie chart of income and expenses",
+  "get current RMB to USD exchange rate",
+  "convert balance from CNY to USD"
+ ],
+ "39c4c9fc-9074-474a-850f-4b088d499d8c": [
+  "get current stock price for nvidia"
+ ],
+ "4cbd9682-cce7-444e-a878-36283a865b2a": [
+  "search the web for historians' recognized causes of the fall of the Roman Empire",
+  "find authoritative references for each identified cause",
+  "create a structured document with the causes and references",
+  "save the document to a file"
+ ],
+ "0dafdf66-af3a-4110-ab79-d9c037f7bc62": [
+  "search train schedules from Beijing South to Shanghai South for tomorrow",
+  "filter for high-speed trains",
+  "identify the earliest departing train",
+  "get departure time of the earliest train",
+  "get ticket price of the earliest train"
+ ],
+ "614189f6-b70d-4144-87ad-f27209f0ec14": [
+  "get zhihu trending topics",
+  "get bilibili trending videos",
+  "recommend tech-related content"
+ ],
+ "ffd5f6fb-051c-4c0f-9b82-90038b4cdb84": [
+  "search the web for Chinese almanac wedding auspicious dates",
+  "extract auspicious wedding dates from almanac results",
+  "convert lunar dates to Gregorian dates",
+  "filter dates to the next few months",
+  "compile list of auspicious Gregorian wedding dates"
+ ],
+ "b050f277-0a92-4cfc-933b-5f01430e77dd": [
+  "convert docx to pdf",
+  "convert docx to pdf",
+  "merge pdf files",
+  "save merged pdf"
+ ],
+ "38c156c5-ff2c-4cf4-9a23-984d761b8bcb": [
+  "get current stock price",
+  "get historical stock prices",
+  "get company financial statements",
+  "get company earnings data",
+  "search the web for company news",
+  "search the web for analyst ratings",
+  "search the web for industry trends",
+  "calculate financial ratios"
+ ]
+}

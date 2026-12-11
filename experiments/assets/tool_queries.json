@@ -1,0 +1,2627 @@
+{
+ "0": [
+  "What's the latest price of Apple stock right now?",
+  "Can you tell me how much Tesla shares are trading for at the moment?",
+  "I'd like to know the current market value of Microsoft's stock."
+ ],
+ "1": [
+  "What was Apple's stock price on March 15, 2024?",
+  "Tell me the closing price of TSLA on 2023-11-02.",
+  "How much did Microsoft shares cost on January 5th, 2022?"
+ ],
+ "2": [
+  "What was the price of Apple stock each day last week?",
+  "Show me Tesla's daily closing prices from January through March.",
+  "I need Microsoft's share price history for the past month."
+ ],
+ "3": [
+  "Show me how Apple's stock has performed over the past six months.",
+  "I need the daily closing prices for TSLA from January through March.",
+  "Pull up the price history for Microsoft shares over the last year."
+ ],
+ "4": [
+  "What dividend payments has Apple made recently?",
+  "Show me the dividend history for Microsoft stock.",
+  "List the dividends distributed by Johnson & Johnson over the past year."
+ ],
+ "5": [
+  "What was Apple's revenue and net income last quarter?",
+  "Show me the earnings breakdown for Tesla's most recent fiscal year.",
+  "I need to see Microsoft's profit and loss figures for the past year."
+ ],
+ "6": [
+  "What's the cash flow situation for Apple over the last few years?",
+  "Pull up the operating and investing cash flows for Tesla.",
+  "I need to see Microsoft's cash flow statement."
+ ],
+ "7": [
+  "When does Apple report its next quarterly results?",
+  "I need to know the upcoming earnings announcement date for Tesla.",
+  "Can you tell me when Microsoft's next earnings call is scheduled?"
+ ],
+ "8": [
+  "What's the latest news on Tesla?",
+  "Show me recent headlines for Apple stock.",
+  "Can you pull up news articles about Microsoft?"
+ ],
+ "9": [
+  "What do analysts think about buying Tesla stock right now?",
+  "Show me the latest analyst ratings for Apple.",
+  "Can you pull up Wall Street's recommendations on NVDA?"
+ ],
+ "10": [
+  "What versions of express have been published to the npm registry?",
+  "List every release of lodash that exists on npm.",
+  "Can you show me the full version history for the react package?"
+ ],
+ "11": [
+  "What's the newest release of express and what changed in it?",
+  "Can you check the most recent version of lodash along with its release notes?",
+  "Tell me the current latest version of react and show me its changelog."
+ ],
+ "12": [
+  "What libraries does the express package depend on?",
+  "Show me the dev dependencies listed for react.",
+  "List the packages required by lodash and its development tooling."
+ ],
+ "13": [
+  "Does this package ship with TypeScript definitions, and which version are they at?",
+  "Check whether the library includes built-in type declarations and what release they correspond to.",
+  "I need to know if there are typings available for this dependency and their current version."
+ ],
+ "14": [
+  "How large is the express package when you include all its dependencies?",
+  "Can you tell me the bundle size and dependency footprint of lodash?",
+  "I want to know how much disk space installing react will take with its dependencies."
+ ],
+ "15": [
+  "Are there any security issues reported for the lodash package?",
+  "Scan my project's dependencies for known CVEs.",
+  "Check if express has any published vulnerabilities."
+ ],
+ "16": [
+  "Show me how many times React has been downloaded over the past month.",
+  "Which package is more popular right now, axios or fetch?",
+  "Give me the download statistics for Express this year."
+ ],
+ "17": [
+  "How do React, Vue, and Svelte stack up against each other in terms of popularity and maintenance?",
+  "Give me a side-by-side breakdown of express, fastify, and koa so I can pick the best framework.",
+  "Which of these three date libraries has better download counts and fewer open issues?"
+ ],
+ "18": [
+  "Who are the current maintainers of the express package?",
+  "List the people responsible for maintaining lodash.",
+  "Show me the maintainer details for the npm package axios."
+ ],
+ "19": [
+  "How healthy is the express package overall?",
+  "Give me a quick quality and popularity rating for lodash.",
+  "Check how well-maintained and widely used the axios library is."
+ ],
+ "20": [
+  "Show me the documentation for the express package.",
+  "What does the README say for lodash?",
+  "Pull up the readme file for axios from npm."
+ ],
+ "21": [
+  "Find some npm packages related to express middleware.",
+  "Can you look up popular libraries for handling dates in JavaScript?",
+  "I need a list of Node packages for image processing."
+ ],
+ "22": [
+  "Can you verify that the licenses of these dependencies won't conflict with each other?",
+  "I need to know if I can legally bundle all these libraries together in my project.",
+  "Check whether the licensing terms across my selected packages are mutually compatible."
+ ],
+ "23": [
+  "How many GitHub stars does the express package have?",
+  "Show me the repository stats for lodash on npm.",
+  "What are the repo details and popularity metrics for react?"
+ ],
+ "24": [
+  "Is the lodash package still maintained or has it been marked as outdated?",
+  "Check whether request and express have any deprecation warnings on npm.",
+  "Tell me if any of my dependencies like moment are no longer supported."
+ ],
+ "25": [
+  "What changed in the latest releases of express?",
+  "Show me the release history for lodash over the past year.",
+  "Can you summarize recent version updates and breaking changes for React?"
+ ],
+ "26": [
+  "What are some other packages that do the same thing as Express?",
+  "Suggest replacements for the request library since it's deprecated.",
+  "I want to switch away from Moment.js—what similar libraries could I use instead?"
+ ],
+ "27": [
+  "Check how well the express package scores on quality metrics.",
+  "Give me a quality assessment of the latest version of lodash.",
+  "Evaluate the overall health and quality of the axios npm package."
+ ],
+ "28": [
+  "Check how actively maintained the express package is.",
+  "Give me a maintenance health report for lodash.",
+  "Is the axios library still being kept up to date?"
+ ],
+ "29": [
+  "Show me every icon available in the Hugeicons collection.",
+  "What icons can I use from Hugeicons?",
+  "Give me the full catalog of Hugeicons symbols."
+ ],
+ "30": [
+  "Find me a few icons for a dashboard, like a house, a bell, and a gear.",
+  "I need some icon options related to shopping carts and credit cards.",
+  "Can you look up icons tagged with weather, sun, and cloud for my app?"
+ ],
+ "31": [
+  "How do I use Hugeicons on my platform?",
+  "Show me the setup instructions for Hugeicons for my specific framework.",
+  "What are the usage guidelines for Hugeicons depending on the platform I'm on?"
+ ],
+ "32": [
+  "Show me the top Master-tier players who main Yasuo right now.",
+  "Who are the highest-ranked Lee Sin one-tricks I could learn from?",
+  "List the best performing Riven players in high elo so I can study their matches."
+ ],
+ "33": [
+  "What runes and items should I run on Ahri in the current patch?",
+  "How do I level up Jinx's abilities for the best win rate?",
+  "Who counters Yasuo the hardest right now?"
+ ],
+ "34": [
+  "What are the current stats and performance metrics for Jinx?",
+  "Show me the latest meta data and win rate for the champion Yasuo.",
+  "Can you pull up statistics and performance numbers for Ahri in the current patch?"
+ ],
+ "35": [
+  "Which champion skins are discounted right now?",
+  "Show me the skin deals currently available in League of Legends.",
+  "Are there any skins on sale at the moment?"
+ ],
+ "36": [
+  "What's my current rank and win rate in League of Legends?",
+  "Can you pull up the recent match history for the player Faker?",
+  "Look up this summoner's stats and tell me how they've been performing lately."
+ ],
+ "37": [
+  "Which champions are strongest in the jungle right now?",
+  "Show me the win rates and ban rates for mid lane picks this patch.",
+  "Who are the top-tier supports I should recommend to a new player?"
+ ],
+ "38": [
+  "Can you pull up Faker's last few games and tell me how he's been performing?",
+  "I keep losing ranked games as a jungler—could you look at my recent matches and give me some tips?",
+  "What have the last 10 games looked like for the summoner Hide on bush?"
+ ],
+ "39": [
+  "Refresh my OP.GG profile with the latest Riot data before pulling my match history.",
+  "Update my summoner info on OP.GG so the stats I look up next are current.",
+  "Sync my account's data through Riot so I can check my recent ranked results."
+ ],
+ "40": [
+  "Show me the best champions in Brawl right now.",
+  "Which champs are top tier in the brawl meta?",
+  "Give me the current brawl mode champion rankings."
+ ],
+ "41": [
+  "What LoL matches are coming up next?",
+  "Show me the upcoming League of Legends esports schedule.",
+  "When are the next professional LoL games being played?"
+ ],
+ "42": [
+  "What's the current team ranking in the LCK?",
+  "Show me the standings table for the LEC this split.",
+  "Where do the teams sit in the League of Legends LPL right now?"
+ ],
+ "43": [
+  "What are the strongest TFT comps in the current patch?",
+  "Show me the top meta decks for Teamfight Tactics right now.",
+  "Which TFT team compositions should I be playing this meta?"
+ ],
+ "44": [
+  "What items combine to make a Guinsoo's Rageblade in TFT?",
+  "Show me the recipe for building Infinity Edge this patch.",
+  "Which components do I need to craft a Warmog's Armor?"
+ ],
+ "45": [
+  "What items should I build on Ahri in TFT right now?",
+  "Show me the best item build for a TFT champion.",
+  "Which items work best on my TFT carry this patch?"
+ ],
+ "46": [
+  "Which TFT champions should I put this item on?",
+  "Find me the best champions in TFT to equip with this item.",
+  "What are good champion choices in TFT for this particular item?"
+ ],
+ "47": [
+  "Give me a quick breakdown of how this TFT champion tends to be played.",
+  "What's the usual playstyle for this unit in Teamfight Tactics?",
+  "Describe the typical strategy and role of this TFT champion on the board."
+ ],
+ "48": [
+  "What are the best Valorant maps in the current meta?",
+  "Show me the latest map statistics for competitive Valorant.",
+  "Which maps are performing well in Valorant right now?"
+ ],
+ "49": [
+  "Who are the strongest Valorant agents in the current patch?",
+  "Show me the top-performing characters for this season's meta.",
+  "Which Valorant heroes have the best win rates right now?"
+ ],
+ "50": [
+  "Show me the top Valorant players in North America right now.",
+  "Who's leading the ranked ladder in Europe for Valorant?",
+  "Pull up the current Valorant rankings for the Asia-Pacific region."
+ ],
+ "51": [
+  "What agents are commonly picked on Ascent in Valorant?",
+  "Show me the typical team composition for Lotus.",
+  "Which Valorant agents see the most play on Bind?"
+ ],
+ "52": [
+  "Show me the win rates for all Valorant agents on the Ascent map.",
+  "Which characters are performing best in Valorant right now?",
+  "Give me pick rate stats for Valorant agents on Bind."
+ ],
+ "53": [
+  "Show me the recent Valorant matches for a player with the game name and tag line I provide.",
+  "Can you pull up the latest game results for this Valorant account?",
+  "I'd like to see the match record for a specific Valorant player using their name and tag."
+ ],
+ "54": [
+  "Pull the text from the first three pages of the quarterly report at /reports/q3.pdf.",
+  "Can you grab the title and author details from the PDF at https://example.com/whitepaper.pdf?",
+  "Extract pages 5 through 8 from both contract files and summarize what they say."
+ ],
+ "55": [
+  "Show me every recipe you have available.",
+  "List all the dishes in your cookbook.",
+  "What's the complete collection of recipes you can offer?"
+ ],
+ "56": [
+  "Show me some dessert recipes I can make tonight.",
+  "What breakfast dishes do you have available?",
+  "List a few soup ideas for dinner."
+ ],
+ "57": [
+  "I'm cooking for four people this week and need a meal plan that avoids peanuts and shellfish.",
+  "Can you put together seven days of dinners for two, skipping anything with dairy?",
+  "Please suggest a weekly menu and grocery list for my family of three, but I can't eat eggs."
+ ],
+ "58": [
+  "We're a family of four and can't decide what to make for dinner tonight—any ideas?",
+  "I have three friends coming over and need a meal plan suggestion.",
+  "Help me figure out a good spread of dishes for two people this evening."
+ ],
+ "59": [
+  "Can you pull up the full recipe for Kung Pao Chicken, including all the ingredients and cooking steps?",
+  "I want to see the complete details for recipe ID 42.",
+  "Show me everything I need to know to make Mapo Tofu from scratch."
+ ],
+ "60": [
+  "Find recent PubMed articles about BRAF mutations in melanoma.",
+  "Are there active clinical trials studying KRAS inhibitors for lung cancer?",
+  "Look up genetic variant information for BRCA1 pathogenic mutations."
+ ],
+ "61": [
+  "Pull up the full details for PubMed article 35271234.",
+  "I need the complete record for clinical trial NCT04280705.",
+  "Show me everything available on the variant rs121913254."
+ ],
+ "62": [
+  "Compare the reported efficacy of semaglutide versus tirzepatide for weight loss across recent clinical trials.",
+  "Help me figure out whether variants in BRCA2 are linked to pancreatic cancer risk and what the evidence says.",
+  "I want to understand the current treatment landscape for KRAS-mutant lung cancer and how the options stack up."
+ ],
+ "63": [
+  "Find recent papers about BRAF mutations in melanoma.",
+  "What does the literature say about metformin and cancer risk?",
+  "Show me preprints on CRISPR gene editing in sickle cell disease."
+ ],
+ "64": [
+  "Pull up the complete abstract and any available full text for PMID 31452104.",
+  "I need the detailed contents of the paper with DOI 10.1101/2020.03.24.20042937.",
+  "Show me everything available for PMC article PMC7098103, including its abstract and full text."
+ ],
+ "65": [
+  "Find recruiting clinical trials for type 2 diabetes in Boston.",
+  "Are there any phase 3 studies testing new treatments for Alzheimer's disease?",
+  "Show me clinical trials near latitude 40.71 and longitude -74.01 within 50 miles."
+ ],
+ "66": [
+  "Pull up everything you have on clinical trial NCT04280705.",
+  "I need the full record for the study with NCT ID NCT03456789, including locations and outcomes.",
+  "Can you retrieve all available details for that clinical trial by its NCT number?"
+ ],
+ "67": [
+  "What are the eligibility requirements and study phase for the clinical trial identified by NCT04567890?",
+  "Can you pull up the official title, sponsor, and primary completion date for that trial?",
+  "I need the study design details and brief summary for this clinical trial."
+ ],
+ "68": [
+  "Find the published papers and background literature linked to this clinical trial.",
+  "What publications are associated with the trial with this NCT number?",
+  "List the PubMed-referenced articles connected to this study."
+ ],
+ "69": [
+  "What were the primary and secondary endpoints for the Phase 3 diabetes trial NCT04567890?",
+  "Show me the reported adverse events and results data for the completed lung cancer study.",
+  "I need the outcome measures and any posted findings from that finished heart failure clinical trial."
+ ],
+ "70": [
+  "Where is the study site for the diabetes trial NCT04567890 located?",
+  "Can you give me the addresses and contact info for the hospitals running the lung cancer study?",
+  "I want to know which clinics are recruiting participants and who the principal investigators are for that trial."
+ ],
+ "71": [
+  "What's the clinical significance and population frequency of the BRCA1 variant rs80357906?",
+  "Look up the gnomAD allele frequency and ClinVar classification for the EGFR mutation rs121434568.",
+  "Find functional predictions and gene consequences for the variant rs113488022."
+ ],
+ "72": [
+  "What clinical significance and population frequencies are reported for rs113488022?",
+  "Can you pull up the gene location, functional predictions, and ClinVar data for NM_004333.4:c.1799T>A?",
+  "I need comprehensive annotation details for the variant chr7:g.140753336A>T, including conservation scores and TCGA cancer data."
+ ],
+ "73": [
+  "How would the rs123456 variant change RNA-seq expression of the BRCA1 gene?",
+  "Predict the impact of a specific SNP on chromatin accessibility and splicing in this genomic region.",
+  "Can you forecast how this mutation alters promoter activity and gene regulation nearby?"
+ ],
+ "74": [
+  "Find recent news articles about the impact of artificial intelligence on healthcare.",
+  "Look up what people are saying online about the new electric vehicle models released this year.",
+  "Search the web for tutorials and guides on learning Python for beginners."
+ ],
+ "75": [
+  "Find Yu-Gi-Oh cards whose names contain \"Blue-Eyes\".",
+  "Which cards mention \"banish\" in their effect text?",
+  "Look up any Yu-Gi-Oh card related to Dark Magician."
+ ],
+ "76": [
+  "帮我查一下编号为89631139的游戏王卡牌的具体信息。",
+  "我想了解ID 46986414这张游戏王卡的详细资料。",
+  "请根据卡牌ID 12345678告诉我这张游戏王卡的效果和属性。"
+ ],
+ "77": [
+  "Show me the artwork for card ID 89631139.",
+  "Can you pull up the picture of the Yu-Gi-Oh card with ID 46986414?",
+  "I'd like to see what card 74677422 looks like."
+ ],
+ "78": [
+  "What does the error message in this screenshot say?",
+  "Can you describe what's shown in the picture at /home/user/diagram.png?",
+  "Pull out any text visible in the scanned document on my desktop."
+ ],
+ "79": [
+  "What does the chart on this page show: https://example.com/report.png?",
+  "Can you read the text in the diagram at https://example.com/diagram.jpg for me?",
+  "Take a look at the screenshot hosted at https://example.com/screenshot.png and tell me what's in it."
+ ],
+ "80": [
+  "Please pull out and examine the picture I just copied to my clipboard as a base64 string.",
+  "Can you decode this encoded image blob and tell me what's in it?",
+  "I have a screenshot embedded in my app as base64 data—analyze it for me."
+ ],
+ "81": [
+  "What's hot on 36Kr right now in startups and tech?",
+  "Show me the latest trending business and investment news from 36Kr.",
+  "Catch me up on today's top 36Kr stories about emerging industries and funding."
+ ],
+ "82": [
+  "What's the latest Apple news from 9to5Mac today?",
+  "Show me recent English articles about new iOS updates and Mac hardware.",
+  "Can you pull up the newest Apple product launch coverage from 9to5Mac?"
+ ],
+ "83": [
+  "What's the latest headlines from the BBC right now?",
+  "Can you pull up recent BBC coverage on global politics and business?",
+  "I'd like to catch up on today's news from the UK and around the world via BBC."
+ ],
+ "84": [
+  "What are the hottest videos on Bilibili right now?",
+  "Show me the current top trending clips across Bilibili's popular sections.",
+  "I want to see what's popular in Bilibili's animation and gaming rankings today."
+ ],
+ "85": [
+  "What are the hottest books and movies on Douban right now?",
+  "Show me the current trending TV shows and variety programs with their ratings.",
+  "I want to see today's most popular titles on Douban along with their scores."
+ ],
+ "86": [
+  "What's currently blowing up on Douyin's hot search list?",
+  "Show me the top trending topics and viral moments on Douyin right now.",
+  "I want to see what social and entertainment topics are popular on Douyin today."
+ ],
+ "87": [
+  "Find me the latest in-depth game reviews and gaming culture pieces from Gcores.",
+  "What's new on Gcores regarding game development and gaming merchandise?",
+  "Pull up recent Gcores articles about video game reviews and player community content."
+ ],
+ "88": [
+  "What's the latest tech news from ifanr?",
+  "Show me recent gadget and internet updates from 爱范儿.",
+  "Catch me up on the newest tech product buzz from ifanr."
+ ],
+ "89": [
+  "What's the latest on InfoQ about cloud architecture and AI trends?",
+  "Pull up recent enterprise software development news from InfoQ for me.",
+  "Show me fresh developer updates covering architecture design and cloud computing."
+ ],
+ "90": [
+  "Show me the top trending articles on Juejin right now.",
+  "What are the most popular Chinese tech articles today covering frontend and AI?",
+  "Pull up the current Juejin article leaderboard for me."
+ ],
+ "91": [
+  "网易新闻上现在最热门的新闻有哪些？",
+  "帮我看看今天网易新闻的热点榜单。",
+  "最近有什么时政和社会方面的热点新闻吗？"
+ ],
+ "92": [
+  "What's the latest from the New York Times on global politics and the economy?",
+  "Pull up some recent NYT articles covering science and technology developments.",
+  "I'd like to read current New York Times coverage of international affairs and cultural commentary."
+ ],
+ "93": [
+  "What are the trending deals and product recommendations on SMZDM right now?",
+  "Show me the current hot shopping guides and coupon offers from 什么值得买.",
+  "I want to see popular Chinese consumer reviews and money-saving tips from SMZDM today."
+ ],
+ "94": [
+  "帮我看看少数派上现在最火的文章有哪些",
+  "查一下少数派热榜最近有什么值得读的科技生活内容",
+  "我想了解少数派当前排名靠前的热门帖子"
+ ],
+ "95": [
+  "What's currently trending on Tencent News?",
+  "Show me the hottest Chinese news stories right now.",
+  "Give me a rundown of today's top headlines from Tencent's news portal."
+ ],
+ "96": [
+  "What's currently trending on The Paper's news site?",
+  "Show me the latest hot topics from Pengpai News.",
+  "Can you pull up today's top stories and trending reports from The Paper?"
+ ],
+ "97": [
+  "What's the latest tech news from The Verge right now?",
+  "Pull up recent gadget reviews and internet trend stories from The Verge.",
+  "Show me English tech coverage about major tech companies from The Verge."
+ ],
+ "98": [
+  "What's currently trending on Toutiao right now?",
+  "Show me today's top Chinese news headlines from Toutiao's hot list.",
+  "Catch me up on the hottest topics people are discussing on Toutiao today."
+ ],
+ "99": [
+  "What's currently blowing up on Weibo's hot search list?",
+  "Show me the latest trending topics and celebrity news from Weibo.",
+  "I want to see the real-time hottest Chinese discussions on social media right now."
+ ],
+ "100": [
+  "What are the top trending novels on WeChat Reading right now?",
+  "Show me the current bestseller rankings for books on WeChat Reading.",
+  "I'd like to see the reading data and rankings for new book recommendations on WeChat Reading."
+ ],
+ "101": [
+  "What's buzzing on Zhihu right now?",
+  "Show me the current hot topics and discussions from the Chinese Q&A platform Zhihu.",
+  "Give me a rundown of today's trending questions on Zhihu."
+ ],
+ "102": [
+  "Find the latitude and longitude of the Eiffel Tower.",
+  "What are the coordinates for 1600 Pennsylvania Avenue NW, Washington, DC?",
+  "I need the map position of Golden Gate Park in San Francisco."
+ ],
+ "103": [
+  "What's the street address for the coordinates 40.7128, -74.0060?",
+  "Can you tell me what's located at latitude 51.5074 and longitude -0.1278?",
+  "I have GPS points 35.6762, 139.6503 — what place is that?"
+ ],
+ "104": [
+  "What restaurants and cafes are within walking distance of my hotel at 40.7128, -74.0060?",
+  "Are there any pharmacies or hospitals close to the coordinates 51.5074, -0.1278?",
+  "List the parks, banks, and supermarkets around this location within a 500-meter radius."
+ ],
+ "105": [
+  "How long will it take to drive from 40.7128, -74.0060 to 34.0522, -118.2437?",
+  "Give me turn-by-turn walking directions from my hotel at 51.5074, -0.1278 to the museum at 51.5194, -0.1270.",
+  "What's the best cycling route between 48.8566, 2.3522 and 48.8606, 2.3376?"
+ ],
+ "106": [
+  "Find all the cafes within the downtown area bounded by 40.70 to 40.75 latitude and -74.02 to -73.95 longitude.",
+  "List every school located in the rectangle from 51.48 to 51.52 north and -0.15 to -0.10 west.",
+  "Show me the parks inside the region spanning latitudes 35.65 to 35.70 and longitudes 139.68 to 139.75."
+ ],
+ "107": [
+  "We're all coming from different parts of the city—can you figure out a fair central spot for us to meet up?",
+  "I need to find a convenient location and nearby venue where my colleagues and I can gather, given our separate starting points.",
+  "Help me pick a midpoint and suggest a good place for our group to get together since we're scattered across town."
+ ],
+ "108": [
+  "Give me a full rundown of everything around 40.7128, -74.0060 within a kilometer, including shops, schools, and parks.",
+  "What amenities and points of interest exist near latitude 51.5074 and longitude -0.1278 in a 750-meter range?",
+  "Profile the neighborhood around 35.6762, 139.6503 so I can compare its features and services with other districts."
+ ],
+ "109": [
+  "Are there any elementary schools within walking distance of 40.7128, -74.0060?",
+  "I'm considering buying a house at 34.0522, -118.2437 and want to know what colleges or universities are nearby.",
+  "List the high schools located within a kilometer of these coordinates: 51.5074, -0.1278."
+ ],
+ "110": [
+  "How long would my daily trip take if I lived at 40.7128, -74.0060 and worked at 40.7580, -73.9855?",
+  "Compare driving versus public transit options for getting from my apartment to the office at these coordinates.",
+  "I'm considering a house at 34.0522, -118.2437 — what would the commute to my job at 34.0195, -118.4912 look like across different modes?"
+ ],
+ "111": [
+  "Find EV charging stations within 3 km of my hotel at 37.7749, -122.4194.",
+  "Are there any fast chargers supporting CCS near Golden Gate Park that I could use?",
+  "I'm driving through downtown Seattle and need to locate charging points for my Tesla within a 10-minute drive."
+ ],
+ "112": [
+  "How livable is the area around 40.7128, -74.0060?",
+  "Compare the amenities and transit access of the neighborhood at these coordinates before I decide to move there.",
+  "Give me a rundown of green spaces, services, and transportation near latitude 34.05 and longitude -118.24."
+ ],
+ "113": [
+  "Find me a parking garage within walking distance of these coordinates: 40.7128, -74.0060.",
+  "Are there any parking lots near 51.5074, -0.1278 that I could use for the afternoon?",
+  "I'm driving to 34.0522, -118.2437 and need to know what street parking is available within a kilometer."
+ ],
+ "114": [
+  "Help me map out a step-by-step plan for migrating our monolith to microservices, knowing we'll probably need to adjust along the way.",
+  "I need to reason through this tricky debugging session where each clue might change my assumptions about the root cause.",
+  "Walk me through designing a multi-stage onboarding flow where later decisions depend on what we learn from earlier ones."
+ ],
+ "115": [
+  "Please calculate the BaZi chart for someone born on March 15, 1990 at 8:30 AM, male.",
+  "I need the Four Pillars of Destiny for a woman born on the lunar date of the fifth day of the eighth month in 1985.",
+  "Can you derive the eight characters for a person born at noon on July 4, 2000, female?"
+ ],
+ "116": [
+  "Convert the BaZi 戊寅年己未月戊寅日己未时 into its corresponding Gregorian date and time.",
+  "What calendar dates and clock times match the four pillars 甲子 乙丑 丙寅 丁卯?",
+  "Give me the Western calendar timestamps for the birth chart with pillars 庚午年辛巳月壬申日癸卯时."
+ ],
+ "117": [
+  "What does the Chinese almanac say about today's auspicious activities?",
+  "Please check the lunar calendar details for December 25, 2025.",
+  "I want to know the lucky directions and suitable undertakings for this coming Saturday according to the traditional calendar."
+ ],
+ "118": [
+  "I was born on the 15th day of the 8th lunar month in 1990, and I'm female—can you work out my BaZi chart?",
+  "Please calculate the four pillars for a male born on the 3rd day of the 12th lunar month, 1985.",
+  "My friend is a woman born on the 20th of the 6th lunar month in 1992; what does her Chinese astrology birth chart look like?"
+ ],
+ "119": [
+  "Please calculate the BaZi chart for someone born on March 15, 1990 at 8:30 AM, male.",
+  "I need the four pillars of destiny for a woman born on July 4, 1985 at 11:45 PM.",
+  "Can you derive the Chinese astrology birth chart from the Gregorian date and time of birth, December 22, 2000 at 6:00 AM, for a female?"
+ ],
+ "120": [
+  "What's the newest stable version of the Spring Boot starter available?",
+  "Can you check the most recent non-prerelease build of Guava for me?",
+  "Tell me the current release version of the Jackson databind library."
+ ],
+ "121": [
+  "Is version 2.12.3 of org.springframework:spring-core actually published in Maven Central?",
+  "Can you verify whether com.google.guava:guava 33.0.0-jre is available as a dependency?",
+  "Tell me if the 1.18.30 release of org.projectlombok:lombok exists in the repository."
+ ],
+ "122": [
+  "What are the newest releases available for the Spring Boot starter parent?",
+  "Show me the most recently published versions of the Jackson databind library.",
+  "Which versions of Guava have been updated lately, starting with the latest?"
+ ],
+ "123": [
+  "What departments does the Met Museum have?",
+  "Show me all the curatorial divisions at the Metropolitan Museum of Art.",
+  "Can you give me a rundown of every department the Met organizes its collection into?"
+ ],
+ "124": [
+  "Find me some artworks in the Met's collection that have images available.",
+  "Are there any pieces at the Metropolitan Museum of Art with 'sunflowers' in the title?",
+  "I'd like to look up objects held by the Met that lack photographs."
+ ],
+ "125": [
+  "Show me the details for Met object 45734.",
+  "Can you pull up the Met's record for artwork ID 436535?",
+  "I'd like information on the Metropolitan Museum piece numbered 12345."
+ ],
+ "126": [
+  "What are the hottest open-source projects on GitHub right now?",
+  "Show me the repositories gaining the most traction on GitHub today.",
+  "Which GitHub repos are currently popular among developers?"
+ ],
+ "127": [
+  "Who are the most popular developers on GitHub right now?",
+  "Show me the top trending coders on GitHub today.",
+  "List GitHub's currently trending developer profiles."
+ ],
+ "128": [
+  "Can you pull the text out of the report at /home/user/files/quarterly_summary.pdf?",
+  "I need to see what's written in the meeting notes saved as notes.docx on my desktop.",
+  "Please extract the contents of the CSV at data/sales_2024.csv so I can review the figures."
+ ],
+ "129": [
+  "Can you combine these three PDF reports into a single file for me?",
+  "I need to join my scanned documents together into one continuous PDF.",
+  "Please put all the separate PDF pages into one document so I can share it easily."
+ ],
+ "130": [
+  "Break this large PDF into separate files for each chapter.",
+  "I need to divide my scanned document into individual pages.",
+  "Can you separate the combined report into smaller PDFs by section?"
+ ],
+ "131": [
+  "Please turn my Word document into a PDF I can share.",
+  "I need this .docx file saved as a PDF for submission.",
+  "Can you convert the report I wrote in Word into PDF format?"
+ ],
+ "132": [
+  "Turn this Word file into a web page without losing the styling.",
+  "I need the contents of my .docx report rendered as HTML with all the formatting intact.",
+  "Please transform the attached document into HTML so it looks the same as the original."
+ ],
+ "133": [
+  "Strip out all the extra markup and junk attributes from this HTML snippet so it's easier to read.",
+  "Can you tidy up this messy webpage source by getting rid of unneeded tags and attributes?",
+  "Please sanitize this raw HTML and leave only the essential content without the clutter."
+ ],
+ "134": [
+  "Strip all the markup from this HTML page and give me just the readable content.",
+  "I have a saved webpage and need the text extracted from it without any tags.",
+  "Turn this HTML email into clean plain text I can paste into a document."
+ ],
+ "135": [
+  "Turn this HTML page into Markdown so I can paste it into my notes.",
+  "Strip the tags from this HTML and give me clean Markdown instead.",
+  "I have some HTML content that I need converted into Markdown format."
+ ],
+ "136": [
+  "Pull out every image, video, and hyperlink from this HTML page.",
+  "List all the media and links embedded in the provided markup.",
+  "Can you gather all the resource URLs referenced in this HTML document?"
+ ],
+ "137": [
+  "Please clean up and properly indent this messy HTML snippet for me.",
+  "Can you make this block of markup look neat and readable?",
+  "Tidy up the formatting of my web page source code."
+ ],
+ "138": [
+  "What changed between the two versions of the contract I uploaded?",
+  "Show me the discrepancies between these two draft documents.",
+  "Can you highlight how the old and new README files differ?"
+ ],
+ "139": [
+  "Break this document into chunks of 50 lines each so I can review it section by section.",
+  "Separate the contents of my notes file wherever there's a semicolon.",
+  "Cut this long text into smaller pieces based on blank lines between paragraphs."
+ ],
+ "140": [
+  "Please clean up the spacing and indentation in this paragraph so it looks neat.",
+  "Can you reformat this block of text with consistent line breaks and proper indents?",
+  "Tidy up the layout of this document text by fixing its indentation and line spacing."
+ ],
+ "141": [
+  "My file is in UTF-16 but I need it saved as UTF-8.",
+  "Can you change this text from ISO-8859-1 to ASCII?",
+  "Please re-encode this document so it uses a different character set."
+ ],
+ "142": [
+  "Pull the data out of the spreadsheet at report.xlsx and give it to me as JSON.",
+  "I need the contents of my quarterly budget workbook converted into a structured JSON format.",
+  "Can you parse the sales figures from that Excel file and show them as JSON?"
+ ],
+ "143": [
+  "Turn this Markdown file into HTML for me.",
+  "I need this JSON data represented as XML instead.",
+  "Please change my HTML page into Markdown format."
+ ],
+ "144": [
+  "Show me how the velocity changes over time and how much distance is covered by the area under the curve.",
+  "I'd like a visual of the trend across a continuous variable, with the filled region showing the cumulative total.",
+  "Plot the values over a continuous range and shade the area beneath the line so I can see the overall pattern."
+ ],
+ "145": [
+  "Create a chart comparing the quarterly sales figures across our four regional offices.",
+  "I need a visual that ranks the top five programming languages by popularity.",
+  "Show me a graph contrasting the number of visitors each national park received last year."
+ ],
+ "146": [
+  "Compare the spread of test scores across the four class sections.",
+  "Show me a statistical summary of salaries grouped by department.",
+  "I want to see how the distribution of delivery times differs between our three warehouses."
+ ],
+ "147": [
+  "Create a bar-style visualization comparing our quarterly sales figures across the four regions.",
+  "I need a vertical bar graph showing the number of support tickets handled by each team member.",
+  "Please plot the monthly rainfall totals for each city side by side so I can compare them."
+ ],
+ "148": [
+  "Create a map showing the population density across all provinces in China.",
+  "I need a visual of how our sales coverage breaks down by prefecture-level cities nationwide.",
+  "Please chart the administrative divisions of China with each region's GDP figures displayed."
+ ],
+ "149": [
+  "Create a chart showing monthly revenue as bars and profit margin as a line on the same graph.",
+  "I need a visualization that overlays a trend line on top of bar columns to compare sales and growth over the year.",
+  "Plot our quarterly expenses as bars alongside a line tracking the percentage change across quarters."
+ ],
+ "150": [
+  "Create a fishbone diagram showing the root causes of our declining customer satisfaction scores.",
+  "I need a visual that breaks down the factors contributing to the recent spike in production defects.",
+  "Map out the main causes behind employee turnover using a fish skeleton layout."
+ ],
+ "151": [
+  "Create a flowchart showing the steps a customer goes through when returning an item.",
+  "I need a visual diagram of our employee onboarding process from offer letter to first week.",
+  "Map out the decision points in our software deployment pipeline as a chart."
+ ],
+ "152": [
+  "Show me how many users drop off at each step from landing on our site to finishing a purchase.",
+  "Create a visual of our sales pipeline stages shrinking from leads to closed deals.",
+  "I want to see the conversion decline across each stage of our signup process."
+ ],
+ "153": [
+  "Show me how the ages of our customers are distributed across different ranges.",
+  "I want to see the frequency distribution of test scores to check if they follow a normal pattern.",
+  "Plot the spread of delivery times so I can spot where most orders cluster and any outliers."
+ ],
+ "154": [
+  "Plot how our monthly active users have changed over the past two years.",
+  "I need a visual showing the trend in renewable energy adoption from 2010 to 2020.",
+  "Can you chart the quarterly revenue growth across the last eight quarters?"
+ ],
+ "155": [
+  "Show me how full the reservoir is right now as a percentage.",
+  "Create a visual of our project's completion progress.",
+  "I need a chart displaying the current occupancy rate of the parking garage."
+ ],
+ "156": [
+  "Create a visual diagram that breaks down our marketing strategy into main themes and their related sub-points.",
+  "I need a hierarchical chart showing how the different departments in our company connect to the overall organization.",
+  "Please map out the key concepts of this article as a central idea with branching related topics."
+ ],
+ "157": [
+  "Draw a diagram showing how the employees in our department are connected on LinkedIn.",
+  "Visualize the friendships among the main characters in the novel.",
+  "Map out which companies share board members with each other."
+ ],
+ "158": [
+  "Create a visual diagram showing our CEO and all the department heads reporting to them.",
+  "I need a hierarchical chart of the company's leadership structure from the top down.",
+  "Map out the reporting relationships across our management team in a diagram."
+ ],
+ "159": [
+  "Draw a map showing the walking route for my three-day trip through Kyoto.",
+  "Can you visualize the driving directions from Paris to Nice as a route on a map?",
+  "Please create a visual itinerary of the hiking trail we planned for next weekend."
+ ],
+ "160": [
+  "Show me how our total budget is split across the different departments.",
+  "Visualize the market share breakdown among the top five competitors.",
+  "I'd like to see what percentage of our monthly spending goes to each category."
+ ],
+ "161": [
+  "Show me where all the hospitals are located across the city on a map.",
+  "Plot the distribution of tourist attractions in the region.",
+  "I need a visual of the supermarket locations spread throughout the area."
+ ],
+ "162": [
+  "Compare three project management tools across cost, usability, features, support, and scalability in a single visual.",
+  "I need a chart showing how our four regional offices stack up on revenue, growth, satisfaction, retention, and market share.",
+  "Visualize the strengths and weaknesses of five laptop models rated on performance, battery, display, price, and portability."
+ ],
+ "163": [
+  "Show me how visitors move from the homepage through checkout to a completed order.",
+  "I'd like a diagram tracing where our website traffic flows between each stage of the funnel.",
+  "Visualize the movement of users across the onboarding steps and where they drop off."
+ ],
+ "164": [
+  "Plot the correlation between advertising spend and monthly sales to see if there's a clear trend.",
+  "Show me how temperature and ice cream sales relate across the summer months.",
+  "Visualize whether study hours and exam scores are correlated for our student dataset."
+ ],
+ "165": [
+  "Create a treemap showing how storage is distributed across folders on my hard drive.",
+  "I need a hierarchical chart that compares the sizes of each department's subcategories at a glance.",
+  "Visualize my company's revenue breakdown by region and product line as nested rectangles."
+ ],
+ "166": [
+  "Create a diagram showing the overlapping skills between our engineering, design, and marketing teams.",
+  "I want to see which customers bought both product A and product B, and how those groups overlap with product C buyers.",
+  "Visualize the shared and unique interests among the three book clubs so we can plan a joint event."
+ ],
+ "167": [
+  "Compare the spread of exam scores across four classes with a violin plot.",
+  "I want to see how the distribution of customer spending differs between membership tiers.",
+  "Show me the data density for each treatment group so I can compare their distributions."
+ ],
+ "168": [
+  "Create a visual highlighting the most frequently mentioned terms in our customer reviews.",
+  "I want to see which keywords appear most often in these tweets, sized by how common they are.",
+  "Show me a graphic where the biggest words represent the most common feedback themes from our survey."
+ ],
+ "169": [
+  "帮我查一下“凝夜白霜”这套声骸的详细资料。",
+  "我想了解鸣潮里“沉日劫明”声骸套装的属性和效果。",
+  "能不能把“轻云出月”声骸的信息整理成 Markdown 给我看看？"
+ ],
+ "170": [
+  "帮我查一下今汐的技能和养成攻略。",
+  "我想了解长离这个角色的详细信息和培养建议。",
+  "库街区上守岸人的技能介绍能发给我看看吗？"
+ ],
+ "171": [
+  "帮我查一下今汐的角色档案资料。",
+  "我想看看库街区上关于长离的详细档案介绍。",
+  "能不能把忌炎的档案信息整理成Markdown给我？"
+ ],
+ "172": [
+  "What's the latest data on Apple's stock, including its financials and trading metrics?",
+  "Pull up the company profile and key financial details for Tesla.",
+  "Can you give me the governance and trading information for Microsoft shares?"
+ ],
+ "173": [
+  "What's the latest news on Tesla's stock?",
+  "Show me recent headlines about Apple that could affect its share price.",
+  "Find me some articles about Nvidia from the past few days."
+ ],
+ "174": [
+  "What's the latest news and current price for Tesla?",
+  "Look up recent headlines and quote data for Nvidia stock.",
+  "Find me updates and market info on Apple shares."
+ ],
+ "175": [
+  "Which companies are leading in the healthcare sector right now?",
+  "Show me the best-performing ETFs in the energy space.",
+  "List the top growth companies in technology."
+ ],
+ "176": [
+  "Show me how Apple's stock has moved over the past six months.",
+  "I need the daily closing prices for TSLA from January through March.",
+  "Pull up Microsoft's historical share prices for the last year."
+ ],
+ "177": [
+  "Look up what Wikipedia has on the history of the printing press.",
+  "Find encyclopedia entries about the Amazon rainforest.",
+  "Can you pull up articles related to the Battle of Hastings?"
+ ],
+ "178": [
+  "Pull up the complete Wikipedia page for the Battle of Hastings.",
+  "I need the entire text of the Wikipedia entry on Marie Curie.",
+  "Fetch me everything Wikipedia has written about the Great Barrier Reef."
+ ],
+ "179": [
+  "Give me a quick overview of the Eiffel Tower from Wikipedia.",
+  "What does Wikipedia say about the history of the printing press?",
+  "Can you pull up a brief summary of the article on photosynthesis?"
+ ],
+ "180": [
+  "Give me a quick overview of the Eiffel Tower focused on its construction history.",
+  "Pull the key points from the Wikipedia page on photosynthesis that relate to how plants convert sunlight into energy.",
+  "I need a brief digest of the article about the Roman Empire emphasizing its military campaigns."
+ ],
+ "181": [
+  "Can you give me a quick overview of the section on early life from the Marie Curie page?",
+  "I'd like a condensed version of the World War II portion of that article.",
+  "Please pull out and briefly explain the part about habitat from the Wikipedia entry on polar bears."
+ ],
+ "182": [
+  "Pull out the most important points from the Wikipedia page on the Apollo 11 mission.",
+  "Summarize the key facts about Marie Curie from her Wikipedia entry, focusing on her scientific discoveries.",
+  "What are the main takeaways from the Wikipedia article on the Great Barrier Reef regarding its conservation?"
+ ],
+ "183": [
+  "Find me other subjects connected to the Wikipedia page on the Roman Empire.",
+  "What topics are linked to or categorized with the article about Marie Curie?",
+  "Show me related areas of interest based on the Wikipedia entry for quantum mechanics."
+ ],
+ "184": [
+  "What are the main parts of the Wikipedia page about the Eiffel Tower?",
+  "Can you list the headings in the article on photosynthesis?",
+  "Break down the structure of the Wikipedia entry for the Roman Empire."
+ ],
+ "185": [
+  "What other Wikipedia pages are linked from the article on the Eiffel Tower?",
+  "List all the internal links found in the Wikipedia entry about photosynthesis.",
+  "Can you pull out the hyperlinks embedded in the Wikipedia page for the Apollo 11 mission?"
+ ],
+ "186": [
+  "Put this diagram onto slide 3 of my presentation, starting from the top-left corner.",
+  "Add the chart graphic to the deck beginning at slide 2, and place the next one on the following slide.",
+  "Insert my logo image into the first slide of the PPTX file at a width of 2 inches."
+ ],
+ "187": [
+  "Show me all the SVG files in the /home/user/exports folder.",
+  "Can you check what PowerPoint files are saved in the project directory?",
+  "List everything inside /tmp/output so I can confirm the SVG was written there."
+ ],
+ "188": [
+  "Check whether the report at /data/reports/q3.pdf exists and how big it is.",
+  "Can you tell me the size of the file located at C:\\Users\\me\\notes.txt?",
+  "I need to know if /tmp/backup.zip is present and what its file size is."
+ ],
+ "189": [
+  "Please turn my logo.svg into a PNG image.",
+  "I need the vector graphic at assets/icon.svg exported as a raster file.",
+  "Can you save a PNG version of diagram.svg for me?"
+ ],
+ "190": [
+  "How many slides are in the presentation at /home/user/deck.pptx?",
+  "Can you tell me the slide count for my file report.pptx?",
+  "I need to know the number of slides in quarterly_review.pptx before I start editing."
+ ],
+ "191": [
+  "Please turn this SVG markup into an actual .svg file and tell me where it's stored.",
+  "Save the following vector graphic code to disk and give me the full path.",
+  "Write this SVG snippet out as a file so I can open it later."
+ ],
+ "192": [
+  "Remove slide 4 from the presentation file.",
+  "Please take out the third page of my deck.",
+  "Delete the last slide in the PPTX."
+ ],
+ "193": [
+  "Add a blank slide at position 3 in the presentation.",
+  "I need an empty slide inserted after the second one in my deck.",
+  "Please put a fresh empty slide between slides 4 and 5."
+ ],
+ "194": [
+  "Copy slide 3 from presentation A into presentation B while keeping its SVG graphics intact.",
+  "Duplicate the slide with the vector diagram from deck1.pptx and append it to deck2.pptx.",
+  "I need to move a slide containing SVG icons from one PPTX file to another without losing the vector quality."
+ ],
+ "195": [
+  "帮我用AI做一份关于2025年新能源汽车市场的演示文稿，但我不太确定该怎么描述需求。",
+  "我想让大模型帮我优化这份年度总结PPT，你能先帮我把要求整理清楚吗？",
+  "请协助我把产品发布会的幻灯片需求细化成可以直接交给AI生成的提示。"
+ ],
+ "196": [
+  "Can you check how the slides in my deck are arranged and report the layout details?",
+  "I'd like a breakdown of the layout structure across all the slides in this PowerPoint file.",
+  "Please inspect the presentation and tell me what layouts each slide is using."
+ ],
+ "197": [
+  "Add a new slide using the Title and Content layout to my presentation.",
+  "Insert a blank slide into the deck and let me know when it's done.",
+  "Create a slide with the Two Content layout in the current presentation."
+ ],
+ "198": [
+  "Remove all the placeholder text from slides 2 through 5 in my deck.",
+  "Wipe the content out of every placeholder on the title and closing slides.",
+  "Empty the placeholders on slide 7 so I can start fresh."
+ ],
+ "199": [
+  "Put the title \"Q3 Results\" into the title box on slide 4.",
+  "Fill the bullet placeholder on slide 2 with our three main takeaways.",
+  "Add the speaker's name to the presenter field on the final slide."
+ ],
+ "200": [
+  "What's the local time in Tokyo right now?",
+  "Can you tell me the current hour in New York City?",
+  "I need to know what time it is in London at this moment."
+ ],
+ "201": [
+  "What's 3 PM in New York when it's in London time?",
+  "If it's 9 AM in Tokyo, what time is that in Los Angeles?",
+  "Translate 6 PM Berlin time to Sydney time for me."
+ ],
+ "202": [
+  "Please pull up the complete list of KOSPI and KOSDAQ stock codes with their company names.",
+  "I need every Korean exchange ticker and its corresponding stock name loaded so I can look them up.",
+  "Can you fetch all the stock symbols and names traded on KOSPI and KOSDAQ?"
+ ],
+ "203": [
+  "Show me Samsung Electronics' daily price and volume history from January 18 to January 26, 2021.",
+  "I need the open, high, low, close, and trading volume for ticker 005930 over the past week.",
+  "Pull up the OHLCV records for stock 005930 between 20210118 and 20210126 with adjusted prices."
+ ],
+ "204": [
+  "What was Samsung Electronics' market value each day from July 20 to July 24, 2015?",
+  "Show me the daily capitalization figures for ticker 005930 between 20150720 and 20150724.",
+  "I need the market cap history for stock 005930 over that week in July 2015."
+ ],
+ "205": [
+  "What were Samsung Electronics' PER, PBR, and dividend yield from January 4 to January 8, 2021?",
+  "Show me the fundamental metrics for ticker 005930 between 20210104 and 20210108.",
+  "I need the valuation ratios and dividend info for stock 005930 over that early January 2021 week."
+ ],
+ "206": [
+  "Show me the daily net buying and selling volumes by investor type for Samsung Electronics between January 2 and January 10, 2024.",
+  "I need a breakdown of trading value and volume across financial investors, insurance, and trusts for ticker 005930 over the last week.",
+  "Pull the investor-type trading activity for SK Hynix from 20240301 to 20240315, including buy, sell, and net figures."
+ ],
+ "207": [
+  "Check whether this flowchart syntax is correct and give me the rendered image.",
+  "Please verify my sequence diagram parses properly and show me the resulting graphic.",
+  "Can you confirm this class diagram is valid and return it as an SVG?"
+ ],
+ "208": [
+  "Begin capturing my browser interactions so you can generate Playwright test code from them.",
+  "I want to record everything I do in the browser and turn it into an automated test script.",
+  "Kick off a session that logs my clicks and inputs for later conversion into Playwright automation."
+ ],
+ "209": [
+  "Wrap up the recording and save everything we captured as a runnable test file.",
+  "I'm done capturing actions, so finalize the session and produce the generated script.",
+  "Stop tracking my browser steps now and write out the resulting test code."
+ ],
+ "210": [
+  "Can you show me the details of my current code generation session?",
+  "I'd like to check the status and info for the recording session we started earlier.",
+  "Pull up whatever information you have on the active codegen session."
+ ],
+ "211": [
+  "Discard the current recording session without creating any test from it.",
+  "Cancel the ongoing code generation and don't produce a test file.",
+  "Abort this session and throw away everything captured so far, no test needed."
+ ],
+ "212": [
+  "Open example.com in the browser.",
+  "Go to the Wikipedia homepage so I can look something up.",
+  "Load https://news.ycombinator.com and show me what's there."
+ ],
+ "213": [
+  "Capture what the page looks like right now so I can see the layout.",
+  "Grab an image of the login form element on the screen.",
+  "Show me a visual snapshot of the current browser view."
+ ],
+ "214": [
+  "Press the Submit button on the form.",
+  "Tap the login link in the navigation bar.",
+  "Select the first search result to open it."
+ ],
+ "215": [
+  "Click the Submit button inside the embedded payment form on the checkout page.",
+  "In the YouTube video player frame, press the play button.",
+  "Select the checkbox within the iframe that contains the cookie consent dialog."
+ ],
+ "216": [
+  "Type my email address into the login field inside the embedded checkout frame.",
+  "Enter the promo code into the input box within the iframe on the page.",
+  "Fill in the name field located inside the nested frame of the form."
+ ],
+ "217": [
+  "Type my email address into the login form's username box.",
+  "Enter the search term \"wireless headphones\" in the site's search bar.",
+  "Put my shipping address into the delivery details field on the checkout page."
+ ],
+ "218": [
+  "Choose the 'California' option from the state dropdown menu on the checkout form.",
+  "Pick 'Blue' from the color selector on the product page.",
+  "Set the country field to 'Canada' in the shipping address section."
+ ],
+ "219": [
+  "Move the mouse pointer over the login button so its tooltip appears.",
+  "Hover over the third item in the navigation menu to reveal the dropdown.",
+  "Place the cursor on the profile icon and hold it there."
+ ],
+ "220": [
+  "Attach my resume PDF to the application form on the careers page.",
+  "Select the screenshot from my downloads folder in the file picker and submit it.",
+  "Add the quarterly report document to the upload field on the dashboard."
+ ],
+ "221": [
+  "Run a snippet in the page's console to read the current value of window.localStorage.token.",
+  "Execute some JavaScript on the loaded page to count how many elements have the class 'card'.",
+  "Evaluate a script in the browser to return the document title and scroll position."
+ ],
+ "222": [
+  "Show me any error messages that appeared in the browser console while the page was loading.",
+  "Pull up the latest console output from the page so I can check for warnings.",
+  "What JavaScript logs has the browser been printing during this session?"
+ ],
+ "223": [
+  "Please shut down the browser now that we're done with the tests.",
+  "We're finished here, so go ahead and close the browser session.",
+  "Release the browser resources and end the session."
+ ],
+ "224": [
+  "Fetch the contents of the page at https://example.com/api/status and show me what comes back.",
+  "Can you retrieve the data from that endpoint so I can see the raw response?",
+  "Please pull down the resource at this URL and report the result."
+ ],
+ "225": [
+  "Send a POST request to the /api/login endpoint with these credentials and show me the response.",
+  "Submit this JSON payload to our webhook URL using an HTTP POST and report the status code.",
+  "Fire off a POST call to the orders service with the new order data and return what comes back."
+ ],
+ "226": [
+  "Send a PUT request to update the user record at https://api.example.com/users/42 with the new profile data.",
+  "Replace the contents of the resource at https://example.org/items/7 by issuing an HTTP PUT with this JSON payload.",
+  "Upload the revised configuration to https://config.example.net/settings via a PUT call."
+ ],
+ "227": [
+  "Send a partial update to the user profile endpoint with the new email address.",
+  "Apply a partial modification to the inventory record via an HTTP request.",
+  "Update just the status field on that order by sending a partial change to the API."
+ ],
+ "228": [
+  "Send a DELETE call to https://api.example.com/users/42 to remove that user.",
+  "Issue an HTTP DELETE against the /sessions/current endpoint to log out.",
+  "Please fire off a delete request to the inventory service for item ID 789."
+ ],
+ "229": [
+  "Start watching for the API response after I click the submit button.",
+  "Begin waiting for the network reply that follows the login form submission.",
+  "Kick off a listener for the HTTP response triggered by loading the dashboard."
+ ],
+ "230": [
+  "Check that the login API call returned a 200 status after submitting the form.",
+  "Confirm the response from the checkout request matches the expected JSON payload.",
+  "Verify the server replied successfully to the data submission I just triggered."
+ ],
+ "231": [
+  "Please make the browser identify itself as an iPhone running Safari.",
+  "Change the browser's identity string to a custom one before loading the page.",
+  "I need the site to see us as a Chrome browser on Windows 11."
+ ],
+ "232": [
+  "What text is currently showing on the page?",
+  "Read me everything visible in the browser right now.",
+  "Can you pull the on-screen content from the open webpage?"
+ ],
+ "233": [
+  "Grab the page's markup so I can inspect the rendered elements.",
+  "Show me the HTML source of what's currently displayed in the browser.",
+  "Pull the visible page content as HTML for me to analyze."
+ ],
+ "234": [
+  "Go back to the previous page in the browser.",
+  "Return to the last page I was viewing.",
+  "Take me back one step in the browsing history."
+ ],
+ "235": [
+  "Go back to the page I was on after that last backward step.",
+  "Move the browser forward to the next page in the session history.",
+  "Return to the page we just navigated away from by going back."
+ ],
+ "236": [
+  "Move the slider handle to the right end of the track.",
+  "Drag the file icon into the upload area on the page.",
+  "Grab the draggable card and drop it onto the second column."
+ ],
+ "237": [
+  "Hit Enter to submit the form.",
+  "Send the Escape key to close the dialog.",
+  "Tap the Tab key to move to the next field."
+ ],
+ "238": [
+  "Can you turn this page into a PDF document for me?",
+  "I need a downloadable copy of the current webpage as a PDF.",
+  "Please export what's on screen right now into a PDF file."
+ ],
+ "239": [
+  "Open that link in a new tab and take me there.",
+  "Click the article and move over to the window it opens.",
+  "Follow that hyperlink and bring the fresh tab into focus."
+ ],
+ "240": [
+  "What's the market sentiment looking like over the past month?",
+  "Show me recent fear and greed readings for the stock market.",
+  "How has investor sentiment shifted in the last few weeks?"
+ ],
+ "241": [
+  "Show me how crypto market sentiment has changed over the past month.",
+  "What did the fear and greed readings look like during last week's Bitcoin rally?",
+  "Pull up the historical sentiment index values for the crypto market this year."
+ ],
+ "242": [
+  "What are the latest analyst ratings and upcoming earnings date for NVDA?",
+  "Pull up the key financial metrics and recent news headlines for Tesla.",
+  "Can you check Apple's P/E ratio, profit margins, and any recent analyst upgrades or downgrades?"
+ ],
+ "243": [
+  "Show me the call options chain for AAPL expiring 2025-06-20.",
+  "What put contracts are available for TSLA on 2025-09-19?",
+  "Pull up options data for SPY with a 2025-12-19 expiration."
+ ],
+ "244": [
+  "Show me the daily price and volume for Apple over the last six months.",
+  "Pull up monthly candles for Microsoft going back three years.",
+  "What did Tesla's stock open, close, and trade at each day this past quarter?"
+ ],
+ "245": [
+  "Pull the latest income statement and balance sheet for Tesla so I can review its profitability and leverage.",
+  "I need to see Apple's quarterly financial reports, including cash flow figures, before making an investment decision.",
+  "Can you fetch the annual financial statements for Microsoft covering revenue, expenses, and assets?"
+ ],
+ "246": [
+  "Who are the biggest institutional investors holding shares of NVDA?",
+  "Show me the major mutual funds and institutions that own stakes in Apple.",
+  "Which large investment firms have positions in Tesla stock?"
+ ],
+ "247": [
+  "What were the company's reported earnings per share over the last few quarters?",
+  "Show me the recent quarterly profit results for this stock.",
+  "Pull up the historical earnings figures for the past several reporting periods."
+ ],
+ "248": [
+  "Show me recent purchases and sales by company executives at Tesla.",
+  "What insider buying or selling has happened at Microsoft over the last few months?",
+  "Pull up the latest transactions made by officers and directors of Apple."
+ ],
+ "249": [
+  "What's today's coding problem on LeetCode?",
+  "Show me the current daily coding challenge.",
+  "Which problem is featured for today on LeetCode?"
+ ],
+ "250": [
+  "Fetch the full statement and examples for LeetCode problem 42.",
+  "Can you pull up the details of the two-sum challenge from LeetCode?",
+  "I need the description and constraints for the LeetCode question numbered 121."
+ ],
+ "251": [
+  "Find LeetCode questions about dynamic programming for me.",
+  "Can you look up coding challenges related to binary trees?",
+  "I need some algorithm practice problems involving graphs."
+ ],
+ "252": [
+  "Can you pull up the LeetCode stats for user john_doe?",
+  "I want to see how many problems this LeetCode account has solved.",
+  "Show me the coding profile and ranking of a specific LeetCode user."
+ ],
+ "253": [
+  "Show me the recent coding solutions I've submitted on LeetCode.",
+  "Pull up my latest accepted answers from LeetCode.",
+  "List the problems I've turned in solutions for on LeetCode recently."
+ ],
+ "254": [
+  "Can you pull up the full information for the latest LeetCode contest?",
+  "I want to see the problems and standings from contest 350.",
+  "Show me the details of the most recent weekly coding challenge on LeetCode."
+ ],
+ "255": [
+  "What's my current contest ranking on LeetCode?",
+  "Can you look up where I stand in the LeetCode contest leaderboard?",
+  "Tell me my competitive programming rank for LeetCode contests."
+ ],
+ "256": [
+  "Grab the captions from this video for me: https://youtu.be/dQw4w9WgXcQ",
+  "Can you pull the spoken text out of this YouTube link?",
+  "I need the subtitles from video ID abc123XYZ so I can read what was said."
+ ],
+ "257": [
+  "Find datasets about air quality on Data.gov.",
+  "Are there any open government datasets related to renewable energy?",
+  "Look up what data is available on public transportation."
+ ],
+ "258": [
+  "Show me the full details for the dataset with ID 12345.",
+  "Can you pull up the metadata and resources for that housing dataset?",
+  "I need everything you have on the specific data package titled 'Air Quality 2023'."
+ ],
+ "259": [
+  "Show me all the data categories available on Data.gov.",
+  "What topic groups are listed on the Data.gov portal?",
+  "Can you pull up the catalog of dataset collections on Data.gov?"
+ ],
+ "260": [
+  "Show me all the topic labels used across datasets on Data.gov.",
+  "What keywords are available for browsing the catalog?",
+  "Give me a list of the subject tags assigned to federal datasets."
+ ],
+ "261": [
+  "Find me a cozy apartment in Paris for two nights next weekend.",
+  "Show me budget-friendly stays near downtown Austin with a pool.",
+  "I need a beachfront rental in Miami for a family of four in July."
+ ],
+ "262": [
+  "Can you pull up the full details for that Airbnb listing at this link: https://www.airbnb.com/rooms/12345678?",
+  "I want to know the amenities, house rules, and host info for this specific rental property.",
+  "Give me everything about this particular Airbnb stay before I book it."
+ ],
+ "263": [
+  "Please add Alice, Bob, and Charlie as new people in my knowledge graph.",
+  "I need you to set up entries for the project Apollo and the team Orion in memory.",
+  "Go ahead and register these three companies as fresh nodes in the graph."
+ ],
+ "264": [
+  "Please link Alice to the engineering team as a member.",
+  "Record that the Phoenix project depends on the design review.",
+  "Add connections showing that Bob manages the marketing group."
+ ],
+ "265": [
+  "Please note that the client prefers email contact and works in the healthcare sector.",
+  "Update the project record with the fact that the deadline moved to June 15.",
+  "Add to the supplier profile that they recently opened a warehouse in Berlin."
+ ],
+ "266": [
+  "Please remove the person nodes for Alice and Bob from the graph along with any links attached to them.",
+  "Purge those outdated company records and everything connected to them from memory.",
+  "Get rid of the three project entries we no longer need, including their relationships."
+ ],
+ "267": [
+  "Remove the outdated note about the client's old address from their profile.",
+  "Please clear those incorrect observations I added to the project entity yesterday.",
+  "Get rid of the stale remarks stored on the vendor record."
+ ],
+ "268": [
+  "Remove the connections between the project Alpha and the marketing team from the graph.",
+  "Please get rid of all the links I previously added between those two people.",
+  "Clear out the relationship entries connecting the old server node to the database nodes."
+ ],
+ "269": [
+  "Show me everything stored in the knowledge graph.",
+  "Pull up the full memory graph so I can review all entities and relations.",
+  "What does the entire knowledge base currently contain?"
+ ],
+ "270": [
+  "Find any entities in my memory that match the term 'machine learning'.",
+  "Look through the stored graph for things related to our Q3 planning notes.",
+  "Can you check what concepts I've saved that connect to renewable energy?"
+ ],
+ "271": [
+  "Pull up the details for the entities labeled 'Project Atlas' and 'Dr. Chen' from my memory graph.",
+  "Retrieve the stored information about the companies Apple and Microsoft from the knowledge base.",
+  "Show me what's recorded for the node named 'Berlin Office' in the graph."
+ ],
+ "272": [
+  "Find recent Hacker News discussions about the Rust programming language.",
+  "What are people saying on Hacker News regarding the latest OpenAI announcement?",
+  "Look up Hacker News threads mentioning self-hosted database options."
+ ],
+ "273": [
+  "Pull up the details for that Hacker News post with ID 8863.",
+  "Can you fetch the HN submission linked to this item number for me?",
+  "I want to see the full info on a specific Hacker News story by its ID."
+ ],
+ "274": [
+  "Show me the full discussion thread for that article on the front page.",
+  "Pull up the top post along with all the replies people left on it.",
+  "I want to read the comments under the latest story everyone's talking about."
+ ],
+ "275": [
+  "Show me the latest stories that just hit the front page of Hacker News.",
+  "What are the current top-ranked posts on Hacker News right now?",
+  "Pull up the newest Ask HN submissions from the site."
+ ],
+ "276": [
+  "Pull up the text of that Hacker News comment with ID 43218765.",
+  "Can you show me what was written in the HN comment numbered 39876543?",
+  "I need to read the full content of a specific Hacker News comment, ID 41234567."
+ ],
+ "277": [
+  "Show me what people are saying about that article on the front page.",
+  "Pull up the discussion thread for this post.",
+  "I want to read the replies under that Hacker News story."
+ ],
+ "278": [
+  "Show me the full discussion thread for that article.",
+  "Pull up all the replies and nested comments on this post.",
+  "I want to read the conversation under that Hacker News story."
+ ],
+ "279": [
+  "Pull up the profile for the Hacker News account named pg.",
+  "Can you show me the details of the user with the handle dang?",
+  "I'd like to see information about the HN member 'tptacek'."
+ ],
+ "280": [
+  "Show me the latest posts submitted by user pg on Hacker News.",
+  "What has the Hacker News account dang been posting recently?",
+  "Pull up the stories that user patio11 has shared on Hacker News."
+ ],
+ "281": [
+  "Start a fresh slide deck for my quarterly business review.",
+  "I need a brand-new PowerPoint file to begin building my project pitch.",
+  "Open up a blank presentation so I can start adding slides."
+ ],
+ "282": [
+  "Start a fresh slide deck using our company template file.",
+  "Generate a new PowerPoint based on the template I uploaded.",
+  "Make a presentation by applying the provided template."
+ ],
+ "283": [
+  "Load the quarterly review deck from my Documents folder so we can start editing it.",
+  "I need you to pull up the slideshow I saved earlier today on the desktop.",
+  "Please bring up the existing presentation file named budget_2024.pptx."
+ ],
+ "284": [
+  "Please write the finished deck out to my Documents folder as Q3_Report.pptx.",
+  "Once you've added the last slide, go ahead and store the presentation file on disk.",
+  "Export the completed slideshow to the path I gave you so I can open it later."
+ ],
+ "285": [
+  "Can you tell me what's in this PowerPoint file?",
+  "I'd like a summary of the slides in my deck.",
+  "Show me the details of the presentation I just uploaded."
+ ],
+ "286": [
+  "What layouts and properties are available in this PowerPoint template?",
+  "Can you show me the slide layouts included in the template file I uploaded?",
+  "Tell me what's inside this presentation template before I start building slides."
+ ],
+ "287": [
+  "Update the title, author, and subject fields in the presentation's document properties.",
+  "Change the metadata for this deck so the creator is listed as Jane Doe and the company is Acme Corp.",
+  "Set the presentation's core info like title, keywords, and last modified date."
+ ],
+ "288": [
+  "Add a blank slide to the end of my presentation.",
+  "Insert a new slide with a dark blue background into the deck.",
+  "Create another slide in the current PowerPoint file with a styled backdrop."
+ ],
+ "289": [
+  "Can you tell me what's on slide 4 of the presentation?",
+  "I need the details for the third slide in this deck.",
+  "Show me the contents and layout of the title slide."
+ ],
+ "290": [
+  "Put the title \"Quarterly Results\" into the title box on slide 1.",
+  "Fill the content placeholder on slide 3 with our three main takeaways.",
+  "Insert the speaker's name into the presenter placeholder on the closing slide."
+ ],
+ "291": [
+  "Put these three key takeaways as a bulleted list on the agenda slide.",
+  "Insert my talking points as bullets into the content placeholder on slide 4.",
+  "Add a few bullet items summarizing the quarterly results to the summary box."
+ ],
+ "292": [
+  "Add a title slide with the text 'Quarterly Review' in bold 36-point font.",
+  "Check that all the text boxes on slide 4 fit within the slide boundaries.",
+  "Apply italic formatting to the second run of text in the subtitle placeholder."
+ ],
+ "293": [
+  "Add this picture to slide 3 and make it look sharper.",
+  "Insert the company logo onto the title slide and boost its contrast.",
+  "Put the chart image on the last slide and enhance its brightness."
+ ],
+ "294": [
+  "Put a 4x3 table on slide 2 summarizing the quarterly results.",
+  "Insert a formatted table with the team's budget figures onto the current slide.",
+  "Create a table on slide 5 listing each project milestone and its due date."
+ ],
+ "295": [
+  "Make the text in the second cell of the first row bold and centered.",
+  "Apply a yellow background fill to the header cell in column three.",
+  "Change the font color of the bottom-right cell to red."
+ ],
+ "296": [
+  "Put a rounded rectangle on slide 3 to highlight the key takeaway.",
+  "Draw a red arrow pointing at the chart on the second slide.",
+  "Insert a star shape in the top-right corner of the title slide."
+ ],
+ "297": [
+  "Put a bar chart on slide 3 showing our quarterly sales figures.",
+  "I need a pie chart added to the second slide to visualize market share.",
+  "Please insert a line graph into the current slide tracking revenue over the past year."
+ ],
+ "298": [
+  "Give the whole deck a polished corporate look with a consistent color scheme.",
+  "Restyle these slides with a clean, modern theme and nicer visuals.",
+  "Apply a professional visual theme across the presentation to make it look more refined."
+ ],
+ "299": [
+  "Give the image on slide 3 a soft shadow and rounded corners.",
+  "Add a slight glow and grayscale tone to the photo I just inserted.",
+  "Make the picture on slide 5 look faded with a blur effect applied."
+ ],
+ "300": [
+  "Check which fonts are used across all the slides in my presentation and flag any that might not render on other machines.",
+  "Swap out the inconsistent typefaces in this deck for a single clean font throughout.",
+  "Suggest better font pairings for my slides based on the current design."
+ ],
+ "301": [
+  "What slide layouts can I choose from for my presentation?",
+  "Show me the available design templates for slides.",
+  "Can you tell me which slide arrangements are offered?"
+ ],
+ "302": [
+  "Can you restyle slide 2 with the title slide layout using the modern blue colors?",
+  "Please change the third slide to a text-with-image template and map my content into the right placeholders.",
+  "I want to reformat the current slide with the corporate gray scheme and swap in my own images."
+ ],
+ "303": [
+  "Add a new title slide with a modern blue color scheme to my presentation.",
+  "Insert a slide using the text-with-image layout and fill in the headline and body text.",
+  "Create a fresh slide from the corporate gray template and place my chart image on it."
+ ],
+ "304": [
+  "Build me a full slide deck by chaining several templates together with my content and images.",
+  "Generate a complete PowerPoint using a sequence of template layouts and a consistent color scheme.",
+  "Assemble a presentation from multiple template configurations, applying one color scheme across all slides."
+ ],
+ "305": [
+  "Can you pull up the details for template 42 so I can see what it contains?",
+  "I'd like to know more about the layout and fields in the quarterly report template.",
+  "Show me everything you have on the template with ID 7."
+ ],
+ "306": [
+  "Create a 10-slide business deck about our Q3 sales growth with charts and a blue color scheme.",
+  "Generate an academic presentation on climate change research with 15 slides and image placeholders.",
+  "Put together a creative 8-slide pitch for a new mobile app using a vibrant color palette."
+ ],
+ "307": [
+  "Fix the overflowing text on slide 3 so it fits nicely within its boxes.",
+  "Make the wording on the second slide more readable by adjusting font sizes and line spacing.",
+  "Tidy up the text layout on slide 5 so everything wraps properly and stays legible."
+ ],
+ "308": [
+  "Add a hyperlink to the text 'Visit our site' on slide 2 pointing to https://example.com.",
+  "Remove the link from the third shape on the first slide.",
+  "Show me all the hyperlinks currently in the text box on slide 4."
+ ],
+ "309": [
+  "Change the categories and values of the chart on slide 2 to reflect our Q3 numbers.",
+  "Please swap out the data in the second chart on the first slide with the new monthly figures.",
+  "Update the bar chart on slide 3 so its series show the latest sales breakdown."
+ ],
+ "310": [
+  "Draw a straight arrow from (2, 3) to (5, 3) on slide 1 in red.",
+  "Connect the two boxes on the second slide with a curved line, 2 points thick.",
+  "Add an elbow line linking the points at 1.5, 2 and 4, 4.5 on the current slide."
+ ],
+ "311": [
+  "List all the slide masters in the current presentation.",
+  "Show me the layouts available in the second slide master.",
+  "Get detailed information about the first slide master."
+ ],
+ "312": [
+  "Set a 2-second fade transition on the third slide of my presentation.",
+  "Remove the transition effect from slide 5.",
+  "What transition is currently applied to the first slide?"
+ ],
+ "313": [
+  "What presentations do I currently have open?",
+  "Show me all the slide decks that are loaded right now.",
+  "Can you tell me which PowerPoint files are available in the workspace?"
+ ],
+ "314": [
+  "Make the quarterly review deck the active one instead of the one I'm currently editing.",
+  "I need to work on the marketing slides now, so bring that file to the front.",
+  "Can you jump over to the other open presentation so I can keep editing it?"
+ ],
+ "315": [
+  "What version of the PowerPoint server am I connected to?",
+  "Can you tell me some basic details about the MCP server you're running on?",
+  "Give me an overview of the server environment you're using."
+ ],
+ "316": [
+  "What is 18 times 7 plus 42?",
+  "Please work out the result of (95 - 13) / 4.",
+  "Can you compute 2 to the power of 10 for me?"
+ ],
+ "317": [
+  "How do I use the Ant Design Table component in my React project?",
+  "Can you show me the available props and API for the Ant Design Modal?",
+  "I need the full documentation for the Ant Design DatePicker component."
+ ],
+ "318": [
+  "Show me some code samples for the Ant Design Table component.",
+  "How can I build a login form? Give me a ready-made example.",
+  "I need example snippets for the DatePicker before I start building the page."
+ ],
+ "319": [
+  "Show me the recent release notes for the Ant Design Table component.",
+  "What changes have been made to the DatePicker in Ant Design lately?",
+  "I'm on antd 5.2 — has the Modal component gained any new features since then?"
+ ],
+ "320": [
+  "Build me a settings page with a form and some buttons using Ant Design.",
+  "I need a dashboard layout with cards and a table, can you scaffold it with Ant Design components?",
+  "Create a login screen styled with Ant Design's input and button elements."
+ ],
+ "321": [
+  "Find the Context7 library ID for the React package so I can pull its docs.",
+  "What's the Context7-compatible identifier for Next.js?",
+  "Look up the library ID for Tailwind CSS before fetching documentation."
+ ],
+ "322": [
+  "Can you pull the latest documentation for the React library so I can check the current hooks API?",
+  "I need up-to-date reference material for the Django framework before I start coding.",
+  "Look up the current docs for the NumPy package and summarize the array creation functions."
+ ],
+ "323": [
+  "Show me what's inside /home/user/notes.txt so I can review it.",
+  "Pull the first 50 lines of /var/log/app.log for me.",
+  "I need to see the current contents of /etc/config.yaml before making changes."
+ ],
+ "324": [
+  "Replace lines 10 through 15 of /home/user/notes.txt with the revised paragraph I've prepared.",
+  "Fix the typo on line 42 of /var/www/config.ini and update the version string on line 7.",
+  "Swap out the outdated function body in /projects/app/main.py between lines 88 and 104 with the new implementation."
+ ],
+ "325": [
+  "What's Bitcoin trading at right now?",
+  "Give me the latest price and daily change for Ethereum.",
+  "How much is Solana worth today and how has it moved in the last 24 hours?"
+ ],
+ "326": [
+  "Which exchanges are trading this coin the most right now, and how is its volume spread across them?",
+  "Give me a breakdown of where the trading activity for this token is concentrated.",
+  "Can you show me the top venues for this asset along with how its trading volume is distributed?"
+ ],
+ "327": [
+  "How has Bitcoin's price moved over the past month?",
+  "Give me a breakdown of Ethereum's price trends for the last 90 days.",
+  "I want to see how Solana has performed historically over the past week."
+ ],
+ "328": [
+  "What's the weather like right now in Paris?",
+  "Give me the forecast for latitude 40.7128, longitude -74.0060 in Fahrenheit.",
+  "Will it rain tomorrow in Tokyo? I'd like temperatures in celsius."
+ ],
+ "329": [
+  "What's the current temperature and forecast in Tokyo?",
+  "Give me the weather in Paris, France in celsius with wind speeds in mph.",
+  "I need to know if it will rain in New York today and how windy it is."
+ ],
+ "330": [
+  "Can you pull up the latest headlines from BBC News right now?",
+  "Grab the content of that Wikipedia page on the Eiffel Tower and summarize it for me.",
+  "Check what's currently posted on the OpenAI blog homepage."
+ ],
+ "331": [
+  "Please set up a plan to migrate our blog to a new hosting provider by the end of the month.",
+  "I need you to organize the steps for onboarding three new hires next week.",
+  "Can you lay out the tasks required to prepare our quarterly financial report?"
+ ],
+ "332": [
+  "What should I work on next for this request?",
+  "Show me the next task I still need to finish.",
+  "Give me the next item that hasn't been completed yet."
+ ],
+ "333": [
+  "I've finished working on task 7 for request 42, so please close it out.",
+  "Mark the second task in request 15 as complete now that it's finished.",
+  "That task is all done—go ahead and update its status to completed."
+ ],
+ "334": [
+  "I've reviewed the progress table and confirm this task is truly finished, so go ahead and approve it.",
+  "Everything looks good—please accept the completed task so we can move on to the next one.",
+  "The work meets my expectations; mark your completion as accepted and proceed."
+ ],
+ "335": [
+  "Everything looks good on my end, so go ahead and mark this whole request as finished.",
+  "I've reviewed the completed tasks and confirm the job is done—please close it out.",
+  "All the work is approved, so finalize the request and wrap it up."
+ ],
+ "336": [
+  "Show me everything about task 42.",
+  "Pull up the full record for the task with ID 7.",
+  "What are the details of task 105?"
+ ],
+ "337": [
+  "Show me every request currently in the system along with a quick summary of its tasks.",
+  "Can you give me an overview of all the requests and what tasks each one contains?",
+  "I'd like to see a list of all requests with their basic details and task summaries."
+ ],
+ "338": [
+  "Please append two more subtasks to the current request for the onboarding workflow.",
+  "I need to extend request #482 with an extra step for final review.",
+  "Can you tack on a follow-up task to the existing request so we don't forget the client check-in?"
+ ],
+ "339": [
+  "Change the title of my pending report task to \"Q3 Summary\" and add a note about the deadline.",
+  "Please revise the description on the grocery shopping item I haven't finished yet.",
+  "Rename the unfinished task about the website redesign and update its details."
+ ],
+ "340": [
+  "Remove the unfinished task about drafting the budget from this request.",
+  "Please get rid of the pending item that hasn't been completed yet.",
+  "Drop the incomplete task labeled 'review slides' from the list."
+ ],
+ "341": [
+  "Can you pull up the full sitemap structure for example.com so I can see how the site is organized?",
+  "I need a breakdown of all the pages listed in this website's XML sitemap.",
+  "Please retrieve and parse the sitemap hierarchy from https://mysite.org for me."
+ ],
+ "342": [
+  "List the URLs available in example.com's sitemap.",
+  "How many pages does this site have according to its sitemap?",
+  "Fetch the first 50 entries from the sitemap for myblog.org."
+ ],
+ "343": [
+  "Give me a breakdown of how many pages and sections are in example.com's sitemap.",
+  "I'd like to see overall stats on the structure of the sitemap for my site.",
+  "Can you summarize the size and organization of the sitemap at https://mysite.org?"
+ ],
+ "344": [
+  "Extract all the URLs from this sitemap XML I just pasted.",
+  "Can you read through this sitemap text and list the pages it contains?",
+  "Take this raw sitemap data and pull out every link in it."
+ ],
+ "345": [
+  "What files have I changed or left untracked in this repo?",
+  "Show me the current state of my working directory.",
+  "Are there any uncommitted modifications I should know about?"
+ ],
+ "346": [
+  "What files have I modified but not added to the staging area yet?",
+  "Show me the unstaged changes in my working directory.",
+  "Can you display the edits I've made that aren't staged for commit?"
+ ],
+ "347": [
+  "What changes have I added to the staging area so far?",
+  "Show me the diff of everything I've staged for the next commit.",
+  "List the modifications currently queued up to be committed."
+ ],
+ "348": [
+  "What changed in the last commit compared to the one before it?",
+  "Show me the differences between the main and feature branches.",
+  "List the modifications introduced in the recent changes to this repository."
+ ],
+ "349": [
+  "Please save all my staged changes with a message describing the fix.",
+  "Create a new snapshot of the current repository state with the note 'initial import'.",
+  "Record the modifications I've made to the project into version control."
+ ],
+ "350": [
+  "Stage all the changes I've made so far.",
+  "Please put these modified files into the staging area.",
+  "Mark the new script as ready to be committed."
+ ],
+ "351": [
+  "Undo the staging of all my changes so nothing is ready to commit.",
+  "Take everything out of the staging area but keep my edits intact.",
+  "Unstage all the files I've added so far."
+ ],
+ "352": [
+  "Show me the recent commits in this repository.",
+  "What changes have been made to the project lately?",
+  "List the latest commit history for this repo."
+ ],
+ "353": [
+  "Start a fresh feature branch called login-redesign off the current main branch.",
+  "I need a new branch named hotfix-2024 from develop, please.",
+  "Could you spin up a branch for the payment refactor based on release-2.1?"
+ ],
+ "354": [
+  "Switch to the feature/login branch.",
+  "Move me over to the develop branch, please.",
+  "Change the working branch to hotfix-2024."
+ ],
+ "355": [
+  "What changes were made in the most recent commit?",
+  "Display the full details and diff for commit a1b2c3d.",
+  "Let me see what that commit actually modified."
+ ],
+ "356": [
+  "Set up a fresh version control repository in this folder.",
+  "I want to start tracking changes here, so create a new repo.",
+  "Please make this directory a brand new Git project."
+ ],
+ "357": [
+  "What branches exist in this repository?",
+  "Show me all the local branches I have right now.",
+  "Can you list out the current Git branches for this project?"
+ ],
+ "358": [
+  "Create a blank 800x600 canvas for me to start sketching on.",
+  "I need a fresh drawing area that's 1024 pixels wide and 768 tall.",
+  "Set up a new white workspace sized 500 by 500 for my artwork."
+ ],
+ "359": [
+  "Fill in a blue rectangle at position (10, 20) with a width of 100 and height of 50.",
+  "Draw a solid red box covering the area from x=0, y=0 to x=200, y=150.",
+  "Paint a green rectangular region starting at coordinates 50,50 and spanning 300 by 200 pixels."
+ ],
+ "360": [
+  "Show me what the drawing looks like right now as an image.",
+  "Can you grab a snapshot of the current canvas and send it over?",
+  "Export the whiteboard to a picture so I can see it."
+ ],
+ "361": [
+  "Show me what's currently on the canvas.",
+  "Grab the latest pixel data from the drawing board.",
+  "I need the current contents of the canvas as JSON."
+ ],
+ "362": [
+  "Show me every component available in the Magic UI library.",
+  "Can you list all the Magic UI building blocks I can use for my project?",
+  "I'd like an overview of the full set of Magic UI elements."
+ ],
+ "363": [
+  "Show me how to build a marquee component with the implementation details.",
+  "I need the code for the dock and globe components from the design library.",
+  "Give me the implementation for the bento-grid and animated-list components."
+ ],
+ "364": [
+  "Show me how the iPhone 15 Pro mockup is built so I can replicate it in my project.",
+  "I need the implementation details for the Safari browser component.",
+  "Give me the code specs for the Android UI elements."
+ ],
+ "365": [
+  "How do I add an animated beam effect to my UI component?",
+  "Show me the code for implementing a magic card with a glowing border.",
+  "I want to create a scratch-to-reveal interaction — what's the implementation?"
+ ],
+ "366": [
+  "How do I implement a blur-fade effect in my UI component?",
+  "Show me the code details for building a blur-fade animation.",
+  "I need the specs for adding a blur-fade transition to my design."
+ ],
+ "367": [
+  "Show me how to implement a typing animation and a word rotate effect for my landing page.",
+  "I need the code details for the aurora text and sparkles text components.",
+  "Can you give me the implementation for number ticker and flip text effects?"
+ ],
+ "368": [
+  "Show me how to implement the rainbow and shimmer button components.",
+  "I need the code details for the pulsating and ripple button effects.",
+  "Give me implementation info for the animated subscribe and interactive hover buttons."
+ ],
+ "369": [
+  "Show me how to implement the warp-background component.",
+  "I need the code details for the flickering-grid and animated-grid-pattern effects.",
+  "Can you give me the implementation for the ripple and dot-pattern components?"
+ ],
+ "370": [
+  "Start a fresh Word file for the quarterly budget review.",
+  "I need a new blank document created with the title 'Project Proposal' and author set to Jane Doe.",
+  "Please generate an empty .docx file so I can begin drafting the meeting minutes."
+ ],
+ "371": [
+  "Make a duplicate of my report file so I can edit it without touching the original.",
+  "I need a second version of this Word doc saved alongside the first one.",
+  "Please clone the document and save the copy under a new name."
+ ],
+ "372": [
+  "What can you tell me about the Word file I just uploaded?",
+  "Give me a quick summary of the document's details.",
+  "Can you check the properties of my .docx file?"
+ ],
+ "373": [
+  "Pull all the text out of the file report.docx so I can review it.",
+  "I need to see everything written in this Word document—can you read it for me?",
+  "Extract the contents of my contract document as plain text."
+ ],
+ "374": [
+  "Show me the headings and sections in my report.docx.",
+  "What's the structure of the Word file I just uploaded?",
+  "List the outline of the document so I can see how it's organized."
+ ],
+ "375": [
+  "What Word files are in my Documents folder?",
+  "Show me the .docx files saved in the project directory.",
+  "Can you check which documents are available in that folder?"
+ ],
+ "376": [
+  "Add a new paragraph saying 'Thank you for your time' to the end of report.docx.",
+  "Insert a short paragraph about the project timeline into the current document.",
+  "Please append a paragraph with the meeting summary to my Word file."
+ ],
+ "377": [
+  "Add a level-1 heading titled 'Introduction' at the top of the document.",
+  "Insert a section title 'Methods' into the report with heading style 2.",
+  "Put a big bold heading saying 'Summary' on the first page."
+ ],
+ "378": [
+  "Insert the company logo at the top of the report.",
+  "Place the chart image into the document after the summary paragraph.",
+  "Add a screenshot of the dashboard to the Word file."
+ ],
+ "379": [
+  "Insert a table summarizing the quarterly sales figures into the report document.",
+  "Please add a 3x4 grid to the meeting notes file for tracking action items.",
+  "Create a table in my Word doc listing each team member and their assigned tasks."
+ ],
+ "380": [
+  "Insert a page break right before the conclusion section.",
+  "Start the next part of the report on a fresh page.",
+  "Put a break in the document so the appendix begins on a new page."
+ ],
+ "381": [
+  "Remove the third paragraph from my report.docx.",
+  "Please take out the paragraph about budget cuts in the proposal.",
+  "Get rid of the last paragraph in the document."
+ ],
+ "382": [
+  "Swap every mention of \"Project X\" with \"Project Y\" throughout the document.",
+  "Find all instances of the old company name and change them to the new one.",
+  "Replace every occurrence of the outdated phone number with the updated one in this file."
+ ],
+ "383": [
+  "Add a new paragraph style called 'Summary' with 11pt Calibri and gray text to this document.",
+  "Define a reusable heading format named 'Chapter Title' using bold 18pt Georgia.",
+  "Set up a custom character style for block quotes with italic indentation in the file."
+ ],
+ "384": [
+  "Make the third sentence in the second paragraph bold and underlined.",
+  "Please italicize the phrase 'quarterly results' in the summary paragraph.",
+  "Change the font color of the opening line of the introduction to dark blue."
+ ],
+ "385": [
+  "Make the table in my document look more polished with borders and shading.",
+  "Apply a clean, structured style to the table I just inserted.",
+  "Give the table some visual structure with borders and a shaded header row."
+ ],
+ "386": [
+  "Please lock this Word file with a password so only I can open it.",
+  "Add password protection to my document before I send it out.",
+  "Secure the report by requiring a password to view it."
+ ],
+ "387": [
+  "Please remove the password from my Word file so I can edit it freely.",
+  "I need the protection lifted off this document because I forgot the password.",
+  "Can you unlock this Word document and make it editable again?"
+ ],
+ "388": [
+  "Add a footnote to the third paragraph of my report explaining the data source.",
+  "Could you attach a footnote to the introduction paragraph citing the original study?",
+  "Please insert a footnote on the second paragraph with a clarification about the terminology."
+ ],
+ "389": [
+  "Add an endnote to the third paragraph of my report.",
+  "I need a citation note attached to the paragraph about climate change in chapter two.",
+  "Please insert an endnote at the end of the second paragraph on page four."
+ ],
+ "390": [
+  "Change the footnote numbers in my document to use Roman numerals instead of Arabic digits.",
+  "Please reformat all the footnotes so they start from 5 and use lowercase letters.",
+  "Adjust the footnote formatting in this Word file to use asterisks and a smaller font size."
+ ],
+ "391": [
+  "What does the third paragraph of my report.docx say?",
+  "Pull the text from paragraph 12 in the contract file.",
+  "Show me the wording of the second-to-last paragraph in that Word doc."
+ ],
+ "392": [
+  "Can you check where the phrase 'quarterly budget' appears in report.docx?",
+  "I need to know how many times 'confidential' shows up in the contract file.",
+  "Please locate every mention of 'Project Phoenix' in the proposal document."
+ ],
+ "393": [
+  "Please turn my report.docx into a PDF so I can share it easily.",
+  "I need a PDF version of the Word file I just finished editing.",
+  "Can you export this document as a PDF for printing?"
+ ],
+ "394": [
+  "Give me a random whole number from 1 to 100.",
+  "Pick an arbitrary integer between 10 and 50 for me.",
+  "I need a randomly chosen number somewhere in the range 5 through 20."
+ ],
+ "395": [
+  "Give me a random decimal value between 5 and 10.",
+  "Pick an arbitrary floating-point number in the range 0 to 100.",
+  "I need a random fractional number somewhere between -1.5 and 2.5."
+ ],
+ "396": [
+  "Pick 5 random colors from this list, allowing repeats.",
+  "Give me 3 weighted picks from these options, favoring the first two.",
+  "Randomly select 10 items from the given set with replacement."
+ ],
+ "397": [
+  "Shuffle this playlist of songs into a random order.",
+  "Randomize the order of these participant names for the raffle.",
+  "Mix up the items in this list so they appear in a different sequence."
+ ],
+ "398": [
+  "Pick 5 distinct numbers from this list of 20 for me.",
+  "Select three different winners at random from the pool of contestants.",
+  "Draw 4 unique cards from the deck without putting any back."
+ ],
+ "399": [
+  "Generate a 64-character random hex string for me.",
+  "I need a cryptographically secure token with 16 bytes of randomness.",
+  "Create a random hexadecimal secret using 48 bytes."
+ ],
+ "400": [
+  "Give me a random number between 0 and 99.",
+  "Pick a secure random integer less than 50.",
+  "I need an unpredictable whole number from 0 up to but not including 1000."
+ ],
+ "401": [
+  "Turn this outline into a visual mind map for me.",
+  "Please render my notes as an interactive mind map diagram.",
+  "I need this markdown document displayed as a branching mind map."
+ ],
+ "402": [
+  "Find recent articles about zero-knowledge rollups and their adoption trends.",
+  "What are the latest developments in decentralized identity protocols?",
+  "Pull up research on tokenomics models for layer-2 networks."
+ ],
+ "403": [
+  "Draft a structured investigation outline for comparing Layer 2 scaling solutions before I start collecting sources.",
+  "Lay out a step-by-step research roadmap for evaluating DeFi lending protocols and their risk models.",
+  "Give me an organized plan of attack for studying NFT marketplace dynamics over the next two weeks."
+ ],
+ "404": [
+  "Find recent papers and articles about zero-knowledge rollups and their scalability tradeoffs.",
+  "What are the latest developments and discussions around restaking protocols in Ethereum?",
+  "Summarize current research on MEV mitigation strategies across major blockchains."
+ ],
+ "405": [
+  "Mark the research report on L2 rollups as complete.",
+  "Change the progress of the token audit task to finished.",
+  "Set the status of the DeFi protocol review to done."
+ ],
+ "406": [
+  "Pull the full text from that article link so I can read it here.",
+  "Grab the contents of this webpage and summarize what it says.",
+  "Can you retrieve the body of the page at this URL for me?"
+ ],
+ "407": [
+  "Find the original documentation for this smart contract standard.",
+  "Pull up the primary source behind these on-chain governance claims.",
+  "Locate the official spec that defines this token interface."
+ ],
+ "408": [
+  "Show me all the available resources in this Web3 research server.",
+  "What items can I access from the Web3 Research MCP?",
+  "Give me a rundown of everything this server has to offer."
+ ],
+ "409": [
+  "Find the original whitepaper behind this new DeFi protocol and summarize its key claims.",
+  "Pull up the official documentation and audit reports for this smart contract before I invest.",
+  "Trace where this token's project team published their roadmap and tokenomics details."
+ ],
+ "410": [
+  "Can you pull up the latest on-chain metrics and holder distribution for the PEPE token?",
+  "I need a quick rundown on the tokenomics and recent activity of this new DeFi project's coin.",
+  "Dig into the contract details and trading history for the token at this address."
+ ],
+ "411": [
+  "Please remove the note titled \"Meeting Minutes\" from my workspace.",
+  "Get rid of the note at permalink project-alpha/overview.",
+  "I no longer need the grocery list note—can you erase it?"
+ ],
+ "412": [
+  "Show me what's inside the notes file at projects/roadmap.md.",
+  "Can you pull up the raw text of the document I saved under that permalink?",
+  "I need to see the full contents of my meeting-notes file from yesterday."
+ ],
+ "413": [
+  "Pull up my notes on the search feature so we can pick up where we left off.",
+  "Load everything in the projects/basic-memory folder so I can review our earlier work.",
+  "Bring back the context from our discussion two days ago about the API design."
+ ],
+ "414": [
+  "What have I been working on in my notes over the past few days?",
+  "Show me everything I added or changed since yesterday.",
+  "Give me a rundown of my knowledge base updates from last week."
+ ],
+ "415": [
+  "Find any notes I've written about the Q3 marketing plan.",
+  "Look through my knowledge base for mentions of the onboarding checklist.",
+  "Pull up everything related to the Henderson client project."
+ ],
+ "416": [
+  "Show me the contents of my meeting notes from last Tuesday.",
+  "Pull up the markdown file titled 'Project Roadmap' so I can review it.",
+  "Can you open the note at that permalink I shared earlier?"
+ ],
+ "417": [
+  "Show me the contents of my meeting notes from yesterday in a readable format.",
+  "Open up that recipe I saved last week so I can read through it.",
+  "Pull up my project ideas document and display it nicely for me."
+ ],
+ "418": [
+  "Save a new markdown file summarizing today's meeting notes.",
+  "Update my project ideas document with the latest brainstorming points.",
+  "Create a note capturing the key takeaways from this research article."
+ ],
+ "419": [
+  "Map out the relationships between these research topics in a visual diagram I can open in Obsidian.",
+  "Create a visual board showing how these ideas connect so I can see the big picture.",
+  "Lay out these concepts and their links on an interactive visual map for my notes."
+ ],
+ "420": [
+  "What files and folders are in my notes directory?",
+  "Show me what's inside the projects folder, including subfolders a couple levels deep.",
+  "Can you give me a listing of everything in the current directory, skipping hidden files?"
+ ],
+ "421": [
+  "Add a new paragraph to the end of my meeting notes from yesterday.",
+  "Replace the outdated project deadline in the roadmap document with the new date.",
+  "Insert a summary at the top of my research journal entry."
+ ],
+ "422": [
+  "Relocate my meeting notes from the inbox folder to the projects directory.",
+  "Please transfer the recipe document into the archive section.",
+  "Shift that draft over to the completed work folder."
+ ],
+ "423": [
+  "Is my file synchronization finished yet?",
+  "Can you show me how far along the indexing process is?",
+  "Are there any errors from the background sync operations?"
+ ],
+ "424": [
+  "What projects do I have in Basic Memory right now?",
+  "Show me all my available memory projects and which one is active.",
+  "Can you list my Basic Memory projects along with their statuses?"
+ ],
+ "425": [
+  "Please move me over to the work-notes project so I can keep going there.",
+  "Can you make personal-journal the active project from now on?",
+  "I'd like to continue working in a different project context—switch to research-2024."
+ ],
+ "426": [
+  "Which project am I working in right now?",
+  "Tell me the name and basic stats of the active project.",
+  "What's the current project and how big is it?"
+ ],
+ "427": [
+  "Make my work-notes project the default from now on.",
+  "I want the server to use a different project by default, specifically my research vault.",
+  "Please change the default project setting to personal-journal."
+ ],
+ "428": [
+  "Set up a new Basic Memory project called \"research-notes\" in ~/Documents/research.",
+  "I need a fresh workspace named \"client-work\" stored at /home/user/projects/clients, and please make it my default.",
+  "Initialize a memory project for my thesis at ~/writing/thesis."
+ ],
+ "429": [
+  "Please remove the old-project from Basic Memory's configuration since we don't need it tracked anymore.",
+  "I want to stop tracking my notes project in Basic Memory without deleting any files.",
+  "Can you unregister the archived project from Basic Memory so it no longer shows up?"
+ ],
+ "430": [
+  "Spin up a fresh nginx container for me.",
+  "I need a new Ubuntu box running so I can test something.",
+  "Launch an isolated Redis instance in Docker."
+ ],
+ "431": [
+  "Spin up the services defined in my compose file on the server.",
+  "Launch the multi-container application described in docker-compose.yml.",
+  "Bring up the whole stack from my Compose configuration now."
+ ],
+ "432": [
+  "Show me the most recent output from the nginx container.",
+  "What's the container saying in its logs right now?",
+  "Pull up the latest log entries for my web service."
+ ],
+ "433": [
+  "Show me every container currently on my Docker host.",
+  "What containers do I have running or stopped right now?",
+  "Give me an overview of all the Docker containers on this machine."
+ ],
+ "434": [
+  "What's the date today in Shanghai?",
+  "I need to know today's date so I can book a train for next Monday.",
+  "Tell me the current day in China so I can figure out what tomorrow is."
+ ],
+ "435": [
+  "List all the train station codes for stations located in Beijing.",
+  "What station codes correspond to the railway stations in Shanghai?",
+  "I need the names and codes of every train station in Guangzhou."
+ ],
+ "436": [
+  "What's the station code for Beijing so I can search for trains from there?",
+  "I need the station code for Shanghai to use as my destination.",
+  "Can you look up the station code for Guangzhou for my ticket search?"
+ ],
+ "437": [
+  "What's the station code for Beijing South Railway Station?",
+  "I need the station code for Shanghai Hongqiao so I can book a ticket.",
+  "Look up the station code for Guangzhou East station for me."
+ ],
+ "438": [
+  "What station has the telecode VNP?",
+  "Look up the station details for the code BJP, please.",
+  "Can you tell me which station corresponds to the telecode SHH?"
+ ],
+ "439": [
+  "帮我查一下明天从北京到上海还有没有高铁票。",
+  "看看后天广州到成都的动车余票情况。",
+  "我想知道下周一早上从杭州去南京的车次还剩多少座位。"
+ ],
+ "440": [
+  "帮我看看从北京到广州有没有中转的车票，前十个结果就行。",
+  "我想查一下上海到成都的联程余票，最多列十条。",
+  "有没有从杭州到西安需要换乘的火车票？给我看看前十个。"
+ ],
+ "441": [
+  "What stations does train G123 stop at between Beijing and Shanghai?",
+  "Show me the timetable and stops for the D456 train along its route.",
+  "I want to know all the intermediate stops and arrival times for train Z789."
+ ],
+ "442": [
+  "What shadcn/ui components can I use in my project?",
+  "Show me the full catalog of available shadcn/ui building blocks.",
+  "I need an overview of every component offered by shadcn/ui."
+ ],
+ "443": [
+  "Show me everything about the Button component from shadcn/ui.",
+  "What props and usage details does the shadcn Dialog component have?",
+  "Pull up the full documentation for the shadcn Card component."
+ ],
+ "444": [
+  "Show me how to use the Button component from shadcn/ui.",
+  "Can you pull up some code samples for the Dialog component?",
+  "I need usage snippets for the shadcn Card component."
+ ],
+ "445": [
+  "Find me a date picker component from shadcn/ui.",
+  "Which shadcn/ui components are available for building dialog modals?",
+  "Look up shadcn/ui components related to navigation menus."
+ ],
+ "446": [
+  "What are the current settings for this server, including which directories I'm allowed to access?",
+  "Show me the full configuration so I can check the file read and write limits.",
+  "Can you pull up the server's config to see if telemetry is enabled and which shell is the default?"
+ ],
+ "447": [
+  "Please update the default shell to zsh for this session.",
+  "Add /home/user/projects to the list of directories the agent is allowed to access.",
+  "Increase the maximum number of lines read from a file to 5000."
+ ],
+ "448": [
+  "Show me the first 20 lines of the config file at /etc/nginx/nginx.conf.",
+  "Can you pull up the contents of my notes.txt so I can review what I wrote?",
+  "Grab the last 50 lines of the server log to see what errors came up."
+ ],
+ "449": [
+  "Can you pull up the contents of config.json, package.json, and README.md all at once so I can compare them?",
+  "I need to see what's inside both the .env file and the settings.yaml file together.",
+  "Grab the text from notes.txt and the screenshot diagram.png so I can review them side by side."
+ ],
+ "450": [
+  "Create a new Python script at /home/user/hello.py that prints a greeting and saves it to disk.",
+  "Add a few more lines to the end of my notes.txt file describing today's meeting.",
+  "Save the configuration settings I just described into a fresh config.json file."
+ ],
+ "451": [
+  "Set up a new folder called projects/2025 under my home directory.",
+  "Make sure the path /var/data/reports exists, creating any missing parent folders along the way.",
+  "Please establish a nested directory structure at /tmp/build/assets/images."
+ ],
+ "452": [
+  "What files and folders are in /home/user/projects?",
+  "Show me the contents of the C:\\Users\\Alice\\Documents directory.",
+  "Can you give me a breakdown of everything inside /var/log?"
+ ],
+ "453": [
+  "Please relocate the report.docx from my Downloads folder into the Documents/Projects directory.",
+  "Rename the file notes.txt to meeting-notes.txt in the same folder.",
+  "Take the entire archive folder from the desktop and put it under /backup/2024."
+ ],
+ "454": [
+  "Can you look for any files with 'report' in the name under my Documents folder?",
+  "I need to track down all files containing 'budget' somewhere in the /home/user/projects directory.",
+  "Please scan the C:\\Users\\Alex\\Downloads folder for anything matching 'invoice'."
+ ],
+ "455": [
+  "Find all files in the project that reference the deprecated `getUserData` function.",
+  "Which source files contain the string 'TODO: refactor' along with a couple of surrounding lines?",
+  "Look through the codebase for any usage of the old authentication API."
+ ],
+ "456": [
+  "Can you tell me when the config file was last changed and how big it is?",
+  "I need to see the permissions and creation date for the folder at /home/user/projects.",
+  "How many lines does notes.txt have and where would I append new content?"
+ ],
+ "457": [
+  "Change the port number from 8080 to 3000 in the config file.",
+  "Fix the typo in the README where it says 'recieve' instead of 'receive'.",
+  "Update the function name in utils.py from getData to fetchData."
+ ],
+ "458": [
+  "Can you open a terminal and run a quick Python script to summarize the sales data in report.csv?",
+  "I need you to launch a shell session and count the error lines in server.log.",
+  "Please spin up a command-line process to parse the JSON file and print its top-level keys."
+ ],
+ "459": [
+  "Show me what the script has printed so far and tell me if it's waiting for my input.",
+  "Check whether the background job finished and grab whatever it wrote to the console.",
+  "Pull the latest lines from the running REPL and let me know if it's ready for the next command."
+ ],
+ "460": [
+  "Start a Python session and load the sales.csv file so we can inspect its columns and first few rows.",
+  "Launch a Node.js REPL and run a quick script to parse the JSON config and print the parsed object.",
+  "Open an interactive shell process and feed it commands to compute summary statistics on the local dataset."
+ ],
+ "461": [
+  "Kill that stuck terminal session right now.",
+  "Please forcibly stop the running shell process that's hanging.",
+  "End the active terminal session immediately, it's frozen."
+ ],
+ "462": [
+  "Can you check what terminal sessions are currently running and whether any are waiting for input?",
+  "Show me the active processes along with their PIDs and how long they've been running.",
+  "I need to see if my REPL is still alive and blocked before I send it more commands."
+ ],
+ "463": [
+  "What's currently running on my computer and how much memory is each program using?",
+  "Show me all the active processes along with their CPU and RAM consumption.",
+  "Can you check which programs are open right now and list their process IDs?"
+ ],
+ "464": [
+  "Please force quit the process with PID 4821 that's stuck and unresponsive.",
+  "Use Desktop Commander to terminate the running process identified by PID 9930.",
+  "That background task with PID 1573 is hanging—go ahead and end it."
+ ],
+ "465": [
+  "Show me how often each tool has been called and how many of those calls succeeded or failed.",
+  "Pull up the performance metrics and error rates so I can figure out what's been going wrong.",
+  "I need a summary of tool usage and reliability numbers for debugging purposes."
+ ],
+ "466": [
+  "I'd like to share my thoughts about this app, can you pull up the feedback page for me?",
+  "Please open the survey so I can tell you what I think of Desktop Commander.",
+  "Go ahead and launch the comment form so I can leave some feedback."
+ ],
+ "467": [
+  "Open the page at https://example.com so we can see what's there.",
+  "Go to the company's homepage and load it in the browser.",
+  "Take me to https://news.ycombinator.com and show me the site."
+ ],
+ "468": [
+  "Capture what the page looks like right now so I can see the layout.",
+  "Grab an image of the login form element on the screen.",
+  "Show me a visual snapshot of the current browser view."
+ ],
+ "469": [
+  "Press the login button on the current page.",
+  "Go ahead and click the submit link to continue.",
+  "Tap the search icon so the results load."
+ ],
+ "470": [
+  "Type my email address into the login form's username box.",
+  "Enter the search query \"wireless headphones\" into the site's search bar.",
+  "Put my shipping address into the checkout page's address field."
+ ],
+ "471": [
+  "Pick the option labeled 'Express Shipping' from the delivery method dropdown.",
+  "Choose 'California' in the state selection field on the checkout form.",
+  "Set the quantity dropdown to 3 on the product page."
+ ],
+ "472": [
+  "Move the mouse pointer over the login button so its tooltip appears.",
+  "Hover the cursor on the third product card in the grid.",
+  "Position the pointer over the dropdown menu to reveal its options."
+ ],
+ "473": [
+  "Run some JavaScript in the browser console to extract all the links on the page.",
+  "Execute a script in the page's console that returns the current scroll position.",
+  "Use the browser console to evaluate a snippet that counts the number of images on this site."
+ ],
+ "474": [
+  "Add the tags \"sunset\" and \"beach\" along with a short description to vacation.jpg.",
+  "Update photo_042.png so it lists Grandma Rose and the location as Portland.",
+  "Save a caption and keyword list into the product shot I just uploaded."
+ ],
+ "475": [
+  "Can you grab the full page source from example.com for me?",
+  "I need the raw markup of that article's webpage to inspect its structure.",
+  "Please pull down the HTML content of the site at https://news.ycombinator.com."
+ ],
+ "476": [
+  "Can you grab the contents of example.com and give them to me in Markdown format?",
+  "Please pull down that blog post and convert it to readable Markdown for me.",
+  "I need the text of the page at https://news.site.org/article as Markdown."
+ ],
+ "477": [
+  "Pull the readable text from example.com so I can skim it.",
+  "Grab the article at https://news.site/story and give me just the words, no markup.",
+  "What does the page at https://docs.example.org/guide say in plain text?"
+ ],
+ "478": [
+  "Pull the JSON data from https://api.example.com/data.json and show me what's inside.",
+  "Grab the contents of that JSON file hosted at the URL I gave you.",
+  "Download and parse the JSON located at https://example.org/config.json."
+ ],
+ "479": [
+  "What's the current exchange rate from USD to NOK?",
+  "Can you look up how many Norwegian kroner one euro is worth today?",
+  "I need the latest conversion rate between GBP and NOK."
+ ],
+ "480": [
+  "Can you show me what's inside the config.yaml file in the project root?",
+  "I need to see the last 20 lines of the server log to check for errors.",
+  "Please pull up the contents of notes.txt so I can review what was written there."
+ ],
+ "481": [
+  "Compare the contents of config.yaml and config.backup.yaml to see what changed.",
+  "Pull in all the markdown files in the docs folder so I can check them for consistency.",
+  "Grab the text from every .log file in the logs directory and summarize the errors."
+ ],
+ "482": [
+  "Save this meeting summary as notes.txt in the project folder.",
+  "Replace the contents of config.json with the updated settings I just gave you.",
+  "Create a new file called todo.md and put these tasks in it."
+ ],
+ "483": [
+  "Replace the third line in config.yaml with the new timeout value.",
+  "Swap out the old function signature in utils.py for the updated one.",
+  "Change the copyright year on line 2 of the LICENSE file to 2025."
+ ],
+ "484": [
+  "Set up the folder structure for my new project with src, tests, and docs subfolders.",
+  "Make sure the path /data/exports/2024 exists before I start writing files there.",
+  "Please create a nested directory called assets/images/icons for storing the graphics."
+ ],
+ "485": [
+  "What files and folders are in my Documents directory?",
+  "Show me what's inside the project folder on the desktop.",
+  "Can you check what's stored in the downloads folder?"
+ ],
+ "486": [
+  "Show me everything inside the /projects folder along with how big each item is.",
+  "What files and subfolders are in my Documents directory, and what are their sizes?",
+  "Give me a breakdown of the contents of /var/log including file sizes."
+ ],
+ "487": [
+  "Show me the full folder layout under the project root.",
+  "List everything inside the src directory and its subfolders.",
+  "Give me a hierarchical view of all files and directories in the workspace."
+ ],
+ "488": [
+  "Rename the file report.txt to final_report.txt in the same folder.",
+  "Move the notes.md file from the drafts directory into the archive folder.",
+  "Relocate the project folder to the backup directory on the same drive."
+ ],
+ "489": [
+  "Find all PDF files anywhere under my Documents folder.",
+  "Where are the files with 'budget' in their name located on this drive?",
+  "Locate every folder named 'backup' in the project directory tree."
+ ],
+ "490": [
+  "When was the report.pdf file last changed?",
+  "Tell me the size and permissions of the config directory.",
+  "Can you check what type of file notes.txt is and when it was created?"
+ ],
+ "491": [
+  "Which folders am I able to browse with this server?",
+  "Show me the directories I have permission to access.",
+  "Before I open any files, tell me what locations are available to me."
+ ],
+ "492": [
+  "Find recent arXiv papers about diffusion models for image generation.",
+  "Can you look up research on quantum error correction published on arXiv?",
+  "I need a list of arXiv preprints related to graph neural networks from the last year."
+ ],
+ "493": [
+  "Grab the PDF of that paper on quantum error correction so I can read it later.",
+  "Fetch the latest preprint by Yoshua Bengio and save it to my resources.",
+  "Pull down the full text of arXiv:2301.12345 for me, please."
+ ],
+ "494": [
+  "Show me all the papers currently available in the library.",
+  "What documents do you have stored that I can access?",
+  "Give me a rundown of every paper in the collection."
+ ],
+ "495": [
+  "Show me the complete text of the paper I saved earlier, formatted in markdown.",
+  "Pull up the full contents of that stored research article so I can review it.",
+  "I need to see everything in the paper we downloaded—please display it in markdown."
+ ],
+ "496": [
+  "Show me what the chessboard looks like right now.",
+  "Can you display the current position on the board?",
+  "I'd like to see a picture of the game as it stands."
+ ],
+ "497": [
+  "Which side is up next to move?",
+  "Tell me whether it's white's or black's move right now.",
+  "Whose move is it at the moment?"
+ ],
+ "498": [
+  "What moves can I make right now?",
+  "Show me all the legal moves available in this position.",
+  "List every possible move for the side to play."
+ ],
+ "499": [
+  "Please play e4 for me.",
+  "Advance my knight to f3.",
+  "Capture the piece on e5 with my bishop."
+ ],
+ "500": [
+  "Let's start a fresh chess match, and I'll take the white pieces.",
+  "Reset the board so we can begin a new game with me playing black.",
+  "I'd like to kick off another round of chess as the white player, please."
+ ],
+ "501": [
+  "Show me the board from this game the first time a bishop is on a3.",
+  "In the PGN below, find when a knight first lands on f6 and display that position.",
+  "Can you pull up an image of the earliest moment in the game where the king sits on g1?"
+ ],
+ "502": [
+  "Who registered example.com and when does it expire?",
+  "Can you pull up the registration details for openai.com?",
+  "I need to check who owns that website and its contact info."
+ ],
+ "503": [
+  "Who owns the .io registry and when was it established?",
+  "Can you pull up the registration details for the .dev domain extension?",
+  "I'd like to see the WHOIS record for the .app top-level domain."
+ ],
+ "504": [
+  "Find out who owns the IP address 8.8.8.8.",
+  "Can you check the registration details for 192.168.1.1?",
+  "I need the ownership records for the address 203.0.113.5."
+ ],
+ "505": [
+  "Find out which organization is behind AS15169.",
+  "Can you pull the registration details for the network with ASN 13335?",
+  "I need to know who owns autonomous system number 8075."
+ ],
+ "506": [
+  "Duplicate the current worksheet so I can edit a copy without touching the original.",
+  "Make a second copy of the Sales tab in this workbook.",
+  "Clone the summary sheet into a new tab named Summary_Backup."
+ ],
+ "507": [
+  "Turn the selected range in my spreadsheet into a formatted table.",
+  "Please convert the data in Sheet1 into an Excel table with headers.",
+  "Make a proper table out of the rows I just entered."
+ ],
+ "508": [
+  "What sheets are in the spreadsheet at C:\\Reports\\sales.xlsx?",
+  "Can you show me the tab names and details for the workbook budget.xlsx?",
+  "List out every worksheet contained in the file data.xlsx for me."
+ ],
+ "509": [
+  "Show me the first 20 rows of the Sales sheet in quarterly_report.xlsx.",
+  "Pull the data from the Inventory tab so I can review what's in stock.",
+  "Can you fetch the contents of the Budget worksheet, starting from row 50?"
+ ],
+ "510": [
+  "Put the numbers 10, 20, and 30 into cells A1 through A3 on the current spreadsheet.",
+  "Fill the range B2:B5 with the quarterly revenue figures I listed.",
+  "Add the header row \"Name, Age, City\" to the top of my worksheet."
+ ],
+ "511": [
+  "Pull the DeepWiki documentation for the facebook/react repository and give it to me as Markdown.",
+  "Can you grab the DeepWiki page for the langchain-ai/langchain repo so I can read it here?",
+  "I need the Markdown version of the DeepWiki content for the microsoft/vscode repository."
+ ],
+ "512": [
+  "Can you pull in the audio from this track so we can start analyzing it?",
+  "I need the waveform data from that recording loaded up, starting 30 seconds in for about a minute.",
+  "Please ingest this sound file and give me back the time series path."
+ ],
+ "513": [
+  "How long is this audio clip in seconds?",
+  "Tell me the total length of the provided time series.",
+  "What's the playback duration of this recording?"
+ ],
+ "514": [
+  "What's the beats per minute of this track?",
+  "Can you figure out how fast this song is playing?",
+  "Estimate the BPM for the audio clip from 10 to 30 seconds."
+ ],
+ "515": [
+  "Can you extract the pitch-class content from this audio CSV using a constant-Q transform?",
+  "I need a chromagram of my song file to analyze its harmonic structure.",
+  "Please generate a 12-bin chroma representation from the harmonic component of this audio time series."
+ ],
+ "516": [
+  "Extract the mel-frequency cepstral coefficients from the harmonic component of my audio file for spectral analysis.",
+  "I need a compact spectral representation of this track's harmonics to compare timbres across recordings.",
+  "Please analyze the cepstral features of the harmonic-only audio series I saved as a CSV."
+ ],
+ "517": [
+  "Can you find the tempo and beat positions of this song?",
+  "I need the rhythmic pulse of the audio mapped out in seconds.",
+  "Analyze this track and tell me where the beats fall."
+ ],
+ "518": [
+  "Grab the audio file from this link so we can analyze it.",
+  "Please fetch the track at https://example.com/song.mp3 and save it locally.",
+  "Pull down whatever is hosted at that URL so I can inspect the recording."
+ ],
+ "519": [
+  "Grab the audio from this YouTube link so I can analyze it.",
+  "Can you save this video's sound to a file for me? https://youtu.be/example",
+  "Pull down the track from that YouTube URL and give me the file path."
+ ],
+ "520": [
+  "Find recent arXiv papers about diffusion models for image generation.",
+  "Show me papers authored by Yann LeCun on self-supervised learning.",
+  "Look up arXiv preprints on graph neural networks in the cs.LG category."
+ ],
+ "521": [
+  "Pull up the abstract and available formats for arXiv paper 2301.12345.",
+  "I need the full details and abstract for that specific arXiv entry I mentioned.",
+  "Can you fetch the abstract and download options for this arXiv paper?"
+ ],
+ "522": [
+  "What arXiv subject categories can I search in?",
+  "Show me the list of arXiv classification codes and their usage.",
+  "Which arXiv categories are available for filtering papers?"
+ ],
+ "523": [
+  "Refresh the saved arXiv category list from the official site so it reflects the newest taxonomy.",
+  "Please pull the latest subject classifications from arxiv.org and update what we have stored.",
+  "Sync our local copy of arXiv's category scheme with the current version online."
+ ],
+ "524": [
+  "What's the current price of gold right now?",
+  "Can you check how much Bitcoin is trading for at the moment?",
+  "I need the latest spot price for silver."
+ ]
+}
