@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gateway:
+    name: Java 网关单测
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - run: mvn -B -ntp test
+        working-directory: gateway
+
+  python:
+    name: 检索服务与评测脚本单测
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # 单测用假向量模型，不需要 torch / sentence-transformers
+      - run: pip install "numpy<2.3" pytest "mcp>=1.25,<2" openai
+      - run: python -m pytest -q router-service/tests testbed/tests
