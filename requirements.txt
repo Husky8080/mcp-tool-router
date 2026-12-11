@@ -1,0 +1,13 @@
+# 检索服务 + 离线实验 + 测试床（Python 3.12）
+# torch 单独安装：TITAN Xp 等 Pascal 显卡（sm_61）要用 cu121 版本，例如 torch==2.5.1+cu121
+transformers>=4.51,<4.57
+sentence-transformers>=3.4,<5
+numpy<2.3
+fastapi
+uvicorn[standard]
+httpx
+openai
+tiktoken
+modelscope
+# mcp 2.x 的客户端和底层 Server 接口不兼容（函数改名、字段改为 snake_case），本项目基于 1.x
+mcp>=1.25,<2

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+*.log
+gateway/target/
+logs/
+# 运行时产物（PID、日志、钉住的工具哈希等）
+run/
+# LLM 调用缓存：体积大，且只用于复现
+experiments/assets/llm_cache/
+experiments/results/llm_cache*/
+# LiveMCPBench 原始数据（Apache-2.0），按 data/README.md 下载
+data/raw/
