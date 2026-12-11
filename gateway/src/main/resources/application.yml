@@ -1,0 +1,36 @@
+server:
+  port: 8080
+  address: 127.0.0.1   # 只监听本机，对外通过 SSH 隧道或反向代理
+
+spring:
+  application:
+    name: mcp-tool-router-gateway
+  mvc:
+    async:
+      request-timeout: -1   # MCP 的 SSE 流是长连接
+
+router:
+  retrieval-url: http://127.0.0.1:8090
+  retrieval-timeout-ms: 3000
+  upstreams-file: ${UPSTREAMS_FILE:upstreams.json}
+  api-keys: ${ROUTER_API_KEYS:}
+  search-rate:
+    capacity: 60
+    refill-per-second: 5
+  call-rate:
+    capacity: 30
+    refill-per-second: 2
+  result-max-chars: 6000
+  confirm-writes: true
+  audit-file: ${AUDIT_FILE:logs/audit.jsonl}
+  upstream-init-threads: 8
+  guard:
+    mode: ${GUARD_MODE:enforce}          # enforce 拦截 / monitor 只记录 / off
+    pin-file: ${GUARD_PIN_FILE:logs/guard-pins.json}
+    threshold: 3
+    wrap-results: true
+    llm-review: ${GUARD_LLM_REVIEW:false}  # 规则灰区的新工具交给检索服务的 /v1/guard/review 复核
+
+logging:
+  level:
+    io.modelcontextprotocol: WARN

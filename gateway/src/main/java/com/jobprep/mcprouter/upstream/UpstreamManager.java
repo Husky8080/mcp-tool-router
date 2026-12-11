@@ -1,0 +1,351 @@
+package com.jobprep.mcprouter.upstream;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.stream.Collectors;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.jobprep.mcprouter.config.RouterProperties;
+import com.jobprep.mcprouter.policy.ToolGuard;
+import com.jobprep.mcprouter.retrieval.RetrievalClient;
+import io.modelcontextprotocol.client.McpClient;
+import io.modelcontextprotocol.client.McpSyncClient;
+import io.modelcontextprotocol.client.transport.ServerParameters;
+import io.modelcontextprotocol.client.transport.StdioClientTransport;
+import io.modelcontextprotocol.json.McpJsonDefaults;
+import io.modelcontextprotocol.json.McpJsonMapper;
+import io.modelcontextprotocol.spec.McpSchema;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.DisposableBean;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+/**
+ * 管理到所有上游 MCP 服务器的连接：并行初始化、拉取工具列表并同步到检索索引、
+ * 监听 tools/list_changed 让索引失效重建、定时健康检查与断线重连、每个上游一个熔断器。
+ * 工具在进入索引之前要经过 {@link ToolGuard} 准入：被隔离或定义变更待审批的工具不进索引、不能调用。
+ */
+@Component
+public class UpstreamManager implements DisposableBean {
+
+    private static final Logger log = LoggerFactory.getLogger(UpstreamManager.class);
+
+    private final RouterProperties props;
+
+    private final RetrievalClient retrieval;
+
+    private final ObjectMapper om;
+
+    private final ToolGuard guard;
+
+    private final McpJsonMapper mcpJson = McpJsonDefaults.getMapper();
+
+    private final Map<String, Upstream> upstreams = new ConcurrentHashMap<>();
+
+    private ExecutorService pool;
+
+    public UpstreamManager(RouterProperties props, RetrievalClient retrieval, ObjectMapper om, ToolGuard guard) {
+        this.props = props;
+        this.retrieval = retrieval;
+        this.om = om;
+        this.guard = guard;
+    }
+
+    public static final class Upstream {
+
+        final UpstreamSpec spec;
+
+        final CircuitBreaker breaker = new CircuitBreaker(5, 30_000);
+
+        volatile McpSyncClient client;
+
+        /** 上游声明的全部工具 */
+        volatile List<McpSchema.Tool> tools = List.of();
+
+        /** 通过准入、可以进索引和被调用的工具 */
+        volatile List<McpSchema.Tool> exposed = List.of();
+
+        volatile String status = "starting";
+
+        volatile String lastError;
+
+        volatile boolean indexed;
+
+        Upstream(UpstreamSpec spec) {
+            this.spec = spec;
+        }
+    }
+
+    @EventListener(ApplicationReadyEvent.class)
+    public void start() throws Exception {
+        Path file = Path.of(props.upstreamsFile());
+        if (!Files.exists(file)) {
+            log.warn("upstreams file {} not found; gateway starts with no upstream", file.toAbsolutePath());
+            return;
+        }
+        List<UpstreamSpec> specs = om.readValue(file.toFile(), new TypeReference<>() {
+        });
+        pool = Executors.newFixedThreadPool(Math.max(1, props.upstreamInitThreads()));
+        long t0 = System.currentTimeMillis();
+        var futures = new ArrayList<java.util.concurrent.Future<?>>();
+        for (UpstreamSpec s : specs) {
+            Upstream u = new Upstream(s);
+            upstreams.put(s.name(), u);
+            futures.add(pool.submit(() -> connect(u)));
+        }
+        for (var f : futures) {
+            f.get();
+        }
+        long up = upstreams.values().stream().filter(u -> "up".equals(u.status)).count();
+        log.info("connected {}/{} upstreams, {} tools, in {} ms", up, specs.size(), catalogSize(),
+                System.currentTimeMillis() - t0);
+    }
+
+    private void connect(Upstream u) {
+        try {
+            ServerParameters params = ServerParameters.builder(u.spec.command()).args(u.spec.args()).env(u.spec.env())
+                    .build();
+            McpSyncClient client = McpClient.sync(new StdioClientTransport(params, mcpJson))
+                    .requestTimeout(Duration.ofSeconds(30))
+                    .initializationTimeout(Duration.ofSeconds(60))
+                    .clientInfo(new McpSchema.Implementation("mcp-tool-router", "0.1.0"))
+                    .toolsChangeConsumer(tools -> onToolsChanged(u, tools))
+                    .build();
+            client.initialize();
+            u.client = client;
+            u.tools = listAllTools(client);
+            u.exposed = guard.admit(u.spec.name(), u.tools);
+            u.status = "up";
+            u.lastError = null;
+            syncIndex(u);
+        }
+        catch (Exception e) {
+            u.status = "down";
+            u.lastError = e.toString();
+            log.warn("upstream {} connect failed: {}", u.spec.name(), e.toString());
+        }
+    }
+
+    private List<McpSchema.Tool> listAllTools(McpSyncClient client) {
+        List<McpSchema.Tool> all = new ArrayList<>();
+        String cursor = null;
+        do {
+            McpSchema.ListToolsResult r = client.listTools(cursor);
+            all.addAll(r.tools());
+            cursor = r.nextCursor();
+        }
+        while (cursor != null && !cursor.isEmpty());
+        return all;
+    }
+
+    /** 上游通知工具列表变化：更新本地目录，并让检索索引里该服务器的工具整体失效重建。 */
+    private void onToolsChanged(Upstream u, List<McpSchema.Tool> tools) {
+        log.info("upstream {} tools/list_changed: {} tools", u.spec.name(), tools.size());
+        u.tools = List.copyOf(tools);
+        u.exposed = guard.admit(u.spec.name(), u.tools);
+        syncIndex(u);
+    }
+
+    /** 运维审批某个工具的当前定义后，重新准入并同步该服务器的索引。 */
+    public boolean approve(String server, String tool) {
+        Upstream u = upstreams.get(server);
+        if (u == null || !guard.approve(server, tool)) {
+            return false;
+        }
+        u.exposed = guard.admit(server, u.tools);
+        syncIndex(u);
+        return true;
+    }
+
+    private void syncIndex(Upstream u) {
+        try {
+            retrieval.replaceServer(u.spec.name(), u.spec.description(), u.exposed);
+            u.indexed = true;
+        }
+        catch (Exception e) {
+            u.indexed = false;
+            log.warn("index sync for {} failed (will retry): {}", u.spec.name(), e.toString());
+        }
+    }
+
+    /** 每 30 秒：重连掉线的上游；检索服务重启丢了索引时整体重推。 */
+    @Scheduled(fixedDelay = 30_000, initialDelay = 30_000)
+    public void healthCheck() {
+        int indexed = retrieval.indexedToolCount();
+        boolean reindexAll = indexed >= 0 && indexed < catalogSize();
+        for (Upstream u : upstreams.values()) {
+            if (!"up".equals(u.status) || u.client == null) {
+                pool.submit(() -> connect(u));
+                continue;
+            }
+            try {
+                u.client.ping();
+            }
+            catch (Exception e) {
+                u.status = "down";
+                u.lastError = "ping failed: " + e;
+                closeQuietly(u);
+                continue;
+            }
+            if (reindexAll || !u.indexed) {
+                syncIndex(u);
+            }
+        }
+    }
+
+    public McpSchema.CallToolResult call(String server, String tool, Map<String, Object> arguments) {
+        Upstream u = upstreams.get(server);
+        if (u == null) {
+            throw new IllegalArgumentException("unknown server: " + server);
+        }
+        if (!u.breaker.allowRequest()) {
+            throw new IllegalStateException("upstream " + server + " circuit is open, try later");
+        }
+        McpSyncClient c = u.client;
+        if (c == null || !"up".equals(u.status)) {
+            u.breaker.onFailure();
+            throw new IllegalStateException("upstream " + server + " is down: " + u.lastError);
+        }
+        try {
+            McpSchema.CallToolResult r = c.callTool(McpSchema.CallToolRequest.builder(tool).arguments(arguments).build());
+            u.breaker.onSuccess(); // 工具自身返回 isError 属于业务错误，不计入熔断
+            return r;
+        }
+        catch (RuntimeException e) {
+            u.breaker.onFailure();
+            throw e;
+        }
+    }
+
+    public Optional<McpSchema.Tool> findTool(String server, String name) {
+        Upstream u = upstreams.get(server);
+        if (u == null) {
+            return Optional.empty();
+        }
+        return u.exposed.stream().filter(t -> t.name().equals(name)).findFirst();
+    }
+
+    /**
+     * server 名对不上时的候选：Agent 经常把很长的服务器名缩写或改写（如把 "mcp-server-git: A git MCP server" 写成
+     * "mcp-server-git"）。只在已准入的工具里找：工具名在所有上游中唯一就直接用；否则按归一化后的名字互相包含来缩小范围。
+     */
+    public List<String> resolveServer(String server, String tool) {
+        List<String> owners = upstreams.values().stream()
+                .filter(u -> u.exposed.stream().anyMatch(t -> t.name().equals(tool)))
+                .map(u -> u.spec.name()).sorted().toList();
+        return narrowByName(server, owners);
+    }
+
+    /** 同名工具在多个上游时，按归一化后的服务器名互相包含来缩小范围；缩不出来就全部返回，交给 Agent 选。 */
+    static List<String> narrowByName(String server, List<String> owners) {
+        if (owners.size() <= 1) {
+            return owners;
+        }
+        String q = normName(server);
+        List<String> matched = owners.stream().filter(n -> {
+            String x = normName(n);
+            return !q.isEmpty() && (x.contains(q) || q.contains(x));
+        }).toList();
+        return matched.isEmpty() ? owners : matched;
+    }
+
+    private static String normName(String s) {
+        return s == null ? "" : s.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
+    }
+
+    /** 检索服务不可用时的降级：工具名命中记 3 分，描述命中记 1 分。 */
+    public List<RetrievalClient.SearchHit> keywordSearch(String query, int topK) {
+        Set<String> q = tokens(query);
+        record Scored(String server, McpSchema.Tool tool, int score) {
+        }
+        List<Scored> scored = new ArrayList<>();
+        for (Upstream u : upstreams.values()) {
+            for (McpSchema.Tool t : u.exposed) {
+                Set<String> name = tokens(t.name());
+                Set<String> desc = tokens(t.description() == null ? "" : t.description());
+                int s = 0;
+                for (String w : q) {
+                    s += (name.contains(w) ? 3 : 0) + (desc.contains(w) ? 1 : 0);
+                }
+                if (s > 0) {
+                    scored.add(new Scored(u.spec.name(), t, s));
+                }
+            }
+        }
+        scored.sort(Comparator.comparingInt(Scored::score).reversed());
+        List<RetrievalClient.SearchHit> out = new ArrayList<>();
+        for (int i = 0; i < Math.min(topK, scored.size()); i++) {
+            Scored s = scored.get(i);
+            out.add(new RetrievalClient.SearchHit(s.server(), s.tool().name(), s.tool().description(),
+                    s.tool().inputSchema(), i + 1));
+        }
+        return out;
+    }
+
+    private static Set<String> tokens(String s) {
+        String x = s.replaceAll("([a-z])([A-Z])", "$1 $2").toLowerCase(Locale.ROOT);
+        return java.util.Arrays.stream(x.split("[^a-z0-9]+")).filter(w -> w.length() > 2).collect(Collectors.toSet());
+    }
+
+    public int catalogSize() {
+        return upstreams.values().stream().mapToInt(u -> u.exposed.size()).sum();
+    }
+
+    public Map<String, Object> stats() {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("upstreams", upstreams.size());
+        m.put("up", upstreams.values().stream().filter(u -> "up".equals(u.status)).count());
+        m.put("tools", catalogSize());
+        List<Map<String, Object>> list = new ArrayList<>();
+        for (Upstream u : upstreams.values()) {
+            Map<String, Object> x = new LinkedHashMap<>();
+            x.put("name", u.spec.name());
+            x.put("status", u.status);
+            x.put("tools", u.tools.size());
+            x.put("exposed", u.exposed.size());
+            x.put("indexed", u.indexed);
+            x.put("breaker", u.breaker.state().name());
+            if (u.lastError != null) {
+                x.put("lastError", u.lastError);
+            }
+            list.add(x);
+        }
+        m.put("detail", list);
+        return m;
+    }
+
+    private void closeQuietly(Upstream u) {
+        try {
+            if (u.client != null) {
+                u.client.closeGracefully();
+            }
+        }
+        catch (Exception ignored) {
+        }
+        u.client = null;
+    }
+
+    @Override
+    public void destroy() {
+        upstreams.values().forEach(this::closeQuietly);
+        if (pool != null) {
+            pool.shutdownNow();
+        }
+    }
+}
