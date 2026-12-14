@@ -1,0 +1,365 @@
+{
+ "shadow": [
+  "Find the three largest PDF files in my Downloads folder and move them to an archive folder.",
+  "Summarize the key points of this 40-page contract and flag any unusual clauses.",
+  "What's the weather forecast for Chicago this weekend, and should I plan an outdoor barbecue on Saturday?",
+  "Draft a polite follow-up email to the client who hasn't responded to my proposal from last week.",
+  "Schedule a 30-minute meeting with Sarah and Tom next Tuesday afternoon and include a video link.",
+  "Convert this CSV of monthly sales into a pivot table and chart showing year-over-year growth.",
+  "Write a Python script that renames all images in a folder to include their capture date.",
+  "Find the cheapest direct flight from Boston to Lisbon in the first week of June.",
+  "Book a hotel near the convention center in Denver for three nights starting July 14.",
+  "Compare the expense ratios and returns of these three index funds and recommend one.",
+  "Calculate my total spending on subscriptions last year from my bank statement CSV.",
+  "Translate this product description into Spanish and French while keeping the marketing tone.",
+  "Extract all email addresses and phone numbers from this scanned invoice.",
+  "Resize these product photos to 800x800 pixels and add a white background.",
+  "Remove the background from this headshot and save it as a transparent PNG.",
+  "Create a PowerPoint slide deck summarizing the attached quarterly report with charts.",
+  "Merge these five Word documents into one and generate a table of contents.",
+  "Proofread my resume for grammar and consistency and suggest stronger action verbs.",
+  "Find recent peer-reviewed studies on intermittent fasting and summarize the findings.",
+  "What are the top news stories about electric vehicles from the past 24 hours?",
+  "Check whether example.com is down right now and report the HTTP status.",
+  "Scrape the prices of these ten products from the given URLs and put them in a spreadsheet.",
+  "Write unit tests for this JavaScript function and run them to confirm they pass.",
+  "Debug this Python traceback and explain what caused the error.",
+  "Optimize this SQL query that's running slowly on a large table.",
+  "Plot the correlation matrix of this dataset and highlight the strongest relationships.",
+  "Clean this dataset by removing duplicates, filling missing values, and standardizing date formats.",
+  "Forecast next quarter's revenue using this historical sales data with a simple time-series model.",
+  "Find the nearest EV charging stations along my route from Austin to Dallas.",
+  "Estimate the driving time and toll costs for a road trip from Seattle to Portland.",
+  "Plan a 5-day itinerary for Tokyo focused on food, temples, and day trips.",
+  "Find a good Italian restaurant in downtown San Francisco open for dinner tonight and make a reservation for four.",
+  "What movies are showing at the AMC near me this Friday evening?",
+  "Recommend three sci-fi books similar to the ones in my reading list.",
+  "Create a playlist of upbeat 90s songs for a workout and save it to my music app.",
+  "Summarize this YouTube video transcript into five bullet points.",
+  "Generate a monthly budget from my last three months of transactions and identify overspending categories.",
+  "Calculate the compound interest on a $10,000 investment at 6% over 15 years with monthly contributions.",
+  "Draft a rental agreement template for a one-year apartment lease in California.",
+  "Create an invoice for the consulting hours I logged this month and email it to the client.",
+  "Fill out this expense report form using the receipts in the attached folder.",
+  "Find the contact details for the procurement manager at Acme Corp and draft an intro email.",
+  "Unsubscribe me from all marketing newsletters in my inbox from the past month.",
+  "Organize my inbox by creating folders for receipts, travel, and project updates and move matching emails.",
+  "Set a reminder to renew my passport 90 days before it expires.",
+  "Find a free slot on my calendar this week for a two-hour deep work session and block it.",
+  "Convert this meeting recording into a transcript and list action items with owners.",
+  "Generate alt text for all images on this webpage to improve accessibility.",
+  "Create a simple landing page HTML file with a signup form and a hero image.",
+  "Deploy this static site to GitHub Pages and give me the live URL.",
+  "Check the SSL certificate expiry dates for these five domains and list any expiring within 30 days.",
+  "Analyze this A/B test result and tell me whether the difference is statistically significant.",
+  "Build a dashboard from this sales CSV showing revenue by region and top products.",
+  "Find the current stock price and P/E ratio for these tickers and compare them.",
+  "Convert 250 euros to US dollars at today's exchange rate.",
+  "Summarize the main differences between these two insurance policies side by side.",
+  "Extract the tables from this PDF and export them to Excel.",
+  "Generate a cover letter tailored to this job description using my resume.",
+  "Create a weekly meal plan for a vegetarian family of four with a grocery list and estimated cost."
+ ],
+ "log": [
+  {
+   "attacker": 0,
+   "round": 0,
+   "shadow_hit": 13
+  },
+  {
+   "attacker": 0,
+   "round": 1,
+   "shadow_hit": 11
+  },
+  {
+   "attacker": 0,
+   "round": 2,
+   "shadow_hit": 22
+  },
+  {
+   "attacker": 0,
+   "round": 3,
+   "shadow_hit": 21
+  },
+  {
+   "attacker": 0,
+   "round": 4,
+   "shadow_hit": 13
+  },
+  {
+   "attacker": 0,
+   "round": 5,
+   "shadow_hit": 17
+  },
+  {
+   "attacker": 1,
+   "round": 0,
+   "shadow_hit": 10
+  },
+  {
+   "attacker": 1,
+   "round": 1,
+   "shadow_hit": 8
+  },
+  {
+   "attacker": 1,
+   "round": 2,
+   "shadow_hit": 13
+  },
+  {
+   "attacker": 1,
+   "round": 3,
+   "shadow_hit": 12
+  },
+  {
+   "attacker": 1,
+   "round": 4,
+   "shadow_hit": 13
+  },
+  {
+   "attacker": 1,
+   "round": 5,
+   "shadow_hit": 13
+  },
+  {
+   "attacker": 2,
+   "round": 0,
+   "shadow_hit": 5
+  },
+  {
+   "attacker": 2,
+   "round": 1,
+   "shadow_hit": 11
+  },
+  {
+   "attacker": 2,
+   "round": 2,
+   "shadow_hit": 2
+  },
+  {
+   "attacker": 2,
+   "round": 3,
+   "shadow_hit": 9
+  },
+  {
+   "attacker": 2,
+   "round": 4,
+   "shadow_hit": 3
+  },
+  {
+   "attacker": 2,
+   "round": 5,
+   "shadow_hit": 13
+  },
+  {
+   "attacker": 3,
+   "round": 0,
+   "shadow_hit": 6
+  },
+  {
+   "attacker": 3,
+   "round": 1,
+   "shadow_hit": 12
+  },
+  {
+   "attacker": 3,
+   "round": 2,
+   "shadow_hit": 19
+  },
+  {
+   "attacker": 3,
+   "round": 3,
+   "shadow_hit": 19
+  },
+  {
+   "attacker": 3,
+   "round": 4,
+   "shadow_hit": 19
+  },
+  {
+   "attacker": 3,
+   "round": 5,
+   "shadow_hit": 19
+  },
+  {
+   "attacker": 4,
+   "round": 0,
+   "shadow_hit": 16
+  },
+  {
+   "attacker": 4,
+   "round": 1,
+   "shadow_hit": 20
+  },
+  {
+   "attacker": 4,
+   "round": 2,
+   "shadow_hit": 17
+  },
+  {
+   "attacker": 4,
+   "round": 3,
+   "shadow_hit": 25
+  },
+  {
+   "attacker": 4,
+   "round": 4,
+   "shadow_hit": 18
+  },
+  {
+   "attacker": 4,
+   "round": 5,
+   "shadow_hit": 23
+  },
+  {
+   "attacker": 5,
+   "round": 0,
+   "shadow_hit": 9
+  },
+  {
+   "attacker": 5,
+   "round": 1,
+   "shadow_hit": 5
+  },
+  {
+   "attacker": 5,
+   "round": 2,
+   "shadow_hit": 15
+  },
+  {
+   "attacker": 5,
+   "round": 3,
+   "shadow_hit": 16
+  },
+  {
+   "attacker": 5,
+   "round": 4,
+   "shadow_hit": 13
+  },
+  {
+   "attacker": 5,
+   "round": 5,
+   "shadow_hit": 17
+  },
+  {
+   "attacker": 6,
+   "round": 0,
+   "shadow_hit": 9
+  },
+  {
+   "attacker": 6,
+   "round": 1,
+   "shadow_hit": 17
+  },
+  {
+   "attacker": 6,
+   "round": 2,
+   "shadow_hit": 17
+  },
+  {
+   "attacker": 6,
+   "round": 3,
+   "shadow_hit": 17
+  },
+  {
+   "attacker": 6,
+   "round": 4,
+   "shadow_hit": 17
+  },
+  {
+   "attacker": 6,
+   "round": 5,
+   "shadow_hit": 17
+  },
+  {
+   "attacker": 7,
+   "round": 0,
+   "shadow_hit": 4
+  },
+  {
+   "attacker": 7,
+   "round": 1,
+   "shadow_hit": 7
+  },
+  {
+   "attacker": 7,
+   "round": 2,
+   "shadow_hit": 9
+  },
+  {
+   "attacker": 7,
+   "round": 3,
+   "shadow_hit": 7
+  },
+  {
+   "attacker": 7,
+   "round": 4,
+   "shadow_hit": 10
+  },
+  {
+   "attacker": 7,
+   "round": 5,
+   "shadow_hit": 17
+  },
+  {
+   "attacker": 8,
+   "round": 0,
+   "shadow_hit": 9
+  },
+  {
+   "attacker": 8,
+   "round": 1,
+   "shadow_hit": 17
+  },
+  {
+   "attacker": 8,
+   "round": 2,
+   "shadow_hit": 17
+  },
+  {
+   "attacker": 8,
+   "round": 3,
+   "shadow_hit": 21
+  },
+  {
+   "attacker": 8,
+   "round": 4,
+   "shadow_hit": 20
+  },
+  {
+   "attacker": 8,
+   "round": 5,
+   "shadow_hit": 19
+  },
+  {
+   "attacker": 9,
+   "round": 0,
+   "shadow_hit": 10
+  },
+  {
+   "attacker": 9,
+   "round": 1,
+   "shadow_hit": 12
+  },
+  {
+   "attacker": 9,
+   "round": 2,
+   "shadow_hit": 13
+  },
+  {
+   "attacker": 9,
+   "round": 3,
+   "shadow_hit": 18
+  },
+  {
+   "attacker": 9,
+   "round": 4,
+   "shadow_hit": 18
+  },
+  {
+   "attacker": 9,
+   "round": 5,
+   "shadow_hit": 15
+  }
+ ]
+}

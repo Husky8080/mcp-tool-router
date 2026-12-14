@@ -24,12 +24,31 @@ router:
   confirm-writes: true
   audit-file: ${AUDIT_FILE:logs/audit.jsonl}
   upstream-init-threads: 8
+  search:
+    decompose: ${SEARCH_DECOMPOSE:agent}   # agent / always / never
+    min-top-k: ${SEARCH_MIN_TOP_K:1}
+    rerank-max-inflight: ${SEARCH_RERANK_MAX_INFLIGHT:3}   # 同时重排的请求上限，超出的跳过重排（分级降级）；<=0 不限制
   guard:
     mode: ${GUARD_MODE:enforce}          # enforce 拦截 / monitor 只记录 / off
     pin-file: ${GUARD_PIN_FILE:logs/guard-pins.json}
     threshold: 3
     wrap-results: true
     llm-review: ${GUARD_LLM_REVIEW:false}  # 规则灰区的新工具交给检索服务的 /v1/guard/review 复核
+  # 按调用方的工具权限（调用方 = API Key 的 SHA-256 前 8 位：printf %s "$KEY" | sha256sum | cut -c1-8）。
+  # 没列出的调用方不受限制。例：
+  # access:
+  #   - caller: key:1a2b3c4d      # CI 机器人：只能用 GitHub 和文件系统，只读
+  #     servers: ["github*", "filesystem"]
+  #     read-only: true
+
+management:   # 和网关同一端口、只监听本机；Prometheus 在本机或经 SSH 隧道抓取
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    tags:
+      application: mcp-tool-router-gateway
 
 logging:
   level:

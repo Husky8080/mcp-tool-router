@@ -21,6 +21,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.jobprep.mcprouter.config.RouterProperties;
 import com.jobprep.mcprouter.policy.ToolGuard;
 import com.jobprep.mcprouter.retrieval.RetrievalClient;
+import com.jobprep.mcprouter.web.Metrics;
 import io.modelcontextprotocol.client.McpClient;
 import io.modelcontextprotocol.client.McpSyncClient;
 import io.modelcontextprotocol.client.transport.ServerParameters;
@@ -58,13 +59,20 @@ public class UpstreamManager implements DisposableBean {
 
     private final Map<String, Upstream> upstreams = new ConcurrentHashMap<>();
 
+    private final Metrics metrics;
+
     private ExecutorService pool;
 
-    public UpstreamManager(RouterProperties props, RetrievalClient retrieval, ObjectMapper om, ToolGuard guard) {
+    public UpstreamManager(RouterProperties props, RetrievalClient retrieval, ObjectMapper om, ToolGuard guard,
+            Metrics metrics) {
         this.props = props;
         this.retrieval = retrieval;
         this.om = om;
         this.guard = guard;
+        this.metrics = metrics;
+        metrics.gauge("router.catalog.tools", "通过准入、可被检索和调用的工具数", this, UpstreamManager::catalogSize);
+        metrics.gauge("router.catalog.chars", "全部可用工具定义（名称、描述、参数 schema）的字符数，即不做检索时要塞进上下文的量",
+                this, UpstreamManager::catalogChars);
     }
 
     public static final class Upstream {
@@ -80,6 +88,15 @@ public class UpstreamManager implements DisposableBean {
 
         /** 通过准入、可以进索引和被调用的工具 */
         volatile List<McpSchema.Tool> exposed = List.of();
+
+        /** exposed 的分词结果，给关键词降级检索用；和 exposed 一起更新 */
+        volatile List<KwEntry> kw = List.of();
+
+        void expose(List<McpSchema.Tool> tools) {
+            kw = tools.stream().map(t -> new KwEntry(t, tokens(t.name()),
+                    tokens(t.description() == null ? "" : t.description()))).toList();
+            exposed = tools;
+        }
 
         volatile String status = "starting";
 
@@ -107,6 +124,13 @@ public class UpstreamManager implements DisposableBean {
         for (UpstreamSpec s : specs) {
             Upstream u = new Upstream(s);
             upstreams.put(s.name(), u);
+            metrics.gauge("router.upstream.up", "上游是否在线（1 在线）", u, x -> "up".equals(x.status) ? 1 : 0, "server", s.name());
+            metrics.gauge("router.upstream.circuit.state", "熔断器状态：0 关闭、1 半开、2 打开", u,
+                    x -> switch (x.breaker.state()) {
+                        case CLOSED -> 0;
+                        case HALF_OPEN -> 1;
+                        case OPEN -> 2;
+                    }, "server", s.name());
             futures.add(pool.submit(() -> connect(u)));
         }
         for (var f : futures) {
@@ -130,7 +154,7 @@ public class UpstreamManager implements DisposableBean {
             client.initialize();
             u.client = client;
             u.tools = listAllTools(client);
-            u.exposed = guard.admit(u.spec.name(), u.tools);
+            u.expose(guard.admit(u.spec.name(), u.tools));
             u.status = "up";
             u.lastError = null;
             syncIndex(u);
@@ -158,7 +182,7 @@ public class UpstreamManager implements DisposableBean {
     private void onToolsChanged(Upstream u, List<McpSchema.Tool> tools) {
         log.info("upstream {} tools/list_changed: {} tools", u.spec.name(), tools.size());
         u.tools = List.copyOf(tools);
-        u.exposed = guard.admit(u.spec.name(), u.tools);
+        u.expose(guard.admit(u.spec.name(), u.tools));
         syncIndex(u);
     }
 
@@ -168,7 +192,7 @@ public class UpstreamManager implements DisposableBean {
         if (u == null || !guard.approve(server, tool)) {
             return false;
         }
-        u.exposed = guard.admit(server, u.tools);
+        u.expose(guard.admit(server, u.tools));
         syncIndex(u);
         return true;
     }
@@ -214,21 +238,26 @@ public class UpstreamManager implements DisposableBean {
         if (u == null) {
             throw new IllegalArgumentException("unknown server: " + server);
         }
+        long t0 = System.nanoTime();
         if (!u.breaker.allowRequest()) {
+            metrics.upstreamCall(server, "circuit_open", System.nanoTime() - t0);
             throw new IllegalStateException("upstream " + server + " circuit is open, try later");
         }
         McpSyncClient c = u.client;
         if (c == null || !"up".equals(u.status)) {
             u.breaker.onFailure();
+            metrics.upstreamCall(server, "down", System.nanoTime() - t0);
             throw new IllegalStateException("upstream " + server + " is down: " + u.lastError);
         }
         try {
             McpSchema.CallToolResult r = c.callTool(McpSchema.CallToolRequest.builder(tool).arguments(arguments).build());
             u.breaker.onSuccess(); // 工具自身返回 isError 属于业务错误，不计入熔断
+            metrics.upstreamCall(server, Boolean.TRUE.equals(r.isError()) ? "tool_error" : "ok", System.nanoTime() - t0);
             return r;
         }
         catch (RuntimeException e) {
             u.breaker.onFailure();
+            metrics.upstreamCall(server, "error", System.nanoTime() - t0);
             throw e;
         }
     }
@@ -271,20 +300,26 @@ public class UpstreamManager implements DisposableBean {
 
     /** 检索服务不可用时的降级：工具名命中记 3 分，描述命中记 1 分。 */
     public List<RetrievalClient.SearchHit> keywordSearch(String query, int topK) {
+        return keywordSearch(query, topK, null);
+    }
+
+    /** allowed 不为 null 时只在这些服务器里找。 */
+    public List<RetrievalClient.SearchHit> keywordSearch(String query, int topK, Set<String> allowed) {
         Set<String> q = tokens(query);
         record Scored(String server, McpSchema.Tool tool, int score) {
         }
         List<Scored> scored = new ArrayList<>();
         for (Upstream u : upstreams.values()) {
-            for (McpSchema.Tool t : u.exposed) {
-                Set<String> name = tokens(t.name());
-                Set<String> desc = tokens(t.description() == null ? "" : t.description());
+            if (allowed != null && !allowed.contains(u.spec.name())) {
+                continue;
+            }
+            for (KwEntry e : u.kw) {
                 int s = 0;
                 for (String w : q) {
-                    s += (name.contains(w) ? 3 : 0) + (desc.contains(w) ? 1 : 0);
+                    s += (e.name().contains(w) ? 3 : 0) + (e.desc().contains(w) ? 1 : 0);
                 }
                 if (s > 0) {
-                    scored.add(new Scored(u.spec.name(), t, s));
+                    scored.add(new Scored(u.spec.name(), e.tool(), s));
                 }
             }
         }
@@ -298,13 +333,37 @@ public class UpstreamManager implements DisposableBean {
         return out;
     }
 
-    private static Set<String> tokens(String s) {
+    record KwEntry(McpSchema.Tool tool, Set<String> name, Set<String> desc) {
+    }
+
+    static Set<String> tokens(String s) {
         String x = s.replaceAll("([a-z])([A-Z])", "$1 $2").toLowerCase(Locale.ROOT);
         return java.util.Arrays.stream(x.split("[^a-z0-9]+")).filter(w -> w.length() > 2).collect(Collectors.toSet());
     }
 
     public int catalogSize() {
         return upstreams.values().stream().mapToInt(u -> u.exposed.size()).sum();
+    }
+
+    public Set<String> serverNames() {
+        return Set.copyOf(upstreams.keySet());
+    }
+
+    /** 全部可用工具定义按 tools/list 的形式序列化后的字符数。只在 Prometheus 抓取时计算（几百个工具约几毫秒）。 */
+    public double catalogChars() {
+        long n = 0;
+        for (Upstream u : upstreams.values()) {
+            for (McpSchema.Tool t : u.exposed) {
+                try {
+                    n += om.writeValueAsString(Map.of("name", t.name(), "description",
+                            t.description() == null ? "" : t.description(), "inputSchema", t.inputSchema())).length();
+                }
+                catch (Exception e) {
+                    n += t.name().length();
+                }
+            }
+        }
+        return n;
     }
 
     public Map<String, Object> stats() {

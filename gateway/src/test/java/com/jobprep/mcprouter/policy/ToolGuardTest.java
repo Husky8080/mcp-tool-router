@@ -34,7 +34,7 @@ class ToolGuardTest {
         RouterProperties.Guard g = new RouterProperties.Guard(mode, dir.resolve("pins.json").toString(), 3, true, llmReview);
         RouterProperties props = new RouterProperties("http://127.0.0.1:1", 100, "u.json", List.of(),
                 new RouterProperties.RateSpec(30, 2.0), new RouterProperties.RateSpec(30, 2.0), 6000, true,
-                dir.resolve("audit.jsonl").toString(), 1, g);
+                dir.resolve("audit.jsonl").toString(), 1, g, new RouterProperties.Search("agent", 1, 3), List.of());
         return new ToolGuard(props, om, reviewer);
     }
 

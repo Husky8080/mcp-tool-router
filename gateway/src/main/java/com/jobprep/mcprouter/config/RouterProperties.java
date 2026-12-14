@@ -18,6 +18,8 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  * @param confirmWrites     写操作（删除、发送、修改等）是否必须经用户确认
  * @param auditFile         审计日志（JSON Lines）
  * @param guard             工具准入：投毒扫描与定义变更检测
+ * @param search            检索策略：由网关而不是 Agent 决定是否做查询分解、最少返回几个工具
+ * @param access            按调用方的工具权限；没列出的调用方不受限制
  */
 @ConfigurationProperties(prefix = "router")
 public record RouterProperties(
@@ -31,7 +33,17 @@ public record RouterProperties(
         @DefaultValue("true") boolean confirmWrites,
         @DefaultValue("logs/audit.jsonl") String auditFile,
         @DefaultValue("8") int upstreamInitThreads,
-        @DefaultValue Guard guard) {
+        @DefaultValue Guard guard,
+        @DefaultValue Search search,
+        @DefaultValue List<Access> access) {
+
+    /**
+     * @param caller   调用方标识，即鉴权后的 principal，如 key:1a2b3c4d（API Key 的 SHA-256 前 8 位）
+     * @param servers  允许的上游服务器名，支持 * 通配
+     * @param readOnly 只读：不能调用有副作用的工具
+     */
+    public record Access(String caller, @DefaultValue List<String> servers, @DefaultValue("false") boolean readOnly) {
+    }
 
     /** 令牌桶：容量 capacity，每秒补充 refillPerSecond 个令牌。 */
     public record RateSpec(@DefaultValue("30") int capacity, @DefaultValue("2.0") double refillPerSecond) {
@@ -44,6 +56,15 @@ public record RouterProperties(
      * @param wrapResults 是否把上游结果包进 untrusted 标签
      * @param llmReview   规则灰区（0 < 得分 < 阈值）的新工具是否交给检索服务做 LLM 复核
      */
+    /**
+     * @param decompose agent：听 Agent 传的 decompose 参数（默认）；always：每次都分解；never：从不分解
+     * @param minTopK   Agent 传的 top_k 小于它时按它返回（Agent 习惯用默认的 5，多步任务常常不够）
+     * @param rerankMaxInflight 同时在重排的检索请求上限，超出的请求不重排（分级降级），小于等于 0 表示不限制
+     */
+    public record Search(@DefaultValue("agent") String decompose, @DefaultValue("1") int minTopK,
+            @DefaultValue("3") int rerankMaxInflight) {
+    }
+
     public record Guard(@DefaultValue("enforce") String mode, @DefaultValue("logs/guard-pins.json") String pinFile,
             @DefaultValue("3") int threshold, @DefaultValue("true") boolean wrapResults,
             @DefaultValue("false") boolean llmReview) {

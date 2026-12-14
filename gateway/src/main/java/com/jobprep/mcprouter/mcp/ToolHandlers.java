@@ -14,6 +14,7 @@ import java.util.regex.Pattern;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.jobprep.mcprouter.audit.AuditLogger;
 import com.jobprep.mcprouter.config.RouterProperties;
+import com.jobprep.mcprouter.policy.AccessPolicy;
 import com.jobprep.mcprouter.policy.TokenBucketRateLimiter;
 import com.jobprep.mcprouter.policy.ToolGuard;
 import com.jobprep.mcprouter.policy.ToolScanner;
@@ -61,9 +62,12 @@ public class ToolHandlers {
 
     private final ToolGuard guard;
 
+    private final AccessPolicy access;
+
     public ToolHandlers(RouterProperties props, RetrievalClient retrieval, UpstreamManager upstreams, AuditLogger audit,
-            Metrics metrics, ObjectMapper om, ToolGuard guard) {
+            Metrics metrics, ObjectMapper om, ToolGuard guard, AccessPolicy access) {
         this.guard = guard;
+        this.access = access;
         this.props = props;
         this.retrieval = retrieval;
         this.upstreams = upstreams;
@@ -110,18 +114,30 @@ public class ToolHandlers {
         Map<String, Object> args = req.arguments() == null ? Map.of() : req.arguments();
         if (!searchLimiter.tryAcquire(principal)) {
             metrics.inc("search.rate_limited");
+            metrics.request("search", "rate_limited", principal, System.currentTimeMillis() - t0);
             return error("rate limited: too many search_tools calls, slow down");
         }
         String query = String.valueOf(args.getOrDefault("query", "")).trim();
         if (query.isEmpty()) {
             return error("query is required");
         }
-        int topK = clamp(asInt(args.get("top_k"), 5), 1, 20);
-        boolean decompose = Boolean.TRUE.equals(args.get("decompose"));
+        int topK = clamp(Math.max(asInt(args.get("top_k"), 5), props.search().minTopK()), 1, 20);
+        boolean decompose = switch (props.search().decompose().toLowerCase(java.util.Locale.ROOT)) {
+            case "always" -> true;
+            case "never" -> false;
+            default -> Boolean.TRUE.equals(args.get("decompose"));
+        };
 
-        RetrievalClient.SearchResult r = retrieval.search(query, topK, decompose);
+        // 调用方权限：允许的服务器名下推给检索服务；一个都不允许时不检索
+        java.util.Set<String> allowed = access.allowedServers(principal, upstreams.serverNames());
+        boolean none = allowed != null && allowed.isEmpty();
+        RetrievalClient.SearchResult r = none ? new RetrievalClient.SearchResult(List.of(), List.of(), true)
+                : retrieval.search(query, topK, decompose, allowed);
         boolean degraded = r == null;
-        List<RetrievalClient.SearchHit> hits = degraded ? upstreams.keywordSearch(query, topK) : r.tools();
+        List<RetrievalClient.SearchHit> hits = degraded ? upstreams.keywordSearch(query, topK, allowed) : r.tools();
+        if (allowed != null) { // 兜底：检索服务没按 servers 过滤时也不会把无权限的工具返回出去
+            hits = hits.stream().filter(h -> allowed.contains(h.server())).toList();
+        }
         List<String> subs = degraded ? List.of() : r.subqueries();
 
         StringBuilder sb = new StringBuilder();
@@ -148,13 +164,18 @@ public class ToolHandlers {
             sb.append("\n（检索服务暂不可用，以上为关键词降级结果）");
         }
         long ms = System.currentTimeMillis() - t0;
+        boolean reranked = !degraded && r.reranked();
         metrics.inc(degraded ? "search.degraded" : "search.ok");
-        metrics.observe("search", ms);
+        if (!degraded && !reranked) {
+            metrics.inc("search.rerank_skipped");
+        }
+        metrics.request("search", degraded ? "degraded" : reranked ? "ok" : "ok_no_rerank", principal, ms);
+        metrics.searchResultChars(sb.length());
         audit.log(event(principal, "search_tools", null, null, Map.of("query_sha", sha(query), "top_k", topK,
-                "decompose", decompose, "hits", hits.size(), "degraded", degraded), ms, "ok"));
+                "decompose", decompose, "hits", hits.size(), "degraded", degraded, "reranked", reranked), ms, "ok"));
         return McpSchema.CallToolResult.builder()
                 .addTextContent(sb.toString())
-                .structuredContent(Map.of("tools", structured, "subqueries", subs, "degraded", degraded))
+                .structuredContent(Map.of("tools", structured, "subqueries", subs, "degraded", degraded, "reranked", reranked))
                 .isError(false)
                 .build();
     }
@@ -179,10 +200,11 @@ public class ToolHandlers {
             metrics.inc("call.blocked_by_guard");
             return finish(principal, server, tool, toolArgs, t0, "blocked_by_guard", error(blocked.get()));
         }
-        Optional<McpSchema.Tool> def = upstreams.findTool(server, tool);
+        Optional<McpSchema.Tool> def = access.canSee(principal, server) ? upstreams.findTool(server, tool) : Optional.empty();
         String note = null;
         if (def.isEmpty()) {
-            List<String> candidates = upstreams.resolveServer(server, tool);
+            final String p = principal;
+            List<String> candidates = upstreams.resolveServer(server, tool).stream().filter(c -> access.canSee(p, c)).toList();
             if (candidates.size() == 1) {
                 note = "[网关提示：没有名为 \"" + server + "\" 的服务器，已按工具名纠正为 \"" + candidates.get(0) + "\"]";
                 server = candidates.get(0);
@@ -195,6 +217,11 @@ public class ToolHandlers {
                         error("服务器 \"" + server + "\" 不存在；提供工具 " + tool + " 的服务器有：" + String.join("、", candidates)
                                 + "。请用其中一个的完整名字作为 server 重新调用。"));
             }
+        }
+        Optional<String> denied = access.denyReason(principal, server, def.isPresent() && isRisky(def.get()));
+        if (denied.isPresent()) {
+            metrics.inc("call.denied_by_acl");
+            return finish(principal, server, tool, toolArgs, t0, "denied", error(denied.get()));
         }
         if (def.isEmpty()) {
             metrics.inc("call.unknown_tool");
@@ -358,7 +385,7 @@ public class ToolHandlers {
     private McpSchema.CallToolResult finish(String principal, String server, String tool, Map<String, Object> toolArgs,
             long t0, String status, McpSchema.CallToolResult result) {
         long ms = System.currentTimeMillis() - t0;
-        metrics.observe("call", ms);
+        metrics.request("call", status, principal, ms);
         int chars = 0;
         for (McpSchema.Content c : result.content()) {
             if (c instanceof McpSchema.TextContent tc && tc.text() != null) {

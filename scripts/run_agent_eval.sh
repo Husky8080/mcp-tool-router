@@ -2,6 +2,8 @@
 # 多轮 Agent 闭环评测：启动检索服务（开启 LLM 拆分，供 search_tools 的 decompose 参数使用）→ 70 个上游 → 网关
 # （调高两个限流阈值，评测并发不受限流影响；写操作确认保持开启）→ 跑 testbed/agent_eval.py → 关闭全部进程。
 # 用法：bash scripts/run_agent_eval.sh [传给 agent_eval.py 的额外参数，如 --limit 5]
+# 环境变量：GATEWAY_ARGS 追加给网关的启动参数（如 "--router.search.decompose=always --router.search.min-top-k=8"），
+#           OUT 报告路径（默认 experiments/results/agent_eval.md）
 set -e
 export LANG=C.UTF-8 LC_ALL=C.UTF-8
 cd "$(dirname "$0")/.."
@@ -31,7 +33,7 @@ echo "router up"
 rm -f $RUN/guard-pins.json  # 每次从全新的定义哈希开始（首次信任），结果可复现
 UPSTREAMS_FILE=$ROOT/run/upstreams.json GUARD_PIN_FILE=$RUN/guard-pins.json AUDIT_FILE=$RUN/audit.jsonl nohup java -jar gateway/target/mcp-tool-router-gateway-0.1.0.jar \
   --router.search-rate.capacity=100000 --router.search-rate.refill-per-second=100000 \
-  --router.call-rate.capacity=100000 --router.call-rate.refill-per-second=100000 > $RUN/gateway.log 2>&1 &
+  --router.call-rate.capacity=100000 --router.call-rate.refill-per-second=100000 ${GATEWAY_ARGS:-} > $RUN/gateway.log 2>&1 &
 echo $! > $RUN/gateway.pid
 until curl -sf 127.0.0.1:8080/healthz >/dev/null; do sleep 2; done
 echo "gateway up"
@@ -42,6 +44,6 @@ for i in $(seq 1 120); do
 done
 echo "indexed $N / $EXPECT tools"
 
-$PY testbed/agent_eval.py http://127.0.0.1:8080/mcp $D/all_annotations.json $D/tools.json $R/agent_eval.md "$@"
+$PY testbed/agent_eval.py http://127.0.0.1:8080/mcp $D/all_annotations.json $D/tools.json ${OUT:-$R/agent_eval.md} "$@"
 curl -s 127.0.0.1:8080/stats > $RUN/gateway_stats.json
 echo AGENT_DONE

@@ -33,6 +33,8 @@ public class RetrievalClient {
 
     private final ObjectMapper om;
 
+    private final java.util.concurrent.atomic.AtomicInteger rerankInFlight = new java.util.concurrent.atomic.AtomicInteger();
+
     /**
      * 必须固定 HTTP/1.1：JDK HttpClient 默认 HTTP/2，对 http:// 地址会发带 "Upgrade: h2c" 的请求，
      * uvicorn 收到这种升级请求会丢掉请求体，导致 PUT/POST 全部 422，检索静默降级。
@@ -50,7 +52,8 @@ public class RetrievalClient {
     public record SearchHit(String server, String name, String description, Map<String, Object> inputSchema, int rank) {
     }
 
-    public record SearchResult(List<SearchHit> tools, List<String> subqueries) {
+    /** reranked：这次检索有没有重排（重排并发达到上限时跳过重排，见 {@link #search}）。 */
+    public record SearchResult(List<SearchHit> tools, List<String> subqueries, boolean reranked) {
     }
 
     /** 上游工具列表变化（或首次连接）时，整体替换该服务器在索引里的工具。 */
@@ -80,8 +83,48 @@ public class RetrievalClient {
     }
 
     public SearchResult search(String query, int topK, boolean decompose) {
+        return search(query, topK, decompose, null);
+    }
+
+    /**
+     * servers 不为 null 时只在这些服务器的工具里检索（按调用方权限下推过滤）。
+     * <p>
+     * 分级降级的第一级：重排在 GPU 上一次只能算一个查询（约 250 ms），并发一高就排队，排队超过超时时间就整体掉到关键词检索
+     * （Recall@5 从 0.474 掉到 0.223）。所以同时在重排的请求达到 search.rerank-max-inflight 时，新请求不重排
+     * （0.440，约 60 ms），把排队长度控制住。小于等于 0 表示不限制。
+     */
+    public SearchResult search(String query, int topK, boolean decompose, java.util.Collection<String> servers) {
+        int max = props.search().rerankMaxInflight();
+        boolean rerank = true;
+        if (max > 0) {
+            if (rerankInFlight.incrementAndGet() > max) {
+                rerankInFlight.decrementAndGet();
+                rerank = false;
+            }
+        }
         try {
-            String body = om.writeValueAsString(Map.of("query", query, "top_k", topK, "decompose", decompose));
+            return doSearch(query, topK, decompose, servers, rerank);
+        }
+        finally {
+            if (max > 0 && rerank) {
+                rerankInFlight.decrementAndGet();
+            }
+        }
+    }
+
+    public int rerankInFlight() {
+        return rerankInFlight.get();
+    }
+
+    private SearchResult doSearch(String query, int topK, boolean decompose, java.util.Collection<String> servers,
+            boolean rerank) {
+        try {
+            Map<String, Object> req0 = new java.util.LinkedHashMap<>(Map.of("query", query, "top_k", topK, "decompose", decompose,
+                    "rerank", rerank));
+            if (servers != null) {
+                req0.put("servers", List.copyOf(servers));
+            }
+            String body = om.writeValueAsString(req0);
             HttpRequest req = HttpRequest.newBuilder(URI.create(props.retrievalUrl() + "/v1/search"))
                     .timeout(Duration.ofMillis(props.retrievalTimeoutMs() + (decompose ? 15000L : 0L)))
                     .header("Content-Type", "application/json")
@@ -104,7 +147,7 @@ public class RetrievalClient {
             }
             @SuppressWarnings("unchecked")
             List<String> subs = (List<String>) m.getOrDefault("subqueries", List.of());
-            return new SearchResult(hits, subs);
+            return new SearchResult(hits, subs, rerank);
         }
         catch (Exception e) {
             log.warn("retrieval search failed, falling back: {}", e.toString());

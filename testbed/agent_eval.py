@@ -3,6 +3,8 @@
   direct        525 个工具定义全部作为原生 function 接给模型（描述截到 500 字符，与选工具实验一致）
   gateway       只接网关的 search_tools / call_tool，系统提示里不额外教它怎么检索
   gateway_hint  同上，系统提示里加一句“按子任务分别检索”
+  gateway_auto  提示词同 gateway，但网关以 --router.search.decompose=always --router.search.min-top-k=8 启动：
+                由网关决定分解和返回个数，而不是指望 Agent。必须单独启动一次网关跑这一组，再用 --reuse 合并其他组
 
 上游是模拟进程，返回的是假结果，所以不评最终答案，只评调用轨迹：所需工具有没有被调用、调用了多少无关工具、
 用了几轮、多少 token、多少钱。网关组额外分析：第一次检索没找全时，Agent 能不能靠再检索补回来。
@@ -88,6 +90,9 @@ class LLM:
         usage["completion"] += u.get("completion_tokens") or 0
         usage["llm_seconds"] += out["seconds"]
         return out
+
+
+GROUPS = ("direct", "gateway", "gateway_hint", "gateway_auto")
 
 
 def text_of(rr) -> str:
@@ -238,7 +243,9 @@ async def main():
             r = json.loads(line)
             if r["group"] not in run_groups:
                 results[r["group"]].append(r)
-    groups = [g for g in ("direct", "gateway", "gateway_hint") if g in run_groups or g in results]
+    if "gateway_auto" in run_groups and {"gateway", "gateway_hint"} & set(run_groups):
+        raise SystemExit("gateway_auto 需要不同配置的网关，不能和 gateway / gateway_hint 在同一次运行里跑")
+    groups = [g for g in GROUPS if g in run_groups or g in results]
     sem = asyncio.Semaphore(a.workers)
 
     schema_fixes = collections.Counter()
@@ -300,7 +307,8 @@ def write_report(a, out, tasks, groups, results, llm, schema_fixes):
             for r in results[g]:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
-    names = {"direct": "直接接入 525 个工具", "gateway": "网关（不加提示）", "gateway_hint": "网关 + 一句检索提示"}
+    names = {"direct": "直接接入 525 个工具", "gateway": "网关（不加提示）", "gateway_hint": "网关 + 一句检索提示",
+             "gateway_auto": "网关侧检索策略（总是分解 + 至少返回 8 个）"}
     n = len(tasks)
     sc = {g: [score(r) for r in results[g]] for g in groups}
     lines = ["# 多轮 Agent 闭环评测：直接接入全部工具 vs 经网关检索", "",
