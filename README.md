@@ -202,12 +202,13 @@ Recall@K：所需工具中有多少出现在前 K 个。Complete@K：所需工�
 
 ## 4. 多轮 Agent 闭环评测
 
-第 3 节只让模型一次性说出要用哪些工具。这一节让一个真实的 function-calling Agent 去做任务：DeepSeek，关闭思考，temperature 0，每个任务最多 15 轮。它自己决定什么时候检索、调哪个工具、要不要再检索。共 94 个任务，四组对比：
+第 3 节只让模型一次性说出要用哪些工具。这一节让一个真实的 function-calling Agent 去做任务：DeepSeek，关闭思考，temperature 0，每个任务最多 15 轮。它自己决定什么时候检索、调哪个工具、要不要再检索。共 94 个任务，五组对比：
 
 - **直接接入**：525 个工具全部作为原生 function 给模型（描述截到 500 字符），光工具定义就有 90,874 个输入 token。
 - **网关**：只给 `search_tools` 和 `call_tool`。
 - **网关 + 一句提示**：在系统提示里加一句“多步任务按子任务分别检索”。
 - **网关侧检索策略**：提示词同网关组，网关以 `router.search.decompose=always`、`router.search.min-top-k=8` 启动，由网关决定每次都做查询分解、至少返回 8 个，而不是指望 Agent 传参数。这一组是看完前三组的结果后补的，方案在运行前写在 [PLAN_gateway_search.md](experiments/PLAN_gateway_search.md)。
+- **网关 + 调用后附带同服务器相关工具**（2026-12-16 补的第五组）：提示词同网关组，网关以 `router.search.related-on-call=3` 启动。`call_tool` 成功后，在结果后面附上同一服务器上最相关的 3 个其他工具（名字、截断的描述和参数 schema）。网关不记会话状态，按被调用工具自身的名字和描述在该服务器内检索。方案在运行前写在 [PLAN_related.md](experiments/PLAN_related.md)。
 
 上游是模拟的，结果是假的，所以只评调用轨迹：任务所需的工具有没有被**成功**调用到。服务器名写错、被要求确认、被拦截的调用都不算。脚本是 [testbed/agent_eval.py](testbed/agent_eval.py)，完整结果见 [agent_eval.md](experiments/results/agent_eval.md)。
 
@@ -217,8 +218,19 @@ Recall@K：所需工具中有多少出现在前 K 个。Complete@K：所需工�
 | 网关 | 0.614 | 0.383 | 4.8 | **20,730** | 81% | **12.0 元** | **28.5 元** | 13.7 s |
 | 网关 + 一句提示 | 0.619 | 0.394 | 5.0 | 22,058 | 83% | 12.1 元 | 30.0 元 | 10.8 s |
 | 网关侧检索策略 | 0.609 | 0.394 | 4.8 | 22,197 | 79% | 12.8 元 | 30.0 元 | 11.1 s |
+| **网关 + 调用后附带同服务器相关工具** | **0.720** | **0.489** | 6.1 | 35,485 | 80% | 16.7 元 | — | 10.8 s |
 
-工具召回相对直接接入组的配对差值：网关 −0.059 [−0.129, +0.011]，加提示 −0.054 [−0.122, +0.014]，网关侧检索策略 −0.064 [−0.135, +0.009]。前三组见 [agent_eval.md](experiments/results/agent_eval.md)，第四组见 [agent_eval_v3.md](experiments/results/agent_eval_v3.md)。
+工具召回相对直接接入组的配对差值：网关 −0.059 [−0.129, +0.011]，加提示 −0.054 [−0.122, +0.014]，网关侧检索策略 −0.064 [−0.135, +0.009]，附带相关工具 **+0.047 [−0.016, +0.111]**。前三组见 [agent_eval.md](experiments/results/agent_eval.md)，第四组见 [agent_eval_v3.md](experiments/results/agent_eval_v3.md)，第五组见 [agent_eval_related.md](experiments/results/agent_eval_related.md)。
+
+**调用后附带同服务器相关工具，把召回补回来了**（第五组，相对网关组配对比较）：
+
+- **召回**：工具召回 0.614 → 0.720，+0.107 [+0.058, +0.162]，显著；全部调用到 0.383 → 0.489。召回第一次超过直接接入全部 525 个工具（0.673，差值不显著），而输入 token 只有直接接入的 1/13。
+- **机制**：网关一共附带了 829 个工具，其中 21 个是“检索结果里从没出现过的所需工具”。Agent 调用了 56 个只在附带提示里出现过的工具，其中 12 个是所需工具。其余的提升来自 Agent 看到同一服务器的其他工具后，把原来一步做完的事拆成了细粒度的几步，正好对上标注。
+- **代价**：
+  - 调用精确率 0.508 → 0.456，下降超过方案里定的 0.03：附带的工具会诱导 Agent 多调一些无关工具，平均调用 4.9 → 6.6 次。
+  - 输入 token 20,730 → 35,485，费用 / 任务 +40%（12.0 → 16.7 元 / 千次），平均轮数 4.8 → 6.1，用满 15 轮的任务 1 → 7 个。
+- **取舍**：开关保留为配置项（默认 0）。注重“该用的工具都用上”的场景（多步办公任务）建议打开；注重调用精确率和成本的场景保持关闭。
+- **局限**：只跑一次；附带的工具按被调用工具自身的语义排序，和任务无关，按任务排序需要会话状态。这一组的实验费用按闲时价 ≤ 1.6 元（前几轮命中已有缓存）。
 
 结论：
 
@@ -237,7 +249,7 @@ Recall@K：所需工具中有多少出现在前 K 个。Complete@K：所需工�
 - **漏掉的工具，大多不是检索参数能解决的**。在这一组从没出现在检索结果里的 83 个所需工具中：
   - 只有 26 个（31%）在“用整段任务描述 + 查询分解”离线检索时能进前 20。剩下的工具，即使拿着完整任务去检索也很难排上来。
   - 有 31 个（37%）所在的服务器，Agent 已经调用过其中别的工具。比如标注要求 `create_document`、`add_paragraph`、`add_picture` 三步，Agent 只用 `create_document` 一步带上内容。这类差异一半是 Agent 的规划粒度，一半是标注口径偏严。
-  - 直接接入组能看到全部工具定义，更容易注意到这些细粒度的工具，这大概是它召回更高的主要原因。下一步值得试的是 call_tool 成功后附带“同一服务器上相关但还没用过的工具”，而不是继续调检索参数。
+  - 直接接入组能看到全部工具定义，更容易注意到这些细粒度的工具，这大概是它召回更高的主要原因。据此做了第五组（call_tool 成功后附带同服务器相关工具），召回 +0.107，见上。
 - **闭环评测发现了离线指标看不到的问题**。
   - 第一版有 13 次（加提示组 21 次）`unknown_tool`，全是 Agent 把很长的服务器名写错了。网关加了名称纠正后降为 0（纠正了 9 次 / 7 次），详见“踩过的坑”第 10 条。
   - 召回变化在噪声范围内（+0.014 / −0.014）。即使 temperature 为 0，网关描述一改，Agent 的轨迹就会变，所以重跑之间 ±0.015 左右的差异要当作噪声。
@@ -443,6 +455,8 @@ bash scripts/run_offline.sh              # 离线检索实验 + LLM 选工具对
 bash scripts/run_e2e.sh                  # 起检索服务、70 个模拟上游和网关，跑端到端评测和降级测试
 bash scripts/run_selection_variants.sh   # 选工具实验的 K=20 和查询分解版本
 bash scripts/run_agent_eval.sh           # 多轮 Agent 闭环评测（--groups 选组，--reuse 复用已有轨迹，--limit 冒烟）
+GATEWAY_ARGS="--router.search.related-on-call=3" OUT=experiments/results/agent_eval_related.md \
+  bash scripts/run_agent_eval.sh --groups gateway_related --reuse experiments/results/agent_eval.tasks.jsonl   # 第五组
 bash scripts/run_guard_eval.sh           # 投毒 / 定义变更防护评测（准入统计、rug pull 流程、防护开关两轮劫持实验）
 bash scripts/run_scale.sh                # 工具规模曲线（525 → 3,180 个工具，干扰工具的准备见 data/README.md）
 python experiments/retrieval/hier_eval.py data/raw/livemcpbench/all_annotations.json data/raw/livemcpbench/tools.json \

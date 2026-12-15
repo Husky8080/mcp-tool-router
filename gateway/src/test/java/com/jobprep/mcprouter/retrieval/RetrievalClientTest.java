@@ -42,7 +42,7 @@ class RetrievalClientTest {
         });
         server.start();
         RouterProperties p = new RouterProperties("http://127.0.0.1:" + server.getAddress().getPort(), 3000, "u.json",
-                List.of(), null, null, 6000, true, "a.jsonl", 1, null, new RouterProperties.Search("agent", 1, maxInflight),
+                List.of(), null, null, 6000, true, "a.jsonl", 1, null, new RouterProperties.Search("agent", 1, maxInflight, 0),
                 List.of());
         return new RetrievalClient(p, om);
     }

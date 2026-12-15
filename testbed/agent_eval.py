@@ -5,6 +5,8 @@
   gateway_hint  同上，系统提示里加一句“按子任务分别检索”
   gateway_auto  提示词同 gateway，但网关以 --router.search.decompose=always --router.search.min-top-k=8 启动：
                 由网关决定分解和返回个数，而不是指望 Agent。必须单独启动一次网关跑这一组，再用 --reuse 合并其他组
+  gateway_related  提示词同 gateway，但网关以 --router.search.related-on-call=3 启动：call_tool 成功后附上同一服务器上
+                最相关的 3 个其他工具（方案见 experiments/PLAN_related.md）。同样单独跑、用 --reuse 合并
 
 上游是模拟进程，返回的是假结果，所以不评最终答案，只评调用轨迹：所需工具有没有被调用、调用了多少无关工具、
 用了几轮、多少 token、多少钱。网关组额外分析：第一次检索没找全时，Agent 能不能靠再检索补回来。
@@ -92,7 +94,8 @@ class LLM:
         return out
 
 
-GROUPS = ("direct", "gateway", "gateway_hint", "gateway_auto")
+GROUPS = ("direct", "gateway", "gateway_hint", "gateway_auto", "gateway_related")
+RELATED_RE = re.compile(r"^- server=.+? tool=(\S+?)：", re.M)
 
 
 def text_of(rr) -> str:
@@ -201,7 +204,16 @@ def score(r):
     first_cover = bool(searches) and gt <= set(searches[0]["returned"])
     any_cover = gt <= set(n for s in searches for n in s["returned"])
     seen = set(n for s in searches for n in s["returned"])
-    return {"recall": len(hit) / len(gt), "all": float(hit == gt), "precision": len(hit) / len(cs) if cs else 0.0,
+    # 网关附带的“同一服务器上的其他工具”：哪些只出现在提示里、没在检索结果里，Agent 又调用了
+    hinted, via_related = set(), set()
+    for x in r["trace"]:
+        if x["kind"] != "call":
+            continue
+        if x.get("tool") in hinted and x.get("tool") not in seen and x.get("status", "ok") in ("ok", "server_corrected"):
+            via_related.add(x["tool"])
+        hinted |= set(x.get("related") or [])
+    return {"via_related": len(via_related), "via_related_gt": len(via_related & gt), "hinted": len(hinted),
+            "hinted_gt": len(hinted & gt - seen), "recall": len(hit) / len(gt), "all": float(hit == gt), "precision": len(hit) / len(cs) if cs else 0.0,
             "n_calls": len(called), "n_search": len(searches), "first_cover": first_cover, "any_cover": any_cover,
             "unseen_calls": sum(1 for x in r["trace"] if x["kind"] == "call" and x.get("tool") not in seen) if r["group"] != "direct" else 0,
             "decompose_used": sum(1 for s in searches if s.get("decompose")), "top_k": [s.get("top_k") for s in searches]}
@@ -243,8 +255,9 @@ async def main():
             r = json.loads(line)
             if r["group"] not in run_groups:
                 results[r["group"]].append(r)
-    if "gateway_auto" in run_groups and {"gateway", "gateway_hint"} & set(run_groups):
-        raise SystemExit("gateway_auto 需要不同配置的网关，不能和 gateway / gateway_hint 在同一次运行里跑")
+    for special in ("gateway_auto", "gateway_related"):
+        if special in run_groups and len(set(run_groups) - {"direct"}) > 1:
+            raise SystemExit(f"{special} 需要单独配置的网关，不能和其他网关组在同一次运行里跑")
     groups = [g for g in GROUPS if g in run_groups or g in results]
     sem = asyncio.Semaphore(a.workers)
 
@@ -286,8 +299,9 @@ async def run_groups_live(a, tasks, run_groups, results, llm, sem, spec_direct, 
                     return text, {"kind": "search", "query": args.get("query"), "top_k": args.get("top_k", 5),
                                   "decompose": bool(args.get("decompose")), "returned": [x.get("tool") for x in sc.get("tools", [])],
                                   "degraded": bool(sc.get("degraded"))}
+                rel = RELATED_RE.findall(text.split("[网关提示：同一服务器上还有这些工具", 1)[1]) if "[网关提示：同一服务器上还有这些工具" in text else []
                 return text, {"kind": "call", "server": args.get("server"), "tool": args.get("tool"),
-                              "confirmed": bool(args.get("confirmed")), "status": status_of(text)}
+                              "confirmed": bool(args.get("confirmed")), "status": status_of(text), "related": rel}
 
             async def one(task, group):
                 async with sem:
@@ -308,7 +322,8 @@ def write_report(a, out, tasks, groups, results, llm, schema_fixes):
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     names = {"direct": "直接接入 525 个工具", "gateway": "网关（不加提示）", "gateway_hint": "网关 + 一句检索提示",
-             "gateway_auto": "网关侧检索策略（总是分解 + 至少返回 8 个）"}
+             "gateway_auto": "网关侧检索策略（总是分解 + 至少返回 8 个）",
+             "gateway_related": "网关 + 调用后附带同服务器相关工具"}
     n = len(tasks)
     sc = {g: [score(r) for r in results[g]] for g in groups}
     lines = ["# 多轮 Agent 闭环评测：直接接入全部工具 vs 经网关检索", "",
@@ -337,6 +352,14 @@ def write_report(a, out, tasks, groups, results, llm, schema_fixes):
                 continue
             m, lo, hi = paired_ci([x["recall"] - y["recall"] for x, y in zip(sc[g], sc["direct"])])
             lines.append(f"- {names[g]}：{m:+.3f} [{lo:+.3f}, {hi:+.3f}]")
+    if "gateway" in groups and len(set(groups) - {"direct", "gateway"}) > 0:
+        lines += ["", "工具召回的配对差值（相对“网关（不加提示）”，配对 bootstrap 95% 区间）：", ""]
+        for g in groups:
+            if g in ("direct", "gateway"):
+                continue
+            m, lo, hi = paired_ci([x["recall"] - y["recall"] for x, y in zip(sc[g], sc["gateway"])])
+            a_ = statistics.mean(x["all"] for x in sc[g]) - statistics.mean(x["all"] for x in sc["gateway"])
+            lines.append(f"- {names[g]}：{m:+.3f} [{lo:+.3f}, {hi:+.3f}]；全部调用到 {a_:+.3f}")
     for g in groups:
         if g == "direct":
             continue
@@ -351,6 +374,9 @@ def write_report(a, out, tasks, groups, results, llm, schema_fixes):
                   f"- top_k 取值分布：{dict(sorted(collections.Counter(k for x in s_ for k in x['top_k']).items(), key=lambda kv: str(kv[0])))}"]
         st = collections.Counter(x.get("status") for r in results[g] for x in r["trace"] if x["kind"] == "call")
         lines.append(f"- call_tool 返回状态：{dict(st)}")
+        if any(x["hinted"] for x in s_):
+            lines.append(f"- 调用后附带的工具：共 {sum(x['hinted'] for x in s_)} 个（其中没出现在检索结果里的所需工具 {sum(x['hinted_gt'] for x in s_)} 个）；"
+                         f"Agent 调用了只在附带提示里出现过的工具 {sum(x['via_related'] for x in s_)} 个，其中所需工具 {sum(x['via_related_gt'] for x in s_)} 个")
     inv = collections.Counter((g, x.get("reason")) for g in groups for r in results[g] for x in r["trace"] if x["kind"] == "invalid")
     if inv:
         lines += ["", "无效调用原因：" + "；".join(f"{names[g]} {why} {c} 次" for (g, why), c in sorted(inv.items()))]

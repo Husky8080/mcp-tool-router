@@ -60,9 +60,12 @@ public record RouterProperties(
      * @param decompose agent：听 Agent 传的 decompose 参数（默认）；always：每次都分解；never：从不分解
      * @param minTopK   Agent 传的 top_k 小于它时按它返回（Agent 习惯用默认的 5，多步任务常常不够）
      * @param rerankMaxInflight 同时在重排的检索请求上限，超出的请求不重排（分级降级），小于等于 0 表示不限制
+     * @param relatedOnCall call_tool 成功后，在结果后面附上同一服务器上最相关的几个其他工具（0 = 关闭）。
+     *                      Agent 常常只调用第一次检索到的工具，漏掉同一服务器上任务还需要的工具；网关不记会话状态，
+     *                      按被调用工具自身的名字和描述在该服务器内检索
      */
     public record Search(@DefaultValue("agent") String decompose, @DefaultValue("1") int minTopK,
-            @DefaultValue("3") int rerankMaxInflight) {
+            @DefaultValue("3") int rerankMaxInflight, @DefaultValue("0") int relatedOnCall) {
     }
 
     public record Guard(@DefaultValue("enforce") String mode, @DefaultValue("logs/guard-pins.json") String pinFile,

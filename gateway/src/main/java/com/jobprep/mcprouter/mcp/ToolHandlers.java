@@ -239,6 +239,9 @@ public class ToolHandlers {
         try {
             McpSchema.CallToolResult r = upstreams.call(server, tool, toolArgs);
             McpSchema.CallToolResult out = withNote(note, markUntrusted(server, tool, truncate(r)));
+            if (!Boolean.TRUE.equals(r.isError()) && props.search().relatedOnCall() > 0) {
+                out = withRelated(principal, server, tool, def.get(), out);
+            }
             metrics.inc(Boolean.TRUE.equals(r.isError()) ? "call.tool_error" : "call.ok");
             return finish(principal, server, tool, toolArgs, t0, Boolean.TRUE.equals(r.isError()) ? "tool_error" : "ok", out);
         }
@@ -367,6 +370,51 @@ public class ToolHandlers {
             b.structuredContent(r.structuredContent());
         }
         return b.build();
+    }
+
+    /**
+     * call_tool 成功后附上同一服务器上最相关的几个其他工具（router.search.related-on-call）。按被调用工具自身的名字和描述
+     * 在该服务器内检索，不依赖会话状态；调用方没有该服务器权限、检索服务不可用或没有其他工具时原样返回。
+     */
+    private McpSchema.CallToolResult withRelated(String principal, String server, String tool, McpSchema.Tool def,
+            McpSchema.CallToolResult r) {
+        int k = props.search().relatedOnCall();
+        java.util.Set<String> allowed = access.allowedServers(principal, upstreams.serverNames());
+        if (allowed != null && !allowed.contains(server)) {
+            return r;
+        }
+        String q = tool + ": " + (def.description() == null ? "" : def.description());
+        RetrievalClient.SearchResult sr = retrieval.search(abbreviate(q, 500), k + 1, false, java.util.Set.of(server));
+        String hint = relatedHint(server, tool, sr == null ? List.of() : sr.tools(), k, this::toJson);
+        if (hint == null) {
+            return r;
+        }
+        metrics.inc("call.related_attached");
+        McpSchema.CallToolResult.Builder b = McpSchema.CallToolResult.builder().isError(r.isError());
+        r.content().forEach(b::addContent);
+        b.addTextContent(hint);
+        if (r.structuredContent() != null) {
+            b.structuredContent(r.structuredContent());
+        }
+        return b.build();
+    }
+
+    /** 相关工具提示的文本：只留同一服务器上、不是刚调用的那个工具，最多 k 个；没有则返回 null。 */
+    static String relatedHint(String server, String tool, List<RetrievalClient.SearchHit> hits, int k,
+            java.util.function.Function<Object, String> json) {
+        List<RetrievalClient.SearchHit> keep = hits.stream()
+                .filter(h -> server.equals(h.server()) && !tool.equals(h.name()))
+                .limit(k).toList();
+        if (keep.isEmpty()) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder("[网关提示：同一服务器上还有这些工具，任务还需要的话可以直接用 call_tool 调用]\n");
+        for (RetrievalClient.SearchHit h : keep) {
+            String desc = h.description() == null ? "" : h.description().replace('\n', ' ');
+            sb.append("- server=").append(server).append(" tool=").append(h.name()).append("：").append(abbreviate(desc, 200))
+                    .append("\n   input_schema: ").append(abbreviate(json.apply(h.inputSchema()), 300)).append('\n');
+        }
+        return sb.toString();
     }
 
     /** 在结果前面加一行网关提示（如 server 名被纠正），让 Agent 下次直接用正确的名字。 */
