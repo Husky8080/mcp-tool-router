@@ -425,6 +425,28 @@ router:
 **还没解决的瓶颈**：服务端直方图显示，跳过重排的请求 P50 也有 1.27 s，因为它们和重排请求在同一个检索服务、同一张卡上排队（查询向量化也在 GPU 上）。下一步是把不重排的路径单独排队或放到 CPU 上，或者多副本横向扩展；单卡检索服务目前的容量约 8 个检索请求/秒。
 
 
+### 检索服务的动态合批（2026-12-16）
+
+上面的压测里，跳过重排的请求也在同一张卡上排队。检索服务的接口是同步函数，并发请求在各自线程里，把小批量计算轮流送上 GPU。
+
+- **做法**：把并发请求的查询向量化和重排**动态合批**（[batcher.py](router-service/app/batcher.py)）。后台线程拿到第一个任务后最多再等几毫秒，期间到达的请求拼成一批再算。这是 Triton 等模型服务的 dynamic batching 的做法。
+- **评测**：方案在运行前定稿（[PLAN_batching.md](experiments/PLAN_batching.md)），压测脚本 [run_batching_bench.sh](scripts/run_batching_bench.sh)，结果 [batching.md](experiments/results/batching.md)。
+
+| 并发 | 吞吐（不合批 → 合批） | P50 ms | P95 ms | 没有重排的请求 | Recall@5 |
+|---|---|---|---|---|---|
+| 1 | 3.9 → 3.6 | 243 → 267 | 336 → 368 | 0 → 0 | 0.469 → 0.462 |
+| 4 | 5.2 → 4.9 | 763 → 761 | 1,199 → 1,224 | 45 / 155 → 37 / 146 | 0.466 → 0.459 |
+| 8 | 7.4 → **8.8** | 1,069 → **798** | 1,353 → 1,745 | 149 / 221 → 165 / 263 | 0.441 → 0.448 |
+| 16 | 6.9 → **13.3** | 2,334 → **976** | 2,948 → 3,000 | 174 / 207 → 312 / 398 | 0.426 → 0.431 |
+
+（网关重排并发上限都是 3。每档 30 秒，只跑一次。）
+
+- **16 并发吞吐翻倍，P50 从 2.3 s 降到 1.0 s**。收益几乎都来自查询向量化合批，平均每批 3.1 个请求。高并发时大多数请求跳过重排，原来它们逐个排在 GPU 上等查询向量，合批后不用再排队。
+- **重排本身合不起来**：每批平均只有 1.2 个请求、12 对。把网关的重排并发上限放宽到 8 或不限，每批也只到 1.8～2.1 个请求，交叉编码器已经把 GPU 算满。这时更多请求排队超时、退回关键词检索：16 并发下 Recall@5 降到 0.34 / 0.22。所以分级降级（同时重排最多 3 个）仍然必要，上限保持 3。
+- **代价**：1 并发 P50 多 24 ms（等待凑批）。8 并发的尾延迟变差，P99 从 1,445 ms 涨到 2,556 ms。16 并发超时退回关键词检索的请求从 7 个变成 18 个（总请求也多了近一倍）。
+- **按方案的判定**（吞吐、1 并发 P50、Recall@5 三条都满足）设为默认：`BATCH` 默认 1，设成 0 关闭。
+- **踩坑**：第一次压测作废了。脚本里写成 `(cd router-service && nohup uvicorn ... & echo $! > pid)`，`&` 把整个 `&&` 链放进后台子 shell，`$!` 拿到的是子 shell 而不是 uvicorn。停服务时杀不掉 uvicorn，新进程又因端口被占用起不来，四组共用了第一组那个不合批的服务（服务端计数在四组间一直累加才发现）。现在每组启动后检查计数从 0 开始、合批开关和服务端状态一致，不一致就中止。
+
 ## 工程上踩过的坑
 
 1. **检索悄悄降级，表面上一切正常**。JDK `HttpClient` 默认使用 HTTP/2，对 `http://` 地址会发带 `Upgrade: h2c` 的请求。uvicorn 收到这种升级请求时丢掉了请求体，导致网关推送工具索引和发起检索的请求全部返回 422。网关按设计退回到关键词检索，Agent 侧看不出任何异常，只是召回率很差。修复方法是固定使用 HTTP/1.1；同时在端到端报告里加了“降级请求数”一列，以后再出现这种情况能直接看出来。
@@ -463,6 +485,7 @@ python experiments/retrieval/hier_eval.py data/raw/livemcpbench/all_annotations.
     data/raw/mcpzero/distractors.json /root/autodl-tmp/models experiments/assets/subqueries.json experiments/results/hier_eval.md   # 分层检索
 bash scripts/run_local_selection.sh      # 本地 Qwen3-4B / 1.7B + 网关的选工具实验（需要先跑完上面两个选工具脚本）
 bash scripts/run_loadtest.sh             # 压测（改进前后对照）+ 调用方权限端到端检查，报告在 experiments/results/loadtest.md
+bash scripts/run_batching_bench.sh       # 检索服务动态合批的压测（四种配置 × 1/4/8/16 并发）
 ```
 
 网关的准入配置在 `router.guard.*`：`mode`（enforce / monitor / off）、`pin-file`、`threshold`、`wrap-results`、`llm-review`（需要检索服务以 `GUARD_REVIEW=1` 启动）。查看准入状态：`GET /admin/guard`；审批：`POST /admin/guard/approve?server=…&tool=…`（配置了 API Key 时与 /mcp 共用鉴权）。

@@ -9,6 +9,9 @@
     GUARD_REVIEW  1 表示启用工具定义的 LLM 复核接口 /v1/guard/review（网关对规则灰区的工具调用，需要 LLM Key）
     RERANK_TOP_N  重排窗口下限（默认 10）；实际重排 max(RERANK_TOP_N, 2*top_k) 个候选。
                   效果-延迟权衡见 experiments/results/latency_sweep.md
+    BATCH         默认 1：把并发请求的查询向量化和重排动态合批（见 app/batcher.py；压测见 experiments/results/batching.md）；0 关闭
+    BATCH_WAIT_MS 重排合批最多等多久（默认 4 ms；查询向量化固定最多等 2 ms）
+    BATCH_MAX_PAIRS 一批最多多少个（查询, 工具）对（默认 64）
     OMP_NUM_THREADS / OPENBLAS_NUM_THREADS  CPU 线程数，默认值和原因见 app/__init__.py
 启动：uvicorn app.main:app --host 127.0.0.1 --port 8090
 """
@@ -57,6 +60,11 @@ def _build() -> Retriever:
     device = os.environ.get("DEVICE", "cuda")
     emb = LocalEmbedder(os.environ["EMBED_MODEL"], device)
     rr = LocalReranker(os.environ["RERANK_MODEL"], device) if os.environ.get("RERANK_MODEL") else None
+    if os.environ.get("BATCH", "1") == "1":
+        from .batcher import BatchedEmbedder, BatchedReranker
+        emb = BatchedEmbedder(emb, max_wait_ms=2.0)
+        if rr is not None:
+            rr = BatchedReranker(rr, int(os.environ.get("BATCH_MAX_PAIRS", "64")), float(os.environ.get("BATCH_WAIT_MS", "4")))
     dec = None
     if os.environ.get("DECOMPOSE") == "1":
         import sys
@@ -151,6 +159,10 @@ def stats():
     lat = sorted(latencies)
     p = (lambda q: round(lat[min(len(lat) - 1, int(len(lat) * q))], 1)) if lat else (lambda q: None)
     out = {**retriever.stats(), **counters, "latency_ms": {"p50": p(0.5), "p95": p(0.95), "n": len(lat)}}
+    for name, obj in (("embed_batch", retriever.embedder), ("rerank_batch", retriever.reranker)):
+        st = getattr(getattr(obj, "batcher", None), "stats", None)
+        if st and st["batches"]:
+            out[name] = {**st, "jobs_per_batch": round(st["jobs"] / st["batches"], 2), "items_per_batch": round(st["items"] / st["batches"], 1)}
     if reviewer is not None:
         out["guard_review"] = reviewer.stats
     return out
