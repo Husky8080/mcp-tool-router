@@ -156,6 +156,27 @@ Recall@K：所需工具中有多少出现在前 K 个。Complete@K：所需工�
 
 费用：750 次请求按闲时价约 3.3 元（实际在高峰时段跑，账单约 6.6 元）。完整结果见 [scale_eval.md](experiments/results/scale_eval.md)。
 
+### 规模变大后的检索：先选服务器，再选工具（2026-12-16）
+
+上面的检索 R@20 从 0.730 降到 0.633。LiveMCPBench 的一个任务通常只用 1～3 个服务器上的工具，干扰工具来自另外约 300 个服务器，所以试了“先选服务器，再在服务器里选工具”。这和推荐里的分层召回（先选兴趣簇，再选物料）是同一个思路，大厂的插件市场也都是“服务器 / 插件 → 工具”两级组织。
+
+- **服务器怎么打分**：两路排名做 RRF。一路是服务器卡片（名字、描述、全部工具名）的 BM25 + 向量；另一路是服务器在工具混合排名里第一次出现的名次。
+- **方案和设置**：方案运行前定稿（[PLAN_hier.md](experiments/PLAN_hier.md)），脚本 [hier_eval.py](experiments/retrieval/hier_eval.py)。只测检索，0 元；数据、干扰工具和顺序都和上面相同。
+
+| 工具数 | base（现网关） | deep60（重排窗口 30 → 60） | 只在前 5 个服务器里找 | 只在前 10 个服务器里找 | srv-soft（服务器排名和工具排名再做 RRF，不硬过滤） |
+|---|---|---|---|---|---|
+| 525 | 0.730 | 0.750 | 0.734 | 0.730 | 0.744 |
+| 1,000 | 0.701 | 0.712 | 0.702 | 0.724 | 0.723 |
+| 2,000 | 0.644 | 0.650 | 0.676 | 0.663 | 0.673 |
+| 3,180 | 0.633 | 0.623 | 0.624 | 0.627 | **0.644** |
+
+（检索 R@20，94 个任务。完整结果：[hier_eval.md](experiments/results/hier_eval.md)。）
+
+- **按事先定的规则选出 srv-soft**，但主比较不显著：3,180 个工具时 +0.011（[−0.012, +0.041]）。四个规模下它都比 base 高 0.011～0.029，方向一致。
+- **硬过滤在大规模下反而不行**：所需服务器全部进入前 5 / 前 10 的任务，525 个工具时是 81% / 93%，3,180 个工具时只剩 61% / 70%。服务器一旦选漏，里面的工具就找不回来。所以只在融合时考虑服务器排名，不做硬过滤。
+- **加大重排窗口没用**（3,180 个工具时 −0.010），说明下降不是因为重排窗口不够，而是混合检索阶段就把正确的工具挤到了 60 名以外。
+- **结论**：分层检索能小幅减缓下降，但补不回规模带来的损失。更可能有效的是在工具描述上微调向量模型，或者让服务器的描述更完整；这里没有做。
+
 ### 换成上下文和显存都有限的本地小模型
 
 前面的实验只用了 DeepSeek，而它的上下文足够大，放得下全部工具。这里换成本地的 Qwen3-4B 和 Qwen3-1.7B（关闭思考，跑在 TITAN Xp 12 GB 上），看看没有网关时还能不能用这 525 个工具。提示词、工具目录格式、输出解析和检索排名都和上面相同。方案在运行前写在 [PLAN_small_model.md](experiments/PLAN_small_model.md)，脚本是 [local_selection_eval.py](experiments/retrieval/local_selection_eval.py)。
@@ -424,6 +445,8 @@ bash scripts/run_selection_variants.sh   # 选工具实验的 K=20 和查询分�
 bash scripts/run_agent_eval.sh           # 多轮 Agent 闭环评测（--groups 选组，--reuse 复用已有轨迹，--limit 冒烟）
 bash scripts/run_guard_eval.sh           # 投毒 / 定义变更防护评测（准入统计、rug pull 流程、防护开关两轮劫持实验）
 bash scripts/run_scale.sh                # 工具规模曲线（525 → 3,180 个工具，干扰工具的准备见 data/README.md）
+python experiments/retrieval/hier_eval.py data/raw/livemcpbench/all_annotations.json data/raw/livemcpbench/tools.json \
+    data/raw/mcpzero/distractors.json /root/autodl-tmp/models experiments/assets/subqueries.json experiments/results/hier_eval.md   # 分层检索
 bash scripts/run_local_selection.sh      # 本地 Qwen3-4B / 1.7B + 网关的选工具实验（需要先跑完上面两个选工具脚本）
 bash scripts/run_loadtest.sh             # 压测（改进前后对照）+ 调用方权限端到端检查，报告在 experiments/results/loadtest.md
 ```
