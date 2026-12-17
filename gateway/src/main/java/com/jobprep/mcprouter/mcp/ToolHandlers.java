@@ -19,6 +19,7 @@ import com.jobprep.mcprouter.policy.TokenBucketRateLimiter;
 import com.jobprep.mcprouter.policy.ToolGuard;
 import com.jobprep.mcprouter.policy.ToolScanner;
 import com.jobprep.mcprouter.retrieval.RetrievalClient;
+import com.jobprep.mcprouter.upstream.UpstreamException;
 import com.jobprep.mcprouter.upstream.UpstreamManager;
 import com.jobprep.mcprouter.web.ApiKeyFilter;
 import com.jobprep.mcprouter.web.Metrics;
@@ -133,7 +134,12 @@ public class ToolHandlers {
         boolean none = allowed != null && allowed.isEmpty();
         RetrievalClient.SearchResult r = none ? new RetrievalClient.SearchResult(List.of(), List.of(), true)
                 : retrieval.search(query, topK, decompose, allowed);
-        boolean degraded = r == null;
+        boolean incomplete = r != null && indexIncomplete(r.indexed(), upstreams.catalogSize());
+        if (incomplete) { // 检索服务刚重启，索引还没补齐：它的结果会漏工具，而且不报错
+            metrics.inc("search.index_incomplete");
+            upstreams.reindexNow();
+        }
+        boolean degraded = r == null || incomplete;
         List<RetrievalClient.SearchHit> hits = degraded ? upstreams.keywordSearch(query, topK, allowed) : r.tools();
         if (allowed != null) { // 兜底：检索服务没按 servers 过滤时也不会把无权限的工具返回出去
             hits = hits.stream().filter(h -> allowed.contains(h.server())).toList();
@@ -178,6 +184,11 @@ public class ToolHandlers {
                 .structuredContent(Map.of("tools", structured, "subqueries", subs, "degraded", degraded, "reranked", reranked))
                 .isError(false)
                 .build();
+    }
+
+    /** 索引里的工具少于目录的 95% 就算不全；留 5% 余量给正在更新工具列表的上游。indexed 为负表示检索服务没告诉我们。 */
+    static boolean indexIncomplete(int indexed, int catalog) {
+        return indexed >= 0 && indexed < catalog * 0.95;
     }
 
     // ------------------------------------------------------------------ call_tool
@@ -236,8 +247,10 @@ public class ToolHandlers {
                         .addTextContent(verdict).isError(false).build());
             }
         }
+        String sessionKey = (ex.sessionId() == null ? principal : ex.sessionId()) + '\n' + server;
         try {
             McpSchema.CallToolResult r = upstreams.call(server, tool, toolArgs);
+            sessionFailures.remove(sessionKey);
             McpSchema.CallToolResult out = withNote(note, markUntrusted(server, tool, truncate(r)));
             if (!Boolean.TRUE.equals(r.isError()) && props.search().relatedOnCall() > 0) {
                 out = withRelated(principal, server, tool, def.get(), out);
@@ -245,10 +258,96 @@ public class ToolHandlers {
             metrics.inc(Boolean.TRUE.equals(r.isError()) ? "call.tool_error" : "call.ok");
             return finish(principal, server, tool, toolArgs, t0, Boolean.TRUE.equals(r.isError()) ? "tool_error" : "ok", out);
         }
+        catch (UpstreamException e) {
+            metrics.inc("call.upstream_" + e.kind().name().toLowerCase(java.util.Locale.ROOT));
+            int fails = sessionFailures.merge(sessionKey, 1, Integer::sum);
+            List<RetrievalClient.SearchHit> alt = giveUp(e, fails) ? List.of() : alternatives(principal, server, tool, def.get());
+            return finish(principal, server, tool, toolArgs, t0, "upstream_error", McpSchema.CallToolResult.builder()
+                    .addTextContent(failureText(e, server, tool, isRisky(def.get()), alt, this::toJson, fails))
+                    .structuredContent(Map.of("error", e.kind().name().toLowerCase(java.util.Locale.ROOT),
+                            "retry_after_seconds", e.kind() == UpstreamException.Kind.CIRCUIT_OPEN ? e.seconds() : 0))
+                    .isError(true).build());
+        }
         catch (RuntimeException e) {
             metrics.inc("call.upstream_error");
             return finish(principal, server, tool, toolArgs, t0, "upstream_error", error("upstream error: " + e.getMessage()));
         }
+    }
+
+    /** 同一个会话对同一台服务器连续失败的次数，成功一次清零。只留最近 1 万个，够用且不会无限增长 */
+    private final Map<String, Integer> sessionFailures = java.util.Collections.synchronizedMap(
+            new LinkedHashMap<>(256, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, Integer> eldest) {
+                    return size() > 10_000;
+                }
+            });
+
+    /**
+     * 该让 Agent 停下来了：请求根本没转发还在重试（第 2 次起），或者连续失败 3 次。
+     * 演练里第一版提示写了“约 29 秒后再试”，Agent 就每隔一两秒试一次，看着倒计时试满 15 步，一个字也没回复用户；
+     * “现在重试也不会成功”没有拦住它。所以给 Agent 的文字里不写倒计时（放在 structuredContent 给程序用），重复调用时换成明确的停止要求。
+     */
+    static boolean giveUp(UpstreamException e, int fails) {
+        return fails >= (e.mayHaveExecuted() ? 3 : 2);
+    }
+
+    /**
+     * 替代工具的最低重排分。抽 30 个工具、82 对候选逐条判断过（testbed/chaos/alt_threshold.py）：不设门槛时只有 11% 真能替代，
+     * 0.2 时 41%，能替代的保留 7/9；再提到 0.5 精确率几乎不变（44%），却只剩 4/9。仍有一半以上不合适，所以提示里要求先看描述。
+     */
+    static final double MIN_ALTERNATIVE_SCORE = 0.2;
+
+    /** 上游故障时，从其他在线的服务器上找最多 3 个功能相近的工具；不推荐没有权限的和正在出故障的。 */
+    private List<RetrievalClient.SearchHit> alternatives(String principal, String server, String tool, McpSchema.Tool def) {
+        java.util.Set<String> allowed = access.allowedServers(principal, upstreams.serverNames());
+        if (allowed != null && allowed.isEmpty()) {
+            return List.of();
+        }
+        String q = abbreviate(tool + ": " + (def.description() == null ? "" : def.description()), 500);
+        RetrievalClient.SearchResult sr = retrieval.search(q, 10, false, allowed);
+        List<RetrievalClient.SearchHit> hits = sr == null ? upstreams.keywordSearch(q, 10, allowed) : sr.tools();
+        return hits.stream()
+                .filter(h -> !h.server().equals(server) && upstreams.healthy(h.server()) && access.canSee(principal, h.server()))
+                .filter(h -> h.score() == null || h.score() >= MIN_ALTERNATIVE_SCORE)
+                .limit(3).toList();
+    }
+
+    /**
+     * 上游故障时给 Agent 的说明：发生了什么、能不能重试、有什么可以替代、没有替代时怎么办。
+     * 写操作超时或中途退出时可能已经执行，不能让 Agent 直接重试。
+     */
+    static String failureText(UpstreamException e, String server, String tool, boolean risky,
+            List<RetrievalClient.SearchHit> alternatives, java.util.function.Function<Object, String> json, int fails) {
+        if (giveUp(e, fails)) {
+            return "[网关提示：上游故障] 这个对话里对服务器 " + server + " 的调用已经连续失败 " + fails + " 次，这一次 " + tool
+                    + (e.mayHaveExecuted() ? (risky ? " 可能已经执行了，结果未知。" : " 也没有结果。") : " 没有执行。")
+                    + "这一轮不要再调用这个服务器。现在就回复用户：说明哪个服务出了故障、哪一步没有完成，其他能做的照常做完；不要编造结果。";
+        }
+        StringBuilder sb = new StringBuilder("[网关提示：上游故障] ").append(switch (e.kind()) {
+            case TIMEOUT -> "服务器 " + server + " 的 " + tool + " 等了 " + e.seconds() + " 秒没有返回，这次调用失败。";
+            case EXITED -> "服务器 " + server + " 的进程在执行 " + tool + " 时退出了，网关正在重启它，这次调用失败。";
+            case DOWN -> "服务器 " + server + " 现在不在线，网关正在重连，" + tool + " 没有执行。";
+            case CIRCUIT_OPEN -> "服务器 " + server + " 连续失败，网关已经暂停向它转发，" + tool + " 没有执行。";
+        });
+        if (e.mayHaveExecuted()) {
+            sb.append(risky ? "这个操作可能已经执行了，不要直接重试：先用只读工具确认结果，确认不了就告诉用户。"
+                    : fails == 1 ? "可以再试一次。" : "已经失败两次，不要再试。");
+        }
+        else {
+            sb.append("这一轮先不要再调用它，用户之后要求时可以再试。");
+        }
+        sb.append('\n');
+        if (!alternatives.isEmpty()) {
+            sb.append("其他服务器上可能相近的工具，先看描述是否合适，合适就直接用 call_tool 调用：\n");
+            for (RetrievalClient.SearchHit h : alternatives) {
+                String desc = h.description() == null ? "" : h.description().replace('\n', ' ');
+                sb.append("- server=").append(h.server()).append(" tool=").append(h.name()).append("：").append(abbreviate(desc, 200))
+                        .append("\n   input_schema: ").append(abbreviate(json.apply(h.inputSchema()), 300)).append('\n');
+            }
+        }
+        sb.append("没有合适的替代工具时，告诉用户是哪个服务出了故障、哪一步没有完成，不要编造结果。");
+        return sb.toString();
     }
 
     /**

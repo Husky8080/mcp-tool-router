@@ -12,7 +12,7 @@ class AccessPolicyTest {
 
     private static AccessPolicy policy(List<Access> access) {
         return new AccessPolicy(new RouterProperties("http://x", 3000, "u.json", List.of(), null, null, 6000, true,
-                "a.jsonl", 8, null, null, access));
+                "a.jsonl", 8, null, null, access, null));
     }
 
     private final AccessPolicy p = policy(List.of(

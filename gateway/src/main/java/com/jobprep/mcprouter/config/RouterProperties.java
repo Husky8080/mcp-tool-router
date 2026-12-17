@@ -20,6 +20,7 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  * @param guard             工具准入：投毒扫描与定义变更检测
  * @param search            检索策略：由网关而不是 Agent 决定是否做查询分解、最少返回几个工具
  * @param access            按调用方的工具权限；没列出的调用方不受限制
+ * @param call              调用上游工具的超时
  */
 @ConfigurationProperties(prefix = "router")
 public record RouterProperties(
@@ -35,7 +36,8 @@ public record RouterProperties(
         @DefaultValue("8") int upstreamInitThreads,
         @DefaultValue Guard guard,
         @DefaultValue Search search,
-        @DefaultValue List<Access> access) {
+        @DefaultValue List<Access> access,
+        @DefaultValue Call call) {
 
     /**
      * @param caller   调用方标识，即鉴权后的 principal，如 key:1a2b3c4d（API Key 的 SHA-256 前 8 位）
@@ -43,6 +45,13 @@ public record RouterProperties(
      * @param readOnly 只读：不能调用有副作用的工具
      */
     public record Access(String caller, @DefaultValue List<String> servers, @DefaultValue("false") boolean readOnly) {
+    }
+
+    /**
+     * @param timeoutMs 单次工具调用最多等多久。对面是等着回复的用户，默认 10 秒；慢工具在 upstreams.json 里用
+     *                  callTimeoutMs 单独放宽
+     */
+    public record Call(@DefaultValue("10000") int timeoutMs) {
     }
 
     /** 令牌桶：容量 capacity，每秒补充 refillPerSecond 个令牌。 */

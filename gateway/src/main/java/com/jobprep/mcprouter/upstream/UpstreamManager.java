@@ -11,9 +11,14 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -28,6 +33,7 @@ import io.modelcontextprotocol.client.transport.ServerParameters;
 import io.modelcontextprotocol.client.transport.StdioClientTransport;
 import io.modelcontextprotocol.json.McpJsonDefaults;
 import io.modelcontextprotocol.json.McpJsonMapper;
+import io.modelcontextprotocol.spec.McpError;
 import io.modelcontextprotocol.spec.McpSchema;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,7 +67,19 @@ public class UpstreamManager implements DisposableBean {
 
     private final Metrics metrics;
 
+    /** 超时和进程退出在熔断器里记 3 分（阈值 5）：连续两次就熔断 */
+    static final int SLOW_FAILURE = 3;
+
+    /** 刚连上就又退出的上游不立刻重连，交给 30 秒一次的健康检查，避免崩溃循环 */
+    long crashLoopMs = 10_000;
+
+    private static final long RECONNECT_WAIT_MS = 3_000;
+
     private ExecutorService pool;
+
+    private final ExecutorService callPool = Executors.newVirtualThreadPerTaskExecutor();
+
+    private volatile boolean stopping;
 
     public UpstreamManager(RouterProperties props, RetrievalClient retrieval, ObjectMapper om, ToolGuard guard,
             Metrics metrics) {
@@ -104,6 +122,16 @@ public class UpstreamManager implements DisposableBean {
 
         volatile boolean indexed;
 
+        /** 当前这条连接的上游进程退出时完成；用来让正在等的调用马上失败 */
+        volatile CompletableFuture<Void> exited = new CompletableFuture<>();
+
+        volatile long connectedAt;
+
+        final AtomicBoolean connecting = new AtomicBoolean();
+
+        /** 进程刚退出、正在立刻重连：这时来的调用值得等一下 */
+        volatile boolean reconnecting;
+
         Upstream(UpstreamSpec spec) {
             this.spec = spec;
         }
@@ -142,21 +170,32 @@ public class UpstreamManager implements DisposableBean {
     }
 
     private void connect(Upstream u) {
+        if (stopping || !u.connecting.compareAndSet(false, true)) {
+            return; // 健康检查和退出重连可能同时触发
+        }
         try {
             ServerParameters params = ServerParameters.builder(u.spec.command()).args(u.spec.args()).env(u.spec.env())
                     .build();
-            McpSyncClient client = McpClient.sync(new StdioClientTransport(params, mcpJson))
-                    .requestTimeout(Duration.ofSeconds(30))
+            StdioClientTransport transport = new StdioClientTransport(params, mcpJson);
+            McpSyncClient client = McpClient.sync(transport)
+                    .requestTimeout(Duration.ofMillis(Math.max(30_000, callTimeoutMs(u) + 1_000)))
                     .initializationTimeout(Duration.ofSeconds(60))
                     .clientInfo(new McpSchema.Implementation("mcp-tool-router", "0.1.0"))
                     .toolsChangeConsumer(tools -> onToolsChanged(u, tools))
                     .build();
             client.initialize();
-            u.client = client;
             u.tools = listAllTools(client);
+            CompletableFuture<Void> exited = new CompletableFuture<>();
+            u.exited = exited;
+            u.connectedAt = System.currentTimeMillis();
+            u.client = client;
             u.expose(guard.admit(u.spec.name(), u.tools));
             u.status = "up";
             u.lastError = null;
+            Thread.ofVirtual().name("watch-" + u.spec.name()).start(() -> {
+                transport.awaitForExit();
+                onExit(u, client, exited);
+            });
             syncIndex(u);
         }
         catch (Exception e) {
@@ -164,6 +203,43 @@ public class UpstreamManager implements DisposableBean {
             u.lastError = e.toString();
             log.warn("upstream {} connect failed: {}", u.spec.name(), e.toString());
         }
+        finally {
+            u.connecting.set(false);
+            u.reconnecting = false;
+        }
+    }
+
+    /**
+     * 上游进程退出。以前网关不知道进程没了，每次调用都要等满超时；现在让正在等的调用马上失败、标记掉线并重连。
+     * 不是当前连接（重连后旧进程才退出、网关主动关闭）时忽略。
+     */
+    private void onExit(Upstream u, McpSyncClient client, CompletableFuture<Void> exited) {
+        boolean current = u.client == client;
+        boolean loop = System.currentTimeMillis() - u.connectedAt < crashLoopMs;
+        if (current) {
+            u.reconnecting = !loop && !stopping; // 要在放行等待中的调用之前设好，否则它的重试会看到“不在线”
+            u.status = "down";
+            u.lastError = "process exited";
+            u.client = null;
+        }
+        exited.complete(null);
+        if (stopping || !current) {
+            return;
+        }
+        metrics.inc("upstream.exited");
+        log.warn("upstream {} process exited, {}", u.spec.name(), loop ? "reconnect at next health check" : "reconnecting");
+        if (!loop) {
+            pool.submit(() -> connect(u));
+        }
+        try {
+            client.closeGracefully();
+        }
+        catch (Exception ignored) {
+        }
+    }
+
+    private int callTimeoutMs(Upstream u) {
+        return u.spec.callTimeoutMs() != null ? u.spec.callTimeoutMs() : props.call().timeoutMs();
     }
 
     private List<McpSchema.Tool> listAllTools(McpSyncClient client) {
@@ -208,6 +284,24 @@ public class UpstreamManager implements DisposableBean {
         }
     }
 
+    private final AtomicBoolean reindexing = new AtomicBoolean();
+
+    /** 检索时发现索引不全（检索服务刚重启）：立刻在后台重推，不等 30 秒一次的健康检查。 */
+    public void reindexNow() {
+        if (stopping || pool == null || !reindexing.compareAndSet(false, true)) {
+            return;
+        }
+        metrics.inc("index.rebuild");
+        pool.submit(() -> {
+            try {
+                upstreams.values().stream().filter(u -> "up".equals(u.status)).forEach(this::syncIndex);
+            }
+            finally {
+                reindexing.set(false);
+            }
+        });
+    }
+
     /** 每 30 秒：重连掉线的上游；检索服务重启丢了索引时整体重推。 */
     @Scheduled(fixedDelay = 30_000, initialDelay = 30_000)
     public void healthCheck() {
@@ -239,27 +333,90 @@ public class UpstreamManager implements DisposableBean {
             throw new IllegalArgumentException("unknown server: " + server);
         }
         long t0 = System.nanoTime();
+        awaitReconnect(u);
+        McpSyncClient c = u.client;
+        CompletableFuture<Void> exited = u.exited;
+        if (c == null || !"up".equals(u.status)) { // 先看在不在线：没发出去的请求不算熔断器的试探
+            metrics.upstreamCall(server, "down", System.nanoTime() - t0);
+            throw new UpstreamException(UpstreamException.Kind.DOWN, 0, "upstream " + server + " is down: " + u.lastError);
+        }
         if (!u.breaker.allowRequest()) {
             metrics.upstreamCall(server, "circuit_open", System.nanoTime() - t0);
-            throw new IllegalStateException("upstream " + server + " circuit is open, try later");
+            throw new UpstreamException(UpstreamException.Kind.CIRCUIT_OPEN, (u.breaker.retryAfterMillis() + 999) / 1000,
+                    "upstream " + server + " circuit is open");
         }
-        McpSyncClient c = u.client;
-        if (c == null || !"up".equals(u.status)) {
-            u.breaker.onFailure();
-            metrics.upstreamCall(server, "down", System.nanoTime() - t0);
-            throw new IllegalStateException("upstream " + server + " is down: " + u.lastError);
-        }
+        int timeoutMs = callTimeoutMs(u);
+        CompletableFuture<McpSchema.CallToolResult> f = CompletableFuture.supplyAsync(
+                () -> c.callTool(McpSchema.CallToolRequest.builder(tool).arguments(arguments).build()), callPool);
         try {
-            McpSchema.CallToolResult r = c.callTool(McpSchema.CallToolRequest.builder(tool).arguments(arguments).build());
+            CompletableFuture.anyOf(f, exited).get(timeoutMs, TimeUnit.MILLISECONDS);
+            if (!f.isDone()) {
+                throw exitedDuringCall(u, server, t0);
+            }
+            McpSchema.CallToolResult r = f.get();
             u.breaker.onSuccess(); // 工具自身返回 isError 属于业务错误，不计入熔断
             metrics.upstreamCall(server, Boolean.TRUE.equals(r.isError()) ? "tool_error" : "ok", System.nanoTime() - t0);
             return r;
         }
-        catch (RuntimeException e) {
-            u.breaker.onFailure();
-            metrics.upstreamCall(server, "error", System.nanoTime() - t0);
-            throw e;
+        catch (TimeoutException e) {
+            u.breaker.onFailure(SLOW_FAILURE);
+            metrics.upstreamCall(server, "timeout", System.nanoTime() - t0);
+            throw new UpstreamException(UpstreamException.Kind.TIMEOUT, (timeoutMs + 999) / 1000,
+                    "upstream " + server + " did not answer in " + timeoutMs + " ms");
         }
+        catch (ExecutionException e) {
+            if (exited.isDone()) {
+                throw exitedDuringCall(u, server, t0);
+            }
+            RuntimeException cause = e.getCause() instanceof RuntimeException re ? re : new IllegalStateException(e.getCause());
+            if (callerMistake(cause)) {
+                u.breaker.onSuccess();
+                metrics.upstreamCall(server, "tool_error", System.nanoTime() - t0);
+            }
+            else {
+                u.breaker.onFailure();
+                metrics.upstreamCall(server, "error", System.nanoTime() - t0);
+            }
+            throw cause;
+        }
+        catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            u.breaker.onFailure(); // 释放半开状态占用的试探名额
+            throw new IllegalStateException("interrupted while calling " + server);
+        }
+    }
+
+    /** 进程刚退出、正在重连时最多等 3 秒：重连一般 1 秒左右，直接报“不在线”会让 Agent 放弃一个马上就好的服务。 */
+    private void awaitReconnect(Upstream u) {
+        long until = System.currentTimeMillis() + RECONNECT_WAIT_MS;
+        while (u.reconnecting && !"up".equals(u.status) && !stopping && System.currentTimeMillis() < until) {
+            try {
+                Thread.sleep(50);
+            }
+            catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
+    }
+
+    private UpstreamException exitedDuringCall(Upstream u, String server, long t0) {
+        u.breaker.onFailure(SLOW_FAILURE);
+        metrics.upstreamCall(server, "exited", System.nanoTime() - t0);
+        return new UpstreamException(UpstreamException.Kind.EXITED, 0, "upstream " + server + " process exited during the call");
+    }
+
+    /** 上游明确回答“参数不对”“没有这个方法”：它是活着的，不能因为某个 Agent 传错参数就给所有调用方熔断。 */
+    static boolean callerMistake(Throwable e) {
+        return e instanceof McpError m && m.getJsonRpcError() != null && m.getJsonRpcError().code() != null
+                && (m.getJsonRpcError().code() == McpSchema.ErrorCodes.INVALID_PARAMS
+                        || m.getJsonRpcError().code() == McpSchema.ErrorCodes.METHOD_NOT_FOUND);
+    }
+
+    /** 现在能不能接受调用：推荐替代工具时只推荐这样的服务器。 */
+    public boolean healthy(String server) {
+        Upstream u = upstreams.get(server);
+        return u != null && "up".equals(u.status) && u.breaker.state() != CircuitBreaker.State.OPEN;
     }
 
     public Optional<McpSchema.Tool> findTool(String server, String name) {
@@ -390,21 +547,24 @@ public class UpstreamManager implements DisposableBean {
     }
 
     private void closeQuietly(Upstream u) {
+        McpSyncClient c = u.client;
+        u.client = null; // 先摘掉再关：关闭会让进程退出，不能被 onExit 当成故障，也不能把重连后的新连接清掉
         try {
-            if (u.client != null) {
-                u.client.closeGracefully();
+            if (c != null) {
+                c.closeGracefully();
             }
         }
         catch (Exception ignored) {
         }
-        u.client = null;
     }
 
     @Override
     public void destroy() {
+        stopping = true;
         upstreams.values().forEach(this::closeQuietly);
         if (pool != null) {
             pool.shutdownNow();
         }
+        callPool.shutdownNow();
     }
 }

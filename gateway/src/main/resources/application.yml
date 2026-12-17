@@ -20,6 +20,8 @@ router:
   call-rate:
     capacity: 30
     refill-per-second: 2
+  call:
+    timeout-ms: ${CALL_TIMEOUT_MS:10000}   # 单次工具调用最多等多久；慢工具在 upstreams.json 里用 callTimeoutMs 单独放宽
   result-max-chars: 6000
   confirm-writes: true
   audit-file: ${AUDIT_FILE:logs/audit.jsonl}

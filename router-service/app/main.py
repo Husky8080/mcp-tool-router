@@ -141,6 +141,7 @@ def search(req: SearchReq):
     latencies.append(ms)
     counters["search"] += 1
     r["latency_ms"] = round(ms, 1)
+    r["indexed"] = len(retriever.tools)   # 刚重启时索引是空的；网关据此发现结果不全，改用关键词检索并重推索引
     return r
 
 

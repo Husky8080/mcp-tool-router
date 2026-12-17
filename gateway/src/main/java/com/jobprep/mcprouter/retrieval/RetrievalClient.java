@@ -19,6 +19,7 @@ import com.jobprep.mcprouter.config.RouterProperties;
 import io.modelcontextprotocol.spec.McpSchema;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 /**
@@ -28,6 +29,13 @@ import org.springframework.stereotype.Component;
 public class RetrievalClient {
 
     private static final Logger log = LoggerFactory.getLogger(RetrievalClient.class);
+
+    /** 连续这么多次检索失败（超时、连不上、5xx）就停用检索服务，直接走关键词检索，不让用户每次都等满超时 */
+    static final int MAX_FAILURES = 2;
+
+    private final java.util.concurrent.atomic.AtomicInteger failures = new java.util.concurrent.atomic.AtomicInteger();
+
+    private volatile boolean suspended;
 
     private final RouterProperties props;
 
@@ -49,11 +57,43 @@ public class RetrievalClient {
         this.om = om;
     }
 
-    public record SearchHit(String server, String name, String description, Map<String, Object> inputSchema, int rank) {
+    /** score：重排模型给的相关度（0～1），没重排或关键词检索时为 null。 */
+    public record SearchHit(String server, String name, String description, Map<String, Object> inputSchema, int rank,
+            Double score) {
+
+        public SearchHit(String server, String name, String description, Map<String, Object> inputSchema, int rank) {
+            this(server, name, description, inputSchema, rank, null);
+        }
     }
 
     /** reranked：这次检索有没有重排（重排并发达到上限时跳过重排，见 {@link #search}）。 */
-    public record SearchResult(List<SearchHit> tools, List<String> subqueries, boolean reranked) {
+    /** indexed：检索服务索引里现在有多少个工具，-1 表示没返回。检索服务刚重启时索引是空的，网关靠它发现结果不全。 */
+    public record SearchResult(List<SearchHit> tools, List<String> subqueries, boolean reranked, int indexed) {
+
+        public SearchResult(List<SearchHit> tools, List<String> subqueries, boolean reranked) {
+            this(tools, subqueries, reranked, -1);
+        }
+    }
+
+    public boolean suspended() {
+        return suspended;
+    }
+
+    private void onFailure() {
+        if (failures.incrementAndGet() >= MAX_FAILURES && !suspended) {
+            suspended = true;
+            log.warn("retrieval service suspended after {} consecutive failures, using keyword search", MAX_FAILURES);
+        }
+    }
+
+    /** 停用期间由后台每 5 秒试探一次，不拿用户的请求去试探。 */
+    @Scheduled(fixedDelay = 5_000)
+    public void probe() {
+        if (suspended && indexedToolCount() >= 0) {
+            failures.set(0);
+            suspended = false;
+            log.info("retrieval service is back");
+        }
     }
 
     /** 上游工具列表变化（或首次连接）时，整体替换该服务器在索引里的工具。 */
@@ -118,6 +158,9 @@ public class RetrievalClient {
 
     private SearchResult doSearch(String query, int topK, boolean decompose, java.util.Collection<String> servers,
             boolean rerank) {
+        if (suspended) {
+            return null;
+        }
         try {
             Map<String, Object> req0 = new java.util.LinkedHashMap<>(Map.of("query", query, "top_k", topK, "decompose", decompose,
                     "rerank", rerank));
@@ -132,6 +175,9 @@ public class RetrievalClient {
             HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
             if (resp.statusCode() / 100 != 2) {
                 log.warn("retrieval search status {}", resp.statusCode());
+                if (resp.statusCode() >= 500) {
+                    onFailure();
+                }
                 return null;
             }
             Map<String, Object> m = om.readValue(resp.body(), new TypeReference<>() {
@@ -143,14 +189,17 @@ public class RetrievalClient {
                 @SuppressWarnings("unchecked")
                 Map<String, Object> schema = (Map<String, Object>) t.getOrDefault("input_schema", Map.of());
                 hits.add(new SearchHit((String) t.get("server"), (String) t.get("name"),
-                        (String) t.getOrDefault("description", ""), schema, ((Number) t.getOrDefault("rank", 0)).intValue()));
+                        (String) t.getOrDefault("description", ""), schema, ((Number) t.getOrDefault("rank", 0)).intValue(),
+                        t.get("score") instanceof Number n ? n.doubleValue() : null));
             }
             @SuppressWarnings("unchecked")
             List<String> subs = (List<String>) m.getOrDefault("subqueries", List.of());
-            return new SearchResult(hits, subs, rerank);
+            failures.set(0);
+            return new SearchResult(hits, subs, rerank, ((Number) m.getOrDefault("indexed", -1)).intValue());
         }
         catch (Exception e) {
             log.warn("retrieval search failed, falling back: {}", e.toString());
+            onFailure();
             return null;
         }
     }

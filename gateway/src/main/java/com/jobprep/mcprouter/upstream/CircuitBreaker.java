@@ -50,12 +50,22 @@ public class CircuitBreaker {
     }
 
     public synchronized void onFailure() {
-        consecutiveFailures++;
+        onFailure(1);
+    }
+
+    /** weight：超时和进程退出让用户白等，比马上返回的错误记得更重，更早熔断。 */
+    public synchronized void onFailure(int weight) {
+        consecutiveFailures += weight;
         if (state == State.HALF_OPEN || consecutiveFailures >= failureThreshold) {
             state = State.OPEN;
             openedAt = System.currentTimeMillis();
             probeInFlight = false;
         }
+    }
+
+    /** 距离下一次放行试探还有多久；没有熔断时为 0。 */
+    public synchronized long retryAfterMillis() {
+        return state == State.OPEN ? Math.max(0, openMillis - (System.currentTimeMillis() - openedAt)) : 0;
     }
 
     public synchronized State state() {

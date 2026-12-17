@@ -42,8 +42,16 @@ TOOLS = [
 
 
 def test_tokenize_splits_camel_and_snake_case_and_drops_stopwords():
-    assert tokenize("getWeatherForecast") == ["weather", "forecast"]
+    assert tokenize("getWeatherForecast") == ["weather", "forecast", "getweatherforecast"]
     assert tokenize("send_email to the user") == ["send", "email", "user"]
+
+
+def test_tokenize_keeps_brand_names_joined():
+    # 用户写 DeepWiki / GitHub，工具文本里是 deepwiki_fetch / github：两边都要有连写形式才对得上
+    assert "deepwiki" in tokenize("查看 GitHub 仓库的 DeepWiki 文档")
+    assert "github" in tokenize("查看 GitHub 仓库的 DeepWiki 文档")
+    assert "deepwiki" in tokenize("deepwiki_fetch: Fetch a deepwiki.com repo")
+    assert tokenize("MCP server") == ["mcp", "server"]                   # 全大写、不含驼峰的词不重复计数
 
 
 def test_clean_query_removes_paths_and_file_names():
@@ -115,3 +123,21 @@ def test_vector_cache_persists(tmp_path):
     emb2 = FakeEmbedder()
     r2 = Retriever(emb2, cache_dir=str(tmp_path))
     assert r2.upsert(TOOLS)["embedded"] == 0 and emb2.encoded == 0
+
+
+class FakeReranker:
+    """查询和文档共有的词越多分越高。"""
+
+    def score(self, q, docs):
+        w = set(tokenize(q))
+        return [len(w & set(tokenize(d))) / max(1, len(w)) for d in docs]
+
+
+def test_search_returns_rerank_score_only_for_reranked_tools():
+    r = Retriever(FakeEmbedder(), FakeReranker(), None)
+    for s in {t.server for t in TOOLS}:
+        r.replace_server(s, [t for t in TOOLS if t.server == s])
+    got = r.search("weather forecast city", top_k=4, rerank_top_n=2)["tools"]
+    assert got[0]["name"] == "get_forecast" and got[0]["score"] == 1.0
+    assert [x["score"] is None for x in got] == [False, False, True, True]
+    assert all(x["score"] is None for x in r.search("weather forecast city", rerank=False)["tools"])

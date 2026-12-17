@@ -19,10 +19,17 @@ make create get find give show tell provide based all any some each every which 
 QUERY_INSTRUCT = "Instruct: Given a user task, retrieve the tools needed to complete it\nQuery:"
 
 
+CAMEL_RE = re.compile(r"[A-Za-z0-9]*[a-z][A-Z][A-Za-z0-9]*")
+
+
 def tokenize(s: str) -> list[str]:
+    """驼峰拆开（getTrending -> get trending），同时保留驼峰词原样连写的形式（DeepWiki -> deep wiki deepwiki）。
+    只拆不留的话，用户写的品牌名 DeepWiki、GitHub 和工具文本里的 deepwiki、github 永远对不上
+    （2026-12-17 中文模拟用户会话里发现：查“DeepWiki”前 10 名里没有 deepwiki_fetch）。"""
+    joined = [w.lower() for w in CAMEL_RE.findall(s)]
     s = re.sub(r"([a-z])([A-Z])", r"\1 \2", s)
     s = re.sub(r"[_\-./:]", " ", s).lower()
-    return [t for t in TOKEN_RE.findall(s) if t not in STOPWORDS]
+    return [t for t in TOKEN_RE.findall(s) + joined if t not in STOPWORDS]
 
 
 def clean_query(q: str) -> str:
@@ -170,12 +177,16 @@ class Retriever:
         r_ds = sorted(allow, key=lambda i: -ds[i])
         return rrf([r_bm, r_ds])
 
-    def _rerank(self, snap, q: str, cand: list[int], n: int) -> list[int]:
+    def _rerank(self, snap, q: str, cand: list[int], n: int, scores: dict | None = None) -> list[int]:
+        """scores 不为 None 时，把重排过的候选的分数（0～1）记进去；多个子查询都命中时取最高分。"""
         if not self.reranker or not cand:
             return cand
         tl = snap[0]
         head = cand[:n]
         sc = self.reranker.score(clean_query(q), [tl[i].dense_text(600) for i in head])
+        if scores is not None:
+            for i, v in zip(head, sc):
+                scores[i] = max(scores.get(i, 0.0), float(v))
         order = [head[j] for j in np.argsort(-np.asarray(sc))]
         return order + cand[len(head):]
 
@@ -187,14 +198,15 @@ class Retriever:
             return {"tools": [], "subqueries": []}
         sv = set(servers) if servers else None
         subs = self.decomposer.decompose(query) if (decompose and self.decomposer) else []
-        lists = []
+        lists, scores = [], {}
         for q in [query] + subs:
             h = self._hybrid(snap, q, sv)
-            lists.append(self._rerank(snap, q, h, rerank_top_n or self.rerank_top_n) if rerank else h)
+            lists.append(self._rerank(snap, q, h, rerank_top_n or self.rerank_top_n, scores) if rerank else h)
         order = interleave(lists) if len(lists) > 1 else lists[0]
         tl = snap[0]
         out = [{"server": tl[i].server, "name": tl[i].name, "description": tl[i].description,
-                "input_schema": tl[i].input_schema, "annotations": tl[i].annotations, "rank": r + 1}
+                "input_schema": tl[i].input_schema, "annotations": tl[i].annotations, "rank": r + 1,
+                "score": round(scores[i], 4) if i in scores else None}   # 没重排的没有分数
                for r, i in enumerate(order[:top_k])]
         return {"tools": out, "subqueries": subs}
 

@@ -43,7 +43,7 @@ class RetrievalClientTest {
         server.start();
         RouterProperties p = new RouterProperties("http://127.0.0.1:" + server.getAddress().getPort(), 3000, "u.json",
                 List.of(), null, null, 6000, true, "a.jsonl", 1, null, new RouterProperties.Search("agent", 1, maxInflight, 0),
-                List.of());
+                List.of(), null);
         return new RetrievalClient(p, om);
     }
 
@@ -77,5 +77,49 @@ class RetrievalClientTest {
     void nonPositiveLimitMeansAlwaysRerank() throws Exception {
         RetrievalClient c = client(0);
         assertThat(burst(c, 4)).allMatch(RetrievalClient.SearchResult::reranked);
+    }
+
+    @Test
+    void stuckServiceIsSuspendedAfterTwoTimeoutsAndProbedInBackground() throws Exception {
+        java.util.concurrent.atomic.AtomicBoolean stuck = new java.util.concurrent.atomic.AtomicBoolean(true);
+        java.util.concurrent.atomic.AtomicInteger searches = new java.util.concurrent.atomic.AtomicInteger();
+        server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.setExecutor(Executors.newCachedThreadPool());
+        server.createContext("/", ex -> {
+            boolean search = ex.getRequestURI().getPath().endsWith("/search");
+            if (search) {
+                searches.incrementAndGet();
+            }
+            while (stuck.get()) {
+                try {
+                    Thread.sleep(20);
+                }
+                catch (InterruptedException e) {
+                    return;
+                }
+            }
+            byte[] out = (search ? "{\"tools\":[],\"subqueries\":[],\"indexed\":7}" : "{\"tools\":7}").getBytes(StandardCharsets.UTF_8);
+            ex.sendResponseHeaders(200, out.length);
+            ex.getResponseBody().write(out);
+            ex.close();
+        });
+        server.start();
+        RetrievalClient c = new RetrievalClient(new RouterProperties("http://127.0.0.1:" + server.getAddress().getPort(), 200, "u.json",
+                List.of(), null, null, 6000, true, "a.jsonl", 1, null, new RouterProperties.Search("agent", 1, 0, 0), List.of(), null),
+                new ObjectMapper());
+        assertThat(c.search("q", 5, false)).isNull();
+        assertThat(c.suspended()).isFalse();
+        assertThat(c.search("q", 5, false)).isNull();
+        assertThat(c.suspended()).isTrue();
+        long t = System.nanoTime();
+        assertThat(c.search("q", 5, false)).isNull();          // 停用后立刻返回，不再发请求
+        assertThat((System.nanoTime() - t) / 1_000_000).isLessThan(100);
+        assertThat(searches.get()).isEqualTo(2);
+        c.probe();                                             // 还卡着：继续停用
+        assertThat(c.suspended()).isTrue();
+        stuck.set(false);
+        c.probe();
+        assertThat(c.suspended()).isFalse();
+        assertThat(c.search("q", 5, false).indexed()).isEqualTo(7);
     }
 }

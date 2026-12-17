@@ -52,4 +52,15 @@ class CircuitBreakerTest {
         assertThat(b.state()).isEqualTo(CircuitBreaker.State.OPEN);
         assertThat(b.allowRequest()).isFalse();
     }
+
+    @Test
+    void slowFailuresTripEarlierThanFastOnes() {
+        CircuitBreaker b = new CircuitBreaker(5, 60_000);
+        b.onFailure(UpstreamManager.SLOW_FAILURE);
+        assertThat(b.state()).isEqualTo(CircuitBreaker.State.CLOSED);
+        assertThat(b.retryAfterMillis()).isZero();
+        b.onFailure(UpstreamManager.SLOW_FAILURE);
+        assertThat(b.state()).isEqualTo(CircuitBreaker.State.OPEN);
+        assertThat(b.retryAfterMillis()).isBetween(50_000L, 60_000L);
+    }
 }
