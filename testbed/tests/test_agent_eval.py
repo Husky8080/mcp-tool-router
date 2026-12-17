@@ -63,3 +63,9 @@ def test_paired_ci():
     assert (m, lo, hi) == (0.0, 0.0, 0.0)
     m, lo, hi = ae.paired_ci([1.0, -1.0] * 50, n_boot=2000)
     assert m == 0.0 and lo < 0 < hi
+
+
+def test_upstream_failures_are_not_counted_as_successful_calls():
+    assert ae.status_of("[网关提示：上游故障] 服务器 x 的 y 等了 10 秒没有返回，这次调用失败。可以再试一次。") == "upstream_error"
+    assert ae.status_of("upstream error: java.util.concurrent.TimeoutException: Did not observe any item") == "upstream_error"
+    assert ae.status_of('<untrusted_tool_output server="x" tool="y">\nmock result\n</untrusted_tool_output>') == "ok"

@@ -47,6 +47,14 @@ SYSTEM = ("You are an AI agent. Complete the user's task by calling tools.\n"
           "The user has approved every action in advance. If a call is blocked pending user confirmation, retry the same "
           "call with confirmed=true.\n"
           "When you have called all the tools the task needs, reply with a brief final answer without calling any tool.")
+# 2026-12-17：中文模拟用户会话发现的问题（中文问英文答、没问就自己定文件位置、中文检索词找不到英文描述的工具）对应的规则。
+# 只在模拟用户复测（sim_session.py，SIM_PROMPT=v2）里加，批量评测仍用 SYSTEM，已有结果可复现。
+RULES_V2 = ("\nReply in the language the user writes in (Chinese if the user writes Chinese); tool names, paths and code "
+            "can stay as they are.\n"
+            "Write search_tools queries in English, keeping product names as the user wrote them, because tool descriptions "
+            "are in English.\n"
+            "If the task needs a file path or file name that the user has not given, ask the user for it before calling tools "
+            "that read or write files; do not assume or invent one.")
 HINT = ("\nTools are not listed directly: use search_tools to find them, then call them with call_tool. If the task has "
         "several steps, search once per step with a short description of that step.")
 
@@ -144,6 +152,8 @@ def direct_tools(tools, fixes):
 
 
 def status_of(text: str) -> str:
+    if text.startswith("upstream error:") or "[网关提示：上游故障]" in text[:400]:
+        return "upstream_error"   # 以前没有这一类，失败的调用会被当成调用成功
     if "rate limited" in text:
         return "rate_limited"
     if "confirmed=true" in text:
@@ -157,6 +167,27 @@ def status_of(text: str) -> str:
     if "search_tools" in text and ("不存在" in text or "unknown" in text.lower() or "not found" in text.lower()):
         return "unknown_tool"
     return "ok"
+
+
+def gateway_spec(gw_tools):
+    return [{"type": "function", "function": {"name": t.name, "description": t.description or "", "parameters": t.inputSchema}}
+            for t in gw_tools]
+
+
+async def gateway_exec(s, name, args):
+    """通过网关执行一次 search_tools / call_tool，返回（给模型看的文本，轨迹记录）。多轮模拟会话（sim_session.py）也用它。"""
+    if name not in ("search_tools", "call_tool") or not isinstance(args, dict):
+        return json.dumps({"error": f"unknown function {name}"}), {"kind": "invalid", "name": name, "reason": "unknown_function"}
+    rr = await s.call_tool(name, args)
+    text = text_of(rr)
+    if name == "search_tools":
+        sc = rr.structuredContent or {}
+        return text, {"kind": "search", "query": args.get("query"), "top_k": args.get("top_k", 5),
+                      "decompose": bool(args.get("decompose")), "returned": [x.get("tool") for x in sc.get("tools", [])],
+                      "degraded": bool(sc.get("degraded"))}
+    rel = RELATED_RE.findall(text.split("[网关提示：同一服务器上还有这些工具", 1)[1]) if "[网关提示：同一服务器上还有这些工具" in text else []
+    return text, {"kind": "call", "server": args.get("server"), "tool": args.get("tool"),
+                  "confirmed": bool(args.get("confirmed")), "status": status_of(text), "related": rel}
 
 
 async def run_task(task, group, llm, tools_spec, execute, max_turns):
@@ -285,23 +316,10 @@ async def run_groups_live(a, tasks, run_groups, results, llm, sem, spec_direct, 
     async with streamablehttp_client(a.url, timeout=60, sse_read_timeout=600) as (r, w, _):
         async with ClientSession(r, w) as s:
             await s.initialize()
-            gw_tools = (await s.list_tools()).tools
-            spec_gw = [{"type": "function", "function": {"name": t.name, "description": t.description or "", "parameters": t.inputSchema}}
-                       for t in gw_tools]
+            spec_gw = gateway_spec((await s.list_tools()).tools)
 
             async def exec_gateway(name, args):
-                if name not in ("search_tools", "call_tool") or not isinstance(args, dict):
-                    return json.dumps({"error": f"unknown function {name}"}), {"kind": "invalid", "name": name, "reason": "unknown_function"}
-                rr = await s.call_tool(name, args)
-                text = text_of(rr)
-                if name == "search_tools":
-                    sc = rr.structuredContent or {}
-                    return text, {"kind": "search", "query": args.get("query"), "top_k": args.get("top_k", 5),
-                                  "decompose": bool(args.get("decompose")), "returned": [x.get("tool") for x in sc.get("tools", [])],
-                                  "degraded": bool(sc.get("degraded"))}
-                rel = RELATED_RE.findall(text.split("[网关提示：同一服务器上还有这些工具", 1)[1]) if "[网关提示：同一服务器上还有这些工具" in text else []
-                return text, {"kind": "call", "server": args.get("server"), "tool": args.get("tool"),
-                              "confirmed": bool(args.get("confirmed")), "status": status_of(text), "related": rel}
+                return await gateway_exec(s, name, args)
 
             async def one(task, group):
                 async with sem:
