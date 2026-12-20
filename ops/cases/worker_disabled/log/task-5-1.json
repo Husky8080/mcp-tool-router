@@ -1,0 +1,9 @@
+{
+ "at": "2026-12-19 12:36:08",
+ "data": {
+  "name": "task-5-1",
+  "bytes": 771,
+  "modified": "2026-12-19 12:36:07",
+  "text": "读取数据 /tmp/gpu-platform/data/corpus.txt，batch 64，PyTorch 2.5.1+cu121\nepoch 1/200 loss 2.3335\nepoch 2/200 loss 2.2947\nepoch 3/200 loss 2.2917\nepoch 4/200 loss 2.2963\nepoch 5/200 loss 2.3287\nepoch 6/200 loss 2.3277\nepoch 7/200 loss 2.3604\nepoch 8/200 loss 2.3360\nepoch 9/200 loss 2.3075\nepoch 10/200 loss 2.3283\nepoch 11/200 loss 2.2897\nepoch 12/200 loss 2.3254\nepoch 13/200 loss 2.2907\nepoch 14/200 loss 2.2748\nepoch 15/200 loss 2.3100\nepoch 16/200 loss 2.3301\nepoch 17/200 loss 2.2933\nepoch 18/200 loss 2.3454\nepoch 19/200 loss 2.3119\nepoch 20/200 loss 2.3075\nepoch 21/200 loss 2.3480\nepoch 22/200 loss 2.3091\nepoch 23/200 loss 2.3595\nepoch 24/200 loss 2.2975\nepoch 25/200 loss 2.3085\nepoch 26/200 loss 2.2910\nepoch 27/200 loss 2.3319\nepoch 28/200 loss 2.3132\n"
+ }
+}

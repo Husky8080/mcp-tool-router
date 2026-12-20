@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>排查与审批</title>
+<style>
+body{font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;max-width:1000px;margin:24px auto;padding:0 16px;color:#1f2328}
+h1{font-size:20px}h2{font-size:16px;margin-top:28px}
+.card{border:1px solid #d0d7de;border-radius:8px;padding:12px 16px;margin:10px 0}
+.muted{color:#59636e}pre{white-space:pre-wrap;word-break:break-all;background:#f6f8fa;padding:8px;border-radius:6px;margin:6px 0;max-height:260px;overflow:auto}
+button{padding:4px 14px;margin-right:8px;border:1px solid #d0d7de;border-radius:6px;background:#fff;cursor:pointer}
+button.yes{background:#1f883d;color:#fff;border-color:#1f883d}
+input{padding:4px 8px;border:1px solid #d0d7de;border-radius:6px;width:260px}
+.FAILED,.UNKNOWN,.REJECTED{color:#cf222e}.PARTIAL,.PENDING{color:#9a6700}.COMPLETE,.DONE{color:#1a7f37}
+</style>
+</head>
+<body>
+<h1>排查与审批</h1>
+<p><input id="key" type="password" placeholder="审批人密钥"> <button id="load">刷新</button> <span id="msg" class="muted"></span></p>
+<h2>写操作审批</h2><div id="approvals"></div>
+<h2>最近的排查</h2><div id="investigations"></div>
+<script>
+// 所有内容都用 textContent 写入：参数、理由、日志都可能来自不可信的数据，不能当成 HTML
+const $ = id => document.getElementById(id);
+const STATE = {PENDING: '等待审批', APPROVED: '已批准，等待执行', REJECTED: '已拒绝', EXECUTING: '执行中', DONE: '已执行', FAILED: '执行失败',
+  UNKNOWN: '结果未知，可能已执行', COMPLETE: '完整', PARTIAL: '不完整'};
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+async function api(path, method) {
+  const r = await fetch(path, {method: method || 'GET', headers: {'X-API-Key': $('key').value}});
+  const body = await r.json();
+  if (!r.ok) throw new Error(body.error || r.status);
+  return body;
+}
+async function load() {
+  try {
+    const [approvals, investigations] = await Promise.all([api('/admin/approvals'), api('/admin/investigations')]);
+    $('approvals').replaceChildren(...(approvals.length ? approvals.map(approvalCard) : [el('p', '没有申请', 'muted')]));
+    $('investigations').replaceChildren(...(investigations.length ? investigations.map(investigationCard) : [el('p', '没有记录', 'muted')]));
+    $('msg').textContent = '';
+  } catch (e) { $('msg').textContent = e.message; }
+}
+function approvalCard(a) {
+  const c = el('div', null, 'card');
+  c.append(el('strong', `${a.id}  ${a.server} / ${a.tool}  `), el('span', STATE[a.state], a.state), el('pre', a.args),
+    el('div', '理由（由 Agent 填写）：' + a.reason), el('div', `申请方 ${a.requester}，${new Date(a.createdAt).toLocaleString()}`, 'muted'));
+  if (a.result) c.append(el('pre', a.result));
+  if (a.state === 'PENDING') {
+    const yes = el('button', '批准', 'yes'), no = el('button', '拒绝');
+    yes.onclick = () => decide(a.id, true); no.onclick = () => decide(a.id, false);
+    c.append(yes, no);
+  }
+  return c;
+}
+/** 一句话，下面是网关从证据里取出来的原文和出处。 */
+function cited(title, x) {
+  const d = el('div');
+  d.append(el('div', title), el('pre', x.quote), el('div', `${x.cite}　${x.from}`, 'muted'));
+  return d;
+}
+async function decide(id, approve) {
+  try { await api(`/admin/approvals/${id}?approve=${approve}`, 'POST'); await load(); } catch (e) { $('msg').textContent = e.message; }
+}
+function investigationCard(i) {
+  const c = el('div', null, 'card'), r = i.conclusion;
+  c.append(el('div', `${i.caller}，${i.evidence.length} 条证据`, 'muted'));
+  if (r) {
+    c.append(el('strong', (r.verdict === 'confirmed' ? '已确认：' : '不确定：') + r.root_cause));
+    c.append(cited('现象　' + r.symptom.statement, r.symptom), el('div', '影响　' + (r.impact || '')));
+    if (r.location) c.append(cited('问题位置' + (r.location.code ? '　' + r.location.code : '') + (r.location.commit ? '　提交 ' + r.location.commit : ''), r.location));
+    for (const x of r.claims || []) c.append(cited('依据　' + x.statement, x));
+    for (const x of r.ruled_out || []) c.append(cited('已排除　' + x.cause, x));
+    for (const x of r.not_seen || []) c.append(el('div', `没有看全　${x.evidence} ${x.from}：${x.why}`, 'PARTIAL'));
+    c.append(el('div', '怎么改　' + r.fix), el('div', '怎么验证　' + r.verify));
+  } else c.append(el('strong', '还没有结论'));
+  for (const e of i.evidence) {
+    const d = el('details');
+    d.append(el('summary', `${e.id} ${e.server}/${e.tool} ${e.args}  ${STATE[e.status === 'FAILED' ? 'x' : e.status] || '没有取到'}${e.note ? '：' + e.note : ''}`, e.status), el('pre', e.text));
+    c.append(d);
+  }
+  return c;
+}
+$('load').onclick = load;
+$('key').onkeydown = e => { if (e.key === 'Enter') load(); };
+</script>
+</body>
+</html>

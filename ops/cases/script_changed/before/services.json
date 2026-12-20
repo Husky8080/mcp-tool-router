@@ -1,0 +1,40 @@
+{
+ "at": "2026-12-19 12:14:17",
+ "data": [
+  {
+   "name": "platform-8270",
+   "ok": true,
+   "detail": "进程 572466 在运行"
+  },
+  {
+   "name": "platform-8271",
+   "ok": true,
+   "detail": "进程 572579 在运行"
+  },
+  {
+   "name": "worker-node-a",
+   "ok": true,
+   "detail": "进程 572820 在运行"
+  },
+  {
+   "name": "worker-node-b",
+   "ok": true,
+   "detail": "进程 572821 在运行"
+  },
+  {
+   "name": "MySQL",
+   "ok": true,
+   "detail": "正常响应"
+  },
+  {
+   "name": "Redis",
+   "ok": true,
+   "detail": "正常响应"
+  },
+  {
+   "name": "RabbitMQ",
+   "ok": true,
+   "detail": "正常响应"
+  }
+ ]
+}

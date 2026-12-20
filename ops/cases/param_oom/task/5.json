@@ -1,0 +1,41 @@
+{
+ "at": "2026-12-19 12:15:17",
+ "data": {
+  "task": {
+   "id": 5,
+   "userId": 5,
+   "submitNo": "96db493d811e77e8",
+   "scriptId": 1,
+   "params": "{\"batch\": 8192, \"epochs\": 3}",
+   "gpuNeed": 1,
+   "priority": 0,
+   "status": "FAILED",
+   "attempt": 1,
+   "workerId": 2,
+   "cancelRequested": false,
+   "nextRunAt": null,
+   "createdAt": "2026-12-19T12:15:10.933",
+   "startedAt": "2026-12-19T12:15:11.168",
+   "finishedAt": "2026-12-19T12:15:15.2",
+   "userName": "carol",
+   "scriptName": "图像分类训练",
+   "workerName": "node-b"
+  },
+  "attempts": [
+   {
+    "taskId": 5,
+    "attempt": 1,
+    "workerId": 2,
+    "workerName": "node-b",
+    "startedAt": "2026-12-19T12:15:11.172",
+    "endedAt": "2026-12-19T12:15:15.202",
+    "exitCode": 1,
+    "logTail": "读取数据 /tmp/gpu-platform/data/images.txt，batch 8192，PyTorch 2.5.1+cu121\nTraceback (most recent call last):\n  File \"/root/autodl-tmp/jobprep/mcp-tool-router/ops/lab_train.py\", line 20, in <module>\n    x = torch.randn(a.batch, 1024, 1024, device=\"cuda\")     # 每个样本 4 MB\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 GiB. GPU 0 has a total capacity of 11.90 GiB of which 11.73 GiB is free. Process 355242 has 170.00 MiB memory in use. Of the allocated memory 2.02 MiB is allocated by PyTorch, and 19.98 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n",
+    "failReason": "GPU_OOM",
+    "advice": "显存不够。调小批大小或模型，原样重跑还会失败。",
+    "analyzedBy": "RULE"
+   }
+  ],
+  "liveLog": null
+ }
+}

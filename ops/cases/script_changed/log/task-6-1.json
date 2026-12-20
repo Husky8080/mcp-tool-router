@@ -1,0 +1,9 @@
+{
+ "at": "2026-12-19 12:14:32",
+ "data": {
+  "name": "task-6-1",
+  "bytes": 147,
+  "modified": "2026-12-19 12:14:18",
+  "text": "/root/autodl-tmp/venv/bin/python: can't open file '/root/autodl-tmp/jobprep/mcp-tool-router/ops/lab_trian.py': [Errno 2] No such file or directory\n"
+ }
+}

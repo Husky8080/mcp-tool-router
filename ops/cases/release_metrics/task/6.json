@@ -1,0 +1,57 @@
+{
+ "at": "2026-12-20 15:46:21",
+ "data": {
+  "task": {
+   "id": 6,
+   "userId": 6,
+   "submitNo": "a535e07903395b4a",
+   "scriptId": 3,
+   "params": "{\"batch\": 64, \"epochs\": 3}",
+   "gpuNeed": 1,
+   "priority": 0,
+   "status": "RUNNING",
+   "attempt": 2,
+   "workerId": 1,
+   "cancelRequested": false,
+   "nextRunAt": null,
+   "createdAt": "2026-12-20T15:45:32.074",
+   "startedAt": "2026-12-20T15:46:07.971",
+   "finishedAt": null,
+   "userName": "dave",
+   "scriptName": "超分模型评测",
+   "workerName": "node-a",
+   "batchId": null
+  },
+  "attempts": [
+   {
+    "taskId": 6,
+    "attempt": 2,
+    "workerId": 1,
+    "workerName": "node-a",
+    "startedAt": "2026-12-20T15:46:07.974",
+    "endedAt": null,
+    "exitCode": null,
+    "logTail": null,
+    "failReason": null,
+    "advice": null,
+    "analyzedBy": null,
+    "metrics": null
+   },
+   {
+    "taskId": 6,
+    "attempt": 1,
+    "workerId": 2,
+    "workerName": "node-b",
+    "startedAt": "2026-12-20T15:45:33.708",
+    "endedAt": "2026-12-20T15:46:06.431",
+    "exitCode": null,
+    "logTail": null,
+    "failReason": "WORKER_LOST",
+    "advice": "执行机失去联系，平台收回了任务",
+    "analyzedBy": "SYSTEM",
+    "metrics": null
+   }
+  ],
+  "liveLog": "评测第 1/3 组\n评测第 2/3 组\n"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-20 15:44:32",
+ "data": [
+  {
+   "index": "0",
+   "name": "NVIDIA TITAN Xp",
+   "driver_version": "580.76.05",
+   "memory.used": "1475 MiB",
+   "memory.total": "12288 MiB",
+   "utilization.gpu": "1 %"
+  }
+ ]
+}

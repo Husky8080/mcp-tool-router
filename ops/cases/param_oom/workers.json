@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-19 12:15:15",
+ "data": [
+  {
+   "id": 1,
+   "name": "node-a",
+   "gpuTotal": 1,
+   "gpuUsed": 0,
+   "enabled": true,
+   "online": true,
+   "running": null
+  },
+  {
+   "id": 2,
+   "name": "node-b",
+   "gpuTotal": 1,
+   "gpuUsed": 0,
+   "enabled": true,
+   "online": true,
+   "running": null
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "alert": "dave 反馈：任务 6 因为网络问题失败了，平台说会自动重试，可是过了一分多钟还是没有开始，机器都空着。",
+ "cause": "BAD_RELEASE",
+ "target": "TaskMapper.java",
+ "commit": "13860c2",
+ "file": "server/src/main/java/com/jobprep/gputask/task/TaskMapper.java",
+ "lines": [
+  124,
+  124
+ ],
+ "holdout": true
+}

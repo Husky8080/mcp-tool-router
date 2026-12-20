@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.png binary
 *.jar binary
+# 故障现场里带的 git 仓库，内容一个字节都不能变
+ops/cases/*/repo.git/** -text

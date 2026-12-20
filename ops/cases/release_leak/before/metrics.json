@@ -1,0 +1,45 @@
+{
+ "at": "2026-12-20 15:41:10",
+ "data": [
+  {
+   "at": "2026-12-20T15:40:30",
+   "waiting": 0,
+   "running": 0,
+   "oldestWaitS": 0,
+   "success1m": 0,
+   "failed1m": 0,
+   "workersOnline": 0,
+   "outboxPending": 0
+  },
+  {
+   "at": "2026-12-20T15:40:40",
+   "waiting": 0,
+   "running": 0,
+   "oldestWaitS": 0,
+   "success1m": 0,
+   "failed1m": 0,
+   "workersOnline": 0,
+   "outboxPending": 0
+  },
+  {
+   "at": "2026-12-20T15:40:50",
+   "waiting": 0,
+   "running": 2,
+   "oldestWaitS": 0,
+   "success1m": 0,
+   "failed1m": 0,
+   "workersOnline": 2,
+   "outboxPending": 0
+  },
+  {
+   "at": "2026-12-20T15:41:00",
+   "waiting": 0,
+   "running": 2,
+   "oldestWaitS": 0,
+   "success1m": 2,
+   "failed1m": 0,
+   "workersOnline": 2,
+   "outboxPending": 0
+  }
+ ]
+}

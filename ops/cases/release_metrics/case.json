@@ -1,0 +1,12 @@
+{
+ "alert": "dave 反馈：评测任务 6 日志里显示已经评测完成，可是状态没有变成成功，反而又重新跑。昨天的评测都是好的。",
+ "cause": "BAD_RELEASE",
+ "target": "worker.py",
+ "commit": "110ef41",
+ "file": "worker/worker.py",
+ "lines": [
+  77,
+  77
+ ],
+ "holdout": true
+}

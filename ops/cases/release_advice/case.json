@@ -1,0 +1,12 @@
+{
+ "alert": "bob 反馈：任务 6 早就失败了，但页面上没有失败原因，也没有收到通知。",
+ "cause": "BAD_RELEASE",
+ "target": "FailureRules.java",
+ "commit": "6bc91de",
+ "file": "server/src/main/java/com/jobprep/gputask/analysis/FailureRules.java",
+ "lines": [
+  19,
+  30
+ ],
+ "holdout": false
+}

@@ -1,0 +1,12 @@
+{
+ "alert": "bob 反馈：任务 6 失败了，页面上能看到失败原因，但一直没有收到通知。之前成功的任务都有通知。",
+ "cause": "BAD_RELEASE",
+ "target": "FailureAnalyzer.java",
+ "commit": "1ab5780",
+ "file": "server/src/main/java/com/jobprep/gputask/analysis/FailureAnalyzer.java",
+ "lines": [
+  63,
+  63
+ ],
+ "holdout": true
+}

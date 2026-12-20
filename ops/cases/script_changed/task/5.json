@@ -1,0 +1,41 @@
+{
+ "at": "2026-12-19 12:14:32",
+ "data": {
+  "task": {
+   "id": 5,
+   "userId": 3,
+   "submitNo": "0608d69e3f4ac4d5",
+   "scriptId": 1,
+   "params": "{\"batch\": 64, \"epochs\": 3}",
+   "gpuNeed": 1,
+   "priority": 0,
+   "status": "FAILED",
+   "attempt": 1,
+   "workerId": 2,
+   "cancelRequested": false,
+   "nextRunAt": null,
+   "createdAt": "2026-12-19T12:14:18.466",
+   "startedAt": "2026-12-19T12:14:18.806",
+   "finishedAt": "2026-12-19T12:14:20.825",
+   "userName": "alice",
+   "scriptName": "图像分类训练",
+   "workerName": "node-b"
+  },
+  "attempts": [
+   {
+    "taskId": 5,
+    "attempt": 1,
+    "workerId": 2,
+    "workerName": "node-b",
+    "startedAt": "2026-12-19T12:14:18.81",
+    "endedAt": "2026-12-19T12:14:20.826",
+    "exitCode": 2,
+    "logTail": "/root/autodl-tmp/venv/bin/python: can't open file '/root/autodl-tmp/jobprep/mcp-tool-router/ops/lab_trian.py': [Errno 2] No such file or directory\n",
+    "failReason": "FILE_NOT_FOUND",
+    "advice": "文件或目录不存在，检查路径。",
+    "analyzedBy": "RULE"
+   }
+  ],
+  "liveLog": null
+ }
+}

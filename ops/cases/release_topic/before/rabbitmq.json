@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-20 15:54:39",
+ "data": [
+  {
+   "name": "task.notify",
+   "messages_ready": "0",
+   "messages_unacknowledged": "0",
+   "consumers": "4"
+  },
+  {
+   "name": "task.analysis",
+   "messages_ready": "0",
+   "messages_unacknowledged": "0",
+   "consumers": "4"
+  },
+  {
+   "name": "task.dead",
+   "messages_ready": "0",
+   "messages_unacknowledged": "0",
+   "consumers": "0"
+  }
+ ]
+}

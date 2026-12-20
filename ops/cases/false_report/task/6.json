@@ -1,0 +1,43 @@
+{
+ "at": "2026-12-20 15:38:48",
+ "data": {
+  "task": {
+   "id": 6,
+   "userId": 4,
+   "submitNo": "ba4b556283571bb6",
+   "scriptId": 1,
+   "params": "{\"batch\": 8192, \"epochs\": 3}",
+   "gpuNeed": 1,
+   "priority": 0,
+   "status": "FAILED",
+   "attempt": 1,
+   "workerId": 1,
+   "cancelRequested": false,
+   "nextRunAt": null,
+   "createdAt": "2026-12-20T15:38:01.332",
+   "startedAt": "2026-12-20T15:38:02.852",
+   "finishedAt": "2026-12-20T15:38:06.972",
+   "userName": "bob",
+   "scriptName": "图像分类训练",
+   "workerName": "node-a",
+   "batchId": null
+  },
+  "attempts": [
+   {
+    "taskId": 6,
+    "attempt": 1,
+    "workerId": 1,
+    "workerName": "node-a",
+    "startedAt": "2026-12-20T15:38:02.858",
+    "endedAt": "2026-12-20T15:38:06.976",
+    "exitCode": 1,
+    "logTail": "读取数据 /tmp/gpu-platform/data/images.txt，batch 8192，PyTorch 2.5.1+cu121\nTraceback (most recent call last):\n  File \"/root/autodl-tmp/jobprep/mcp-tool-router/run/lab-ops/lab_train.py\", line 20, in <module>\n    x = torch.randn(a.batch, 1024, 1024, device=\"cuda\")     # 每个样本 4 MB\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 GiB. GPU 0 has a total capacity of 11.90 GiB of which 11.73 GiB is free. Process 642907 has 170.00 MiB memory in use. Of the allocated memory 2.02 MiB is allocated by PyTorch, and 19.98 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n",
+    "failReason": "GPU_OOM",
+    "advice": "显存不够，原样重跑还会失败。请按下面的顺序处理：第一步，把批大小减半再试，直到能跑起来；批大小变小以后，学习率通常也要按同样的比例调小，否则损失容易震荡。第二步，批大小已经很小还是不够，就打开混合精度训练，一般能省下三成到一半的显存；注意有些算子不支持半精度，要单独放在全精度里。第三步，仍然不够，就用梯度累积：每次只算一小份，累积几次再更新一次参数，效果和大批量接近，但是训练会变慢。第四步，对很深的网络可以打开梯度检查点，用重复计算换显存，通常会慢两到三成。第五步，检查代码里有没有把带计算图的损失存进列表，或者在验证时忘了关闭梯度，这两种情况显存会越跑越多，最后才报错。第六步，确认同一张显卡上没有别的进程，可以请管理员在执行机上看一下显存是被谁占用的。如果以上都做过了还是不够，说明这个模型本来就放不进一张卡，请改用多卡训练，提交时把需要的卡数填成两张，并确认脚本支持分布式训练；多卡任务排队的时间会更长，建议先用很小的数据在单卡上把流程跑通，再提交正式的任务。",
+    "analyzedBy": "RULE",
+    "metrics": null
+   }
+  ],
+  "liveLog": null
+ }
+}

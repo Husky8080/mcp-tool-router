@@ -1,0 +1,41 @@
+{
+ "at": "2026-12-19 12:32:33",
+ "data": {
+  "task": {
+   "id": 5,
+   "userId": 3,
+   "submitNo": "d89728675432293b",
+   "scriptId": 1,
+   "params": "{\"batch\": 64, \"epochs\": 200}",
+   "gpuNeed": 1,
+   "priority": 0,
+   "status": "RUNNING",
+   "attempt": 1,
+   "workerId": 1,
+   "cancelRequested": false,
+   "nextRunAt": null,
+   "createdAt": "2026-12-19T12:32:10.607",
+   "startedAt": "2026-12-19T12:32:11.011",
+   "finishedAt": null,
+   "userName": "alice",
+   "scriptName": "图像分类训练",
+   "workerName": "node-a"
+  },
+  "attempts": [
+   {
+    "taskId": 5,
+    "attempt": 1,
+    "workerId": 1,
+    "workerName": "node-a",
+    "startedAt": "2026-12-19T12:32:11.015",
+    "endedAt": null,
+    "exitCode": null,
+    "logTail": null,
+    "failReason": null,
+    "advice": null,
+    "analyzedBy": null
+   }
+  ],
+  "liveLog": "（实时日志暂时不可用，任务不受影响，跑完后可以看完整的结尾）"
+ }
+}

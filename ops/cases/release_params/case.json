@@ -1,0 +1,12 @@
+{
+ "alert": "alice 反馈：任务 6 我填的是 50 轮，结果只训练了 3 轮就显示成功了。",
+ "cause": "BAD_RELEASE",
+ "target": "ScriptParams.java",
+ "commit": "6e00478",
+ "file": "server/src/main/java/com/jobprep/gputask/script/ScriptParams.java",
+ "lines": [
+  48,
+  48
+ ],
+ "holdout": true
+}

@@ -1,0 +1,41 @@
+{
+ "at": "2026-12-19 12:36:08",
+ "data": {
+  "task": {
+   "id": 2,
+   "userId": 4,
+   "submitNo": "37493667638ce8f1",
+   "scriptId": 2,
+   "params": "{\"batch\": 64, \"epochs\": 3}",
+   "gpuNeed": 1,
+   "priority": 0,
+   "status": "SUCCESS",
+   "attempt": 1,
+   "workerId": 1,
+   "cancelRequested": false,
+   "nextRunAt": null,
+   "createdAt": "2026-12-19T12:35:14.328",
+   "startedAt": "2026-12-19T12:35:15.93",
+   "finishedAt": "2026-12-19T12:35:24.049",
+   "userName": "bob",
+   "scriptName": "文本模型微调",
+   "workerName": "node-a"
+  },
+  "attempts": [
+   {
+    "taskId": 2,
+    "attempt": 1,
+    "workerId": 1,
+    "workerName": "node-a",
+    "startedAt": "2026-12-19T12:35:15.935",
+    "endedAt": "2026-12-19T12:35:24.051",
+    "exitCode": 0,
+    "logTail": "读取数据 /tmp/gpu-platform/data/corpus.txt，batch 64，PyTorch 2.5.1+cu121\nepoch 1/3 loss 2.3335\nepoch 2/3 loss 2.2947\nepoch 3/3 loss 2.2917\n训练完成\n",
+    "failReason": null,
+    "advice": null,
+    "analyzedBy": null
+   }
+  ],
+  "liveLog": null
+ }
+}

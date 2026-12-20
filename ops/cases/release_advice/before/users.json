@@ -1,0 +1,53 @@
+{
+ "at": "2026-12-20 15:52:32",
+ "data": [
+  {
+   "id": 1,
+   "name": "admin",
+   "role": "ADMIN",
+   "maxGpu": 2,
+   "usedGpu": 0,
+   "waiting": 0
+  },
+  {
+   "id": 2,
+   "name": "ops-agent",
+   "role": "ADMIN",
+   "maxGpu": 2,
+   "usedGpu": 0,
+   "waiting": 0
+  },
+  {
+   "id": 3,
+   "name": "alice",
+   "role": "MEMBER",
+   "maxGpu": 2,
+   "usedGpu": 0,
+   "waiting": 0
+  },
+  {
+   "id": 4,
+   "name": "bob",
+   "role": "MEMBER",
+   "maxGpu": 2,
+   "usedGpu": 0,
+   "waiting": 0
+  },
+  {
+   "id": 5,
+   "name": "carol",
+   "role": "MEMBER",
+   "maxGpu": 2,
+   "usedGpu": 0,
+   "waiting": 0
+  },
+  {
+   "id": 6,
+   "name": "dave",
+   "role": "MEMBER",
+   "maxGpu": 4,
+   "usedGpu": 0,
+   "waiting": 0
+  }
+ ]
+}

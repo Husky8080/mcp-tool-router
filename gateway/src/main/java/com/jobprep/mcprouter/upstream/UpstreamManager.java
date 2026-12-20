@@ -498,6 +498,24 @@ public class UpstreamManager implements DisposableBean {
         return java.util.Arrays.stream(x.split("[^a-z0-9]+")).filter(w -> w.length() > 2).collect(Collectors.toSet());
     }
 
+    /** 调用方能用的工具不超过 limit 个时全部返回；超过时返回空列表，改用检索。 */
+    public List<RetrievalClient.SearchHit> listAll(Set<String> allowed, int limit) {
+        List<RetrievalClient.SearchHit> out = new ArrayList<>();
+        for (Upstream u : upstreams.values()) {
+            if (allowed != null && !allowed.contains(u.spec.name())) {
+                continue;
+            }
+            for (KwEntry e : u.kw) {
+                if (out.size() == limit) {
+                    return List.of();
+                }
+                out.add(new RetrievalClient.SearchHit(u.spec.name(), e.tool().name(), e.tool().description(), e.tool().inputSchema(),
+                        out.size() + 1));
+            }
+        }
+        return out;
+    }
+
     public int catalogSize() {
         return upstreams.values().stream().mapToInt(u -> u.exposed.size()).sum();
     }

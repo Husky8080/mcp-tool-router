@@ -1,0 +1,5 @@
+{
+ "alert": "bob 反馈：任务 7 一直等待中，可是两台机器明明都空着。",
+ "cause": "QUOTA",
+ "target": "bob"
+}

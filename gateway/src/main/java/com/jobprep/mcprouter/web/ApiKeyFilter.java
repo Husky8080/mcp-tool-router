@@ -7,6 +7,7 @@ import java.util.HexFormat;
 import java.util.Set;
 
 import com.jobprep.mcprouter.config.RouterProperties;
+import com.jobprep.mcprouter.ops.OpsProperties;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -25,7 +26,11 @@ public class ApiKeyFilter extends OncePerRequestFilter {
 
     private final Set<String> keys;
 
-    public ApiKeyFilter(RouterProperties props) {
+    /** 审批人的密钥：只能访问 /admin，不能当 Agent 用；配置了它，Agent 的 Key 就不能访问 /admin */
+    private final Set<String> adminKeys;
+
+    public ApiKeyFilter(RouterProperties props, OpsProperties ops) {
+        this.adminKeys = Set.copyOf(ops.adminKeys());
         this.keys = props.apiKeys().stream().filter(k -> k != null && !k.isBlank()).collect(java.util.stream.Collectors.toUnmodifiableSet());
     }
 
@@ -38,6 +43,7 @@ public class ApiKeyFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest req, HttpServletResponse resp, FilterChain chain)
             throws ServletException, IOException {
+        Set<String> keys = !adminKeys.isEmpty() && req.getRequestURI().startsWith("/admin") ? adminKeys : this.keys;
         if (keys.isEmpty()) {
             req.setAttribute(PRINCIPAL_ATTR, "local:" + req.getRemoteAddr());
             chain.doFilter(req, resp);

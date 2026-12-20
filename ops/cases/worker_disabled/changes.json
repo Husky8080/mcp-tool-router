@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-19 12:36:06",
+ "data": [
+  {
+   "id": 1,
+   "actor": "admin",
+   "target": "执行机 node-a",
+   "oldValue": "启用",
+   "newValue": "停用",
+   "createdAt": "2026-12-19T12:35:35.763"
+  }
+ ]
+}

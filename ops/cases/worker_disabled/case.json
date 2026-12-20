@@ -1,0 +1,5 @@
+{
+ "alert": "alice 反馈：任务 6 一直在排队。以前两台机器能同时跑两个任务，今天感觉慢了一半。",
+ "cause": "WORKER_DISABLED",
+ "target": "node-a"
+}

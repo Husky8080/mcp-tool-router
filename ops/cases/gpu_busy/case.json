@@ -1,0 +1,5 @@
+{
+ "alert": "alice 反馈：任务 7 排了好一会儿队还没开始，是不是平台坏了？",
+ "cause": "GPU_BUSY",
+ "target": "7"
+}

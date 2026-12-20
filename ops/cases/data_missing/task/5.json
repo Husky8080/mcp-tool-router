@@ -1,0 +1,41 @@
+{
+ "at": "2026-12-19 12:16:12",
+ "data": {
+  "task": {
+   "id": 5,
+   "userId": 4,
+   "submitNo": "4c4f0442c5ab5ea9",
+   "scriptId": 2,
+   "params": "{\"batch\": 64, \"epochs\": 3}",
+   "gpuNeed": 1,
+   "priority": 0,
+   "status": "FAILED",
+   "attempt": 1,
+   "workerId": 1,
+   "cancelRequested": false,
+   "nextRunAt": null,
+   "createdAt": "2026-12-19T12:15:56.17",
+   "startedAt": "2026-12-19T12:15:56.438",
+   "finishedAt": "2026-12-19T12:16:00.474",
+   "userName": "bob",
+   "scriptName": "文本模型微调",
+   "workerName": "node-a"
+  },
+  "attempts": [
+   {
+    "taskId": 5,
+    "attempt": 1,
+    "workerId": 1,
+    "workerName": "node-a",
+    "startedAt": "2026-12-19T12:15:56.441",
+    "endedAt": "2026-12-19T12:16:00.475",
+    "exitCode": 1,
+    "logTail": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/jobprep/mcp-tool-router/ops/lab_train.py\", line 13, in <module>\n    with open(a.data) as f:\n         ^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/gpu-platform/data/corpus.txt'\n",
+    "failReason": "FILE_NOT_FOUND",
+    "advice": "文件或目录不存在，检查路径。",
+    "analyzedBy": "RULE"
+   }
+  ],
+  "liveLog": null
+ }
+}

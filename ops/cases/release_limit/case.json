@@ -1,0 +1,12 @@
+{
+ "alert": "bob 反馈：任务 7 一直等待中。我能同时用 2 张卡，现在只用了 1 张，另一台机器也空着。",
+ "cause": "BAD_RELEASE",
+ "target": "TaskMapper.xml",
+ "commit": "be19df6",
+ "file": "server/src/main/resources/mapper/TaskMapper.xml",
+ "lines": [
+  62,
+  62
+ ],
+ "holdout": false
+}

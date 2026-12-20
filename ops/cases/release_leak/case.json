@@ -1,0 +1,12 @@
+{
+ "alert": "carol 反馈：任务 8 一直等待中，可是两台机器都空着，没有任务在跑。",
+ "cause": "BAD_RELEASE",
+ "target": "worker.py",
+ "commit": "e4444aa",
+ "file": "worker/worker.py",
+ "lines": [
+  204,
+  207
+ ],
+ "holdout": false
+}

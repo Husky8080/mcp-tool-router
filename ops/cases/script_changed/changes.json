@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-19 12:14:31",
+ "data": [
+  {
+   "id": 1,
+   "actor": "admin",
+   "target": "脚本 图像分类训练 的命令",
+   "oldValue": "[\"/tmp/gpu-platform/env/python\", \"/root/autodl-tmp/jobprep/mcp-tool-router/ops/lab_train.py\", \"--data\", \"/tmp/gpu-platform/data/images.txt\", \"--epochs\", \"{epochs}\", \"--batch\", \"{batch}\"]",
+   "newValue": "[\"/tmp/gpu-platform/env/python\",\"/root/autodl-tmp/jobprep/mcp-tool-router/ops/lab_trian.py\",\"--data\",\"/tmp/gpu-platform/data/images.txt\",\"--epochs\",\"{epochs}\",\"--batch\",\"{batch}\"]",
+   "createdAt": "2026-12-19T12:14:18.454"
+  }
+ ]
+}

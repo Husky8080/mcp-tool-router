@@ -1,0 +1,85 @@
+{
+ "at": "2026-12-19 12:18:24",
+ "data": [
+  {
+   "at": "2026-12-19T12:17:00",
+   "waiting": 0,
+   "running": 0,
+   "oldestWaitS": 0,
+   "success1m": 0,
+   "failed1m": 0,
+   "workersOnline": 0,
+   "outboxPending": 0
+  },
+  {
+   "at": "2026-12-19T12:17:10",
+   "waiting": 0,
+   "running": 0,
+   "oldestWaitS": 0,
+   "success1m": 0,
+   "failed1m": 0,
+   "workersOnline": 0,
+   "outboxPending": 0
+  },
+  {
+   "at": "2026-12-19T12:17:20",
+   "waiting": 0,
+   "running": 2,
+   "oldestWaitS": 0,
+   "success1m": 0,
+   "failed1m": 0,
+   "workersOnline": 2,
+   "outboxPending": 0
+  },
+  {
+   "at": "2026-12-19T12:17:30",
+   "waiting": 0,
+   "running": 2,
+   "oldestWaitS": 0,
+   "success1m": 2,
+   "failed1m": 0,
+   "workersOnline": 2,
+   "outboxPending": 0
+  },
+  {
+   "at": "2026-12-19T12:17:40",
+   "waiting": 0,
+   "running": 0,
+   "oldestWaitS": 0,
+   "success1m": 4,
+   "failed1m": 1,
+   "workersOnline": 2,
+   "outboxPending": 1
+  },
+  {
+   "at": "2026-12-19T12:17:50",
+   "waiting": 0,
+   "running": 0,
+   "oldestWaitS": 0,
+   "success1m": 4,
+   "failed1m": 1,
+   "workersOnline": 2,
+   "outboxPending": 1
+  },
+  {
+   "at": "2026-12-19T12:18:00",
+   "waiting": 0,
+   "running": 0,
+   "oldestWaitS": 0,
+   "success1m": 4,
+   "failed1m": 1,
+   "workersOnline": 2,
+   "outboxPending": 1
+  },
+  {
+   "at": "2026-12-19T12:18:10",
+   "waiting": 0,
+   "running": 0,
+   "oldestWaitS": 0,
+   "success1m": 4,
+   "failed1m": 1,
+   "workersOnline": 2,
+   "outboxPending": 1
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "alert": "alice 反馈：任务 6 训练到一半就从第 1 轮重新开始，已经不止一次了，进度一直保不住。",
+ "cause": "BAD_RELEASE",
+ "target": "worker.py",
+ "commit": "7f2d67c",
+ "file": "worker/worker.py",
+ "lines": [
+  20,
+  20
+ ],
+ "holdout": false
+}

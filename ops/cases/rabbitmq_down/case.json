@@ -1,0 +1,5 @@
+{
+ "alert": "bob 反馈：任务 5 早就失败了，但页面上没有失败原因，也没有收到通知。",
+ "cause": "RABBITMQ_DOWN",
+ "target": "RabbitMQ"
+}

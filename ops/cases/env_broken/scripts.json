@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-19 12:16:57",
+ "data": [
+  {
+   "id": 1,
+   "name": "图像分类训练",
+   "description": "",
+   "command": "[\"/tmp/gpu-platform/env/python\", \"/root/autodl-tmp/jobprep/mcp-tool-router/ops/lab_train.py\", \"--data\", \"/tmp/gpu-platform/data/images.txt\", \"--epochs\", \"{epochs}\", \"--batch\", \"{batch}\"]",
+   "params": "{\"batch\": {\"max\": 65536, \"min\": 1, \"type\": \"int\", \"default\": 64}, \"epochs\": {\"max\": 500, \"min\": 1, \"type\": \"int\", \"default\": 3}}"
+  },
+  {
+   "id": 2,
+   "name": "文本模型微调",
+   "description": "",
+   "command": "[\"/tmp/gpu-platform/env/python\", \"/root/autodl-tmp/jobprep/mcp-tool-router/ops/lab_train.py\", \"--data\", \"/tmp/gpu-platform/data/corpus.txt\", \"--epochs\", \"{epochs}\", \"--batch\", \"{batch}\"]",
+   "params": "{\"batch\": {\"max\": 65536, \"min\": 1, \"type\": \"int\", \"default\": 64}, \"epochs\": {\"max\": 500, \"min\": 1, \"type\": \"int\", \"default\": 3}}"
+  }
+ ]
+}

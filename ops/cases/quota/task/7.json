@@ -1,0 +1,27 @@
+{
+ "at": "2026-12-19 12:11:12",
+ "data": {
+  "task": {
+   "id": 7,
+   "userId": 4,
+   "submitNo": "7ac1d602c3cdd319",
+   "scriptId": 2,
+   "params": "{\"batch\": 64, \"epochs\": 3}",
+   "gpuNeed": 1,
+   "priority": 0,
+   "status": "WAITING",
+   "attempt": 0,
+   "workerId": null,
+   "cancelRequested": false,
+   "nextRunAt": null,
+   "createdAt": "2026-12-19T12:10:38.404",
+   "startedAt": null,
+   "finishedAt": null,
+   "userName": "bob",
+   "scriptName": "文本模型微调",
+   "workerName": null
+  },
+  "attempts": [],
+  "liveLog": null
+ }
+}

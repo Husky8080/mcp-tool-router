@@ -1,0 +1,41 @@
+{
+ "at": "2026-12-19 12:13:39",
+ "data": {
+  "task": {
+   "id": 6,
+   "userId": 4,
+   "submitNo": "f1e3c0930135d099",
+   "scriptId": 2,
+   "params": "{\"batch\": 64, \"epochs\": 300}",
+   "gpuNeed": 1,
+   "priority": 0,
+   "status": "RUNNING",
+   "attempt": 1,
+   "workerId": 2,
+   "cancelRequested": false,
+   "nextRunAt": null,
+   "createdAt": "2026-12-19T12:12:56.174",
+   "startedAt": "2026-12-19T12:12:57.947",
+   "finishedAt": null,
+   "userName": "bob",
+   "scriptName": "文本模型微调",
+   "workerName": "node-b"
+  },
+  "attempts": [
+   {
+    "taskId": 6,
+    "attempt": 1,
+    "workerId": 2,
+    "workerName": "node-b",
+    "startedAt": "2026-12-19T12:12:57.95",
+    "endedAt": null,
+    "exitCode": null,
+    "logTail": null,
+    "failReason": null,
+    "advice": null,
+    "analyzedBy": null
+   }
+  ],
+  "liveLog": "读取数据 /tmp/gpu-platform/data/corpus.txt，batch 64，PyTorch 2.5.1+cu121\nepoch 1/300 loss 2.3335\nepoch 2/300 loss 2.2947\nepoch 3/300 loss 2.2917\nepoch 4/300 loss 2.2963\nepoch 5/300 loss 2.3287\nepoch 6/300 loss 2.3277\nepoch 7/300 loss 2.3604\nepoch 8/300 loss 2.3360\nepoch 9/300 loss 2.3075\nepoch 10/300 loss 2.3283\nepoch 11/300 loss 2.2897\nepoch 12/300 loss 2.3254\nepoch 13/300 loss 2.2907\nepoch 14/300 loss 2.2748\nepoch 15/300 loss 2.3100\nepoch 16/300 loss 2.3301\nepoch 17/300 loss 2.2933\nepoch 18/300 loss 2.3454\nepoch 19/300 loss 2.3119\nepoch 20/300 loss 2.3075\nepoch 21/300 loss 2.3480\nepoch 22/300 loss 2.3091\nepoch 23/300 loss 2.3595\nepoch 24/300 loss 2.2975\nepoch 25/300 loss 2.3085\nepoch 26/300 loss 2.2910\nepoch 27/300 loss 2.3319\nepoch 28/300 loss 2.3132\nepoch 29/300 loss 2.3364\nepoch 30/300 loss 2.3013\nepoch 31/300 loss 2.3398\nepoch 32/300 loss 2.3360\nepoch 33/300 loss 2.2795\nepoch 34/300 loss 2.3162\n"
+ }
+}

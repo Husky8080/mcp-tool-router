@@ -1,0 +1,28 @@
+{
+ "at": "2026-12-20 15:42:18",
+ "data": {
+  "task": {
+   "id": 8,
+   "userId": 5,
+   "submitNo": "53ec7c48819783cb",
+   "scriptId": 1,
+   "params": "{\"batch\": 64, \"epochs\": 3}",
+   "gpuNeed": 1,
+   "priority": 0,
+   "status": "WAITING",
+   "attempt": 0,
+   "workerId": null,
+   "cancelRequested": false,
+   "nextRunAt": null,
+   "createdAt": "2026-12-20T15:41:37.181",
+   "startedAt": null,
+   "finishedAt": null,
+   "userName": "carol",
+   "scriptName": "图像分类训练",
+   "workerName": null,
+   "batchId": null
+  },
+  "attempts": [],
+  "liveLog": null
+ }
+}

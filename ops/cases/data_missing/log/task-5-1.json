@@ -1,0 +1,9 @@
+{
+ "at": "2026-12-19 12:16:12",
+ "data": {
+  "name": "task-5-1",
+  "bytes": 266,
+  "modified": "2026-12-19 12:15:58",
+  "text": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/jobprep/mcp-tool-router/ops/lab_train.py\", line 13, in <module>\n    with open(a.data) as f:\n         ^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/gpu-platform/data/corpus.txt'\n"
+ }
+}

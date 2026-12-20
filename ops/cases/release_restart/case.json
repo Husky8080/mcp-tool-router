@@ -1,0 +1,12 @@
+{
+ "alert": "alice 和 bob 反馈：平台刚才重启维护了一小会儿，恢复之后任务 6 和 7 都从第 1 轮重新开始了。以前重启平台，正在跑的训练不受影响。",
+ "cause": "BAD_RELEASE",
+ "target": "LeaseReaper.java",
+ "commit": "3d0d940",
+ "file": "server/src/main/java/com/jobprep/gputask/worker/LeaseReaper.java",
+ "lines": [
+  69,
+  69
+ ],
+ "holdout": false
+}

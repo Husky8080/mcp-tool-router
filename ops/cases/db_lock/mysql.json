@@ -1,0 +1,318 @@
+{
+ "at": "2026-12-19 12:33:55",
+ "data": {
+  "transactions": [
+   {
+    "connection_id": "2189",
+    "state": "RUNNING",
+    "seconds": "43",
+    "rows_locked": "13",
+    "user": "root",
+    "command": "Query",
+    "query": "SELECT SLEEP(600)"
+   },
+   {
+    "connection_id": "2145",
+    "state": "LOCK WAIT",
+    "seconds": "40",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   },
+   {
+    "connection_id": "2147",
+    "state": "LOCK WAIT",
+    "seconds": "40",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   },
+   {
+    "connection_id": "2166",
+    "state": "LOCK WAIT",
+    "seconds": "35",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   },
+   {
+    "connection_id": "2165",
+    "state": "LOCK WAIT",
+    "seconds": "35",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   },
+   {
+    "connection_id": "2148",
+    "state": "LOCK WAIT",
+    "seconds": "28",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   },
+   {
+    "connection_id": "2146",
+    "state": "LOCK WAIT",
+    "seconds": "28",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   },
+   {
+    "connection_id": "2168",
+    "state": "LOCK WAIT",
+    "seconds": "23",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   },
+   {
+    "connection_id": "2167",
+    "state": "LOCK WAIT",
+    "seconds": "23",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   },
+   {
+    "connection_id": "2150",
+    "state": "LOCK WAIT",
+    "seconds": "16",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   },
+   {
+    "connection_id": "2149",
+    "state": "LOCK WAIT",
+    "seconds": "16",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   },
+   {
+    "connection_id": "2170",
+    "state": "LOCK WAIT",
+    "seconds": "11",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   },
+   {
+    "connection_id": "2169",
+    "state": "LOCK WAIT",
+    "seconds": "11",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   },
+   {
+    "connection_id": "2152",
+    "state": "LOCK WAIT",
+    "seconds": "4",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   },
+   {
+    "connection_id": "2151",
+    "state": "LOCK WAIT",
+    "seconds": "4",
+    "rows_locked": "1",
+    "user": "gpu_task",
+    "command": "Query",
+    "query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE"
+   }
+  ],
+  "lock_waits": [
+   {
+    "waiting_pid": "2145",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "40",
+    "blocking_pid": "2189",
+    "blocking_trx_age": "00:00:43",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2145",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "40",
+    "blocking_pid": "2147",
+    "blocking_trx_age": "00:00:40",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2147",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "40",
+    "blocking_pid": "2189",
+    "blocking_trx_age": "00:00:43",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2165",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "35",
+    "blocking_pid": "2189",
+    "blocking_trx_age": "00:00:43",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2165",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "35",
+    "blocking_pid": "2147",
+    "blocking_trx_age": "00:00:40",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2165",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "35",
+    "blocking_pid": "2145",
+    "blocking_trx_age": "00:00:40",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2166",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "35",
+    "blocking_pid": "2189",
+    "blocking_trx_age": "00:00:43",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2166",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "35",
+    "blocking_pid": "2147",
+    "blocking_trx_age": "00:00:40",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2166",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "35",
+    "blocking_pid": "2145",
+    "blocking_trx_age": "00:00:40",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2166",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "35",
+    "blocking_pid": "2165",
+    "blocking_trx_age": "00:00:35",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2146",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "28",
+    "blocking_pid": "2166",
+    "blocking_trx_age": "00:00:35",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2148",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "28",
+    "blocking_pid": "2146",
+    "blocking_trx_age": "00:00:28",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2148",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "28",
+    "blocking_pid": "2166",
+    "blocking_trx_age": "00:00:35",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2148",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "28",
+    "blocking_pid": "2165",
+    "blocking_trx_age": "00:00:35",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2148",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "28",
+    "blocking_pid": "2145",
+    "blocking_trx_age": "00:00:40",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2148",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "28",
+    "blocking_pid": "2147",
+    "blocking_trx_age": "00:00:40",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2146",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "28",
+    "blocking_pid": "2189",
+    "blocking_trx_age": "00:00:43",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2146",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "28",
+    "blocking_pid": "2147",
+    "blocking_trx_age": "00:00:40",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2146",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "28",
+    "blocking_pid": "2145",
+    "blocking_trx_age": "00:00:40",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   },
+   {
+    "waiting_pid": "2148",
+    "waiting_query": "SELECT max_gpu FROM app_user WHERE id = 3 FOR UPDATE",
+    "wait_age_secs": "28",
+    "blocking_pid": "2189",
+    "blocking_trx_age": "00:00:43",
+    "locked_table": "`gpu_task_lab`.`app_user`"
+   }
+  ],
+  "status": [
+   {
+    "Variable_name": "Threads_connected",
+    "Value": "46"
+   },
+   {
+    "Variable_name": "Threads_running",
+    "Value": "17"
+   },
+   {
+    "Variable_name": "Uptime",
+    "Value": "5146"
+   }
+  ]
+ }
+}

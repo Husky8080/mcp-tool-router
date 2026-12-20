@@ -1,0 +1,5 @@
+{
+ "alert": "alice 反馈：任务 5 已经训练了一会儿，刚才再看又从第 1 轮开始了，之前的进度全没了。",
+ "cause": "WORKER_DOWN",
+ "target": "node-b"
+}

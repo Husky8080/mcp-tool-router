@@ -1,0 +1,12 @@
+{
+ "alert": "carol 反馈：我这批任务是 6、7、8，刚才收到通知“第 1 批（图像分类训练）跑完了：共 3 个，成功 1，失败 0”，可是任务 8 明明还在训练。",
+ "cause": "BAD_RELEASE",
+ "target": "BatchMapper.java",
+ "commit": "ff75fc1",
+ "file": "server/src/main/java/com/jobprep/gputask/batch/BatchMapper.java",
+ "lines": [
+  102,
+  102
+ ],
+ "holdout": false
+}

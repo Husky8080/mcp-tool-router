@@ -1,0 +1,12 @@
+{
+ "alert": "carol 反馈：任务 6 显示成功，可是模型根本没有训练出来。",
+ "cause": "BAD_RELEASE",
+ "target": "worker.py",
+ "commit": "c832ad9",
+ "file": "worker/worker.py",
+ "lines": [
+  152,
+  152
+ ],
+ "holdout": false
+}

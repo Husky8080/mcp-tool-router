@@ -1,0 +1,40 @@
+{
+ "at": "2026-12-19 12:18:25",
+ "data": [
+  {
+   "name": "platform-8270",
+   "ok": true,
+   "detail": "进程 581902 在运行"
+  },
+  {
+   "name": "platform-8271",
+   "ok": true,
+   "detail": "进程 582015 在运行"
+  },
+  {
+   "name": "worker-node-a",
+   "ok": true,
+   "detail": "进程 582119 在运行"
+  },
+  {
+   "name": "worker-node-b",
+   "ok": true,
+   "detail": "进程 582120 在运行"
+  },
+  {
+   "name": "MySQL",
+   "ok": true,
+   "detail": "正常响应"
+  },
+  {
+   "name": "Redis",
+   "ok": true,
+   "detail": "正常响应"
+  },
+  {
+   "name": "RabbitMQ",
+   "ok": false,
+   "detail": "Error: this command requires the 'rabbit' app to be running on the target node. Start it with 'rabbitmqctl start_app'. Arguments given: -q list_vhosts \u001b[1mUsage\u001b[0m rabbitmqctl [--node <node>] [--long"
+  }
+ ]
+}

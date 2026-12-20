@@ -1,0 +1,5 @@
+{
+ "alert": "alice 反馈：任务 5 在运行，但详情页一直看不到实时日志。",
+ "cause": "REDIS_DOWN",
+ "target": "Redis"
+}

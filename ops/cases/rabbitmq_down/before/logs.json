@@ -1,0 +1,45 @@
+{
+ "at": "2026-12-19 12:17:38",
+ "data": [
+  {
+   "name": "platform-8270",
+   "bytes": 6585,
+   "modified": "2026-12-19 12:17:09"
+  },
+  {
+   "name": "platform-8271",
+   "bytes": 5323,
+   "modified": "2026-12-19 12:17:15"
+  },
+  {
+   "name": "worker-node-a",
+   "bytes": 149,
+   "modified": "2026-12-19 12:17:36"
+  },
+  {
+   "name": "worker-node-b",
+   "bytes": 149,
+   "modified": "2026-12-19 12:17:36"
+  },
+  {
+   "name": "task-2-1",
+   "bytes": 159,
+   "modified": "2026-12-19 12:17:24"
+  },
+  {
+   "name": "task-1-1",
+   "bytes": 159,
+   "modified": "2026-12-19 12:17:24"
+  },
+  {
+   "name": "task-4-1",
+   "bytes": 159,
+   "modified": "2026-12-19 12:17:34"
+  },
+  {
+   "name": "task-3-1",
+   "bytes": 159,
+   "modified": "2026-12-19 12:17:34"
+  }
+ ]
+}

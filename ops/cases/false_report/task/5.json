@@ -1,0 +1,43 @@
+{
+ "at": "2026-12-20 15:38:48",
+ "data": {
+  "task": {
+   "id": 5,
+   "userId": 6,
+   "submitNo": "1e6cf147bb7c0cb5",
+   "scriptId": 3,
+   "params": "{\"batch\": 64, \"epochs\": 3}",
+   "gpuNeed": 1,
+   "priority": 0,
+   "status": "SUCCESS",
+   "attempt": 1,
+   "workerId": 2,
+   "cancelRequested": false,
+   "nextRunAt": null,
+   "createdAt": "2026-12-20T15:37:40.468",
+   "startedAt": "2026-12-20T15:37:42.379",
+   "finishedAt": "2026-12-20T15:37:46.418",
+   "userName": "dave",
+   "scriptName": "超分模型评测",
+   "workerName": "node-b",
+   "batchId": null
+  },
+  "attempts": [
+   {
+    "taskId": 5,
+    "attempt": 1,
+    "workerId": 2,
+    "workerName": "node-b",
+    "startedAt": "2026-12-20T15:37:42.383",
+    "endedAt": "2026-12-20T15:37:46.42",
+    "exitCode": 0,
+    "logTail": "评测第 1/3 组\n评测第 2/3 组\n评测第 3/3 组\n评测完成，psnr 30.0\n",
+    "failReason": null,
+    "advice": null,
+    "analyzedBy": null,
+    "metrics": "{\"psnr\": 30.0}"
+   }
+  ],
+  "liveLog": null
+ }
+}

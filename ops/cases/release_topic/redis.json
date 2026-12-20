@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-20 15:55:42",
+ "data": {
+  "uptime_in_seconds": "89911",
+  "connected_clients": "2",
+  "used_memory_human": "876.02K",
+  "maxmemory_human": "128.00M",
+  "evicted_keys": "0",
+  "rejected_connections": "0",
+  "instantaneous_ops_per_sec": "0"
+ }
+}

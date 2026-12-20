@@ -1,0 +1,71 @@
+{
+ "at": "2026-12-20 15:32:42",
+ "data": {
+  "task": {
+   "id": 6,
+   "userId": 3,
+   "submitNo": "d12b955a565e83ab",
+   "scriptId": 1,
+   "params": "{\"batch\": 64, \"epochs\": 400}",
+   "gpuNeed": 1,
+   "priority": 0,
+   "status": "RUNNING",
+   "attempt": 3,
+   "workerId": 2,
+   "cancelRequested": false,
+   "nextRunAt": null,
+   "createdAt": "2026-12-20T15:31:22.625",
+   "startedAt": "2026-12-20T15:32:32.626",
+   "finishedAt": null,
+   "userName": "alice",
+   "scriptName": "图像分类训练",
+   "workerName": "node-b",
+   "batchId": null
+  },
+  "attempts": [
+   {
+    "taskId": 6,
+    "attempt": 3,
+    "workerId": 2,
+    "workerName": "node-b",
+    "startedAt": "2026-12-20T15:32:32.629",
+    "endedAt": null,
+    "exitCode": null,
+    "logTail": null,
+    "failReason": null,
+    "advice": null,
+    "analyzedBy": null,
+    "metrics": null
+   },
+   {
+    "taskId": 6,
+    "attempt": 2,
+    "workerId": 1,
+    "workerName": "node-a",
+    "startedAt": "2026-12-20T15:31:56.46",
+    "endedAt": "2026-12-20T15:32:31.309",
+    "exitCode": null,
+    "logTail": null,
+    "failReason": "WORKER_LOST",
+    "advice": "执行机失去联系，平台收回了任务",
+    "analyzedBy": "SYSTEM",
+    "metrics": null
+   },
+   {
+    "taskId": 6,
+    "attempt": 1,
+    "workerId": 2,
+    "workerName": "node-b",
+    "startedAt": "2026-12-20T15:31:24.22",
+    "endedAt": "2026-12-20T15:31:56.287",
+    "exitCode": null,
+    "logTail": null,
+    "failReason": "WORKER_LOST",
+    "advice": "执行机失去联系，平台收回了任务",
+    "analyzedBy": "SYSTEM",
+    "metrics": null
+   }
+  ],
+  "liveLog": null
+ }
+}

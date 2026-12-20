@@ -1,0 +1,43 @@
+{
+ "at": "2026-12-20 15:40:27",
+ "data": {
+  "task": {
+   "id": 6,
+   "userId": 5,
+   "submitNo": "batch-1-0",
+   "scriptId": 1,
+   "params": "{\"batch\": 64, \"epochs\": 5}",
+   "gpuNeed": 1,
+   "priority": 0,
+   "status": "SUCCESS",
+   "attempt": 1,
+   "workerId": 1,
+   "cancelRequested": false,
+   "nextRunAt": null,
+   "createdAt": "2026-12-20T15:39:46.587",
+   "startedAt": "2026-12-20T15:39:48.128",
+   "finishedAt": "2026-12-20T15:39:58.276",
+   "userName": "carol",
+   "scriptName": "图像分类训练",
+   "workerName": "node-a",
+   "batchId": 1
+  },
+  "attempts": [
+   {
+    "taskId": 6,
+    "attempt": 1,
+    "workerId": 1,
+    "workerName": "node-a",
+    "startedAt": "2026-12-20T15:39:48.133",
+    "endedAt": "2026-12-20T15:39:58.279",
+    "exitCode": 0,
+    "logTail": "读取数据 /tmp/gpu-platform/data/images.txt，batch 64，PyTorch 2.5.1+cu121\nepoch 1/5 loss 2.3335\nepoch 2/5 loss 2.2947\nepoch 3/5 loss 2.2917\nepoch 4/5 loss 2.2963\nepoch 5/5 loss 2.3287\n训练完成\n",
+    "failReason": null,
+    "advice": null,
+    "analyzedBy": null,
+    "metrics": null
+   }
+  ],
+  "liveLog": null
+ }
+}

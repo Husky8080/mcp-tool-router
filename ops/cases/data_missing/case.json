@@ -1,0 +1,5 @@
+{
+ "alert": "成员反馈：文本模型微调今天全部失败，比如任务 5 和 6，没有人改过参数。",
+ "cause": "DATA_MISSING",
+ "target": "corpus.txt"
+}

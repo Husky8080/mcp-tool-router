@@ -1,0 +1,9 @@
+{
+ "at": "2026-12-20 15:44:32",
+ "data": {
+  "name": "task-7-1",
+  "bytes": 1371,
+  "modified": "2026-12-20 15:44:18",
+  "text": "读取数据 /tmp/gpu-platform/data/corpus.txt，batch 64，PyTorch 2.5.1+cu121\nepoch 1/400 loss 2.3335\nepoch 2/400 loss 2.2947\nepoch 3/400 loss 2.2917\nepoch 4/400 loss 2.2963\nepoch 5/400 loss 2.3287\nepoch 6/400 loss 2.3277\nepoch 7/400 loss 2.3604\nepoch 8/400 loss 2.3360\nepoch 9/400 loss 2.3075\nepoch 10/400 loss 2.3283\nepoch 11/400 loss 2.2897\nepoch 12/400 loss 2.3254\nepoch 13/400 loss 2.2907\nepoch 14/400 loss 2.2748\nepoch 15/400 loss 2.3100\nepoch 16/400 loss 2.3301\nepoch 17/400 loss 2.2933\nepoch 18/400 loss 2.3454\nepoch 19/400 loss 2.3119\nepoch 20/400 loss 2.3075\nepoch 21/400 loss 2.3480\nepoch 22/400 loss 2.3091\nepoch 23/400 loss 2.3595\nepoch 24/400 loss 2.2975\nepoch 25/400 loss 2.3085\nepoch 26/400 loss 2.2910\nepoch 27/400 loss 2.3319\nepoch 28/400 loss 2.3132\nepoch 29/400 loss 2.3364\nepoch 30/400 loss 2.3013\nepoch 31/400 loss 2.3398\nepoch 32/400 loss 2.3360\nepoch 33/400 loss 2.2795\nepoch 34/400 loss 2.3162\nepoch 35/400 loss 2.3375\nepoch 36/400 loss 2.3462\nepoch 37/400 loss 2.3222\nepoch 38/400 loss 2.3234\nepoch 39/400 loss 2.3047\nepoch 40/400 loss 2.3503\nepoch 41/400 loss 2.3014\nepoch 42/400 loss 2.3459\nepoch 43/400 loss 2.3245\nepoch 44/400 loss 2.3280\nepoch 45/400 loss 2.3122\nepoch 46/400 loss 2.3422\nepoch 47/400 loss 2.3131\nepoch 48/400 loss 2.3179\nepoch 49/400 loss 2.3094\nepoch 50/400 loss 2.3330\nepoch 51/400 loss 2.3335\nepoch 52/400 loss 2.2975\n"
+ }
+}

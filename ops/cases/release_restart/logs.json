@@ -1,0 +1,70 @@
+{
+ "at": "2026-12-20 15:44:32",
+ "data": [
+  {
+   "name": "platform-8270",
+   "bytes": 20321,
+   "modified": "2026-12-20 15:44:17"
+  },
+  {
+   "name": "platform-8271",
+   "bytes": 18462,
+   "modified": "2026-12-20 15:44:22"
+  },
+  {
+   "name": "worker-node-a",
+   "bytes": 2096,
+   "modified": "2026-12-20 15:44:20"
+  },
+  {
+   "name": "worker-node-b",
+   "bytes": 1948,
+   "modified": "2026-12-20 15:44:19"
+  },
+  {
+   "name": "task-2-1",
+   "bytes": 159,
+   "modified": "2026-12-20 15:42:44"
+  },
+  {
+   "name": "task-1-1",
+   "bytes": 159,
+   "modified": "2026-12-20 15:42:44"
+  },
+  {
+   "name": "task-4-1",
+   "bytes": 159,
+   "modified": "2026-12-20 15:42:55"
+  },
+  {
+   "name": "task-3-1",
+   "bytes": 159,
+   "modified": "2026-12-20 15:42:55"
+  },
+  {
+   "name": "task-5-1",
+   "bytes": 79,
+   "modified": "2026-12-20 15:43:01"
+  },
+  {
+   "name": "task-6-1",
+   "bytes": 1346,
+   "modified": "2026-12-20 15:44:17"
+  },
+  {
+   "name": "task-7-1",
+   "bytes": 1371,
+   "modified": "2026-12-20 15:44:18"
+  },
+  {
+   "name": "task-6-2",
+   "bytes": 321,
+   "modified": "2026-12-20 15:44:32"
+  },
+  {
+   "name": "task-7-2",
+   "bytes": 296,
+   "modified": "2026-12-20 15:44:32"
+  }
+ ]
+}

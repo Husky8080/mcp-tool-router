@@ -1,0 +1,29 @@
+{
+ "at": "2026-12-20 15:55:40",
+ "data": [
+  {
+   "id": 1,
+   "name": "图像分类训练",
+   "description": "",
+   "command": "[\"/tmp/gpu-platform/env/python\", \"/root/autodl-tmp/jobprep/mcp-tool-router/run/lab-ops2/lab_train.py\", \"--data\", \"/tmp/gpu-platform/data/images.txt\", \"--epochs\", \"{epochs}\", \"--batch\", \"{batch}\"]",
+   "params": "{\"batch\": {\"max\": 65536, \"min\": 1, \"type\": \"int\", \"default\": 64}, \"epochs\": {\"max\": 500, \"min\": 1, \"type\": \"int\", \"default\": 3}}",
+   "metrics": "{}"
+  },
+  {
+   "id": 2,
+   "name": "文本模型微调",
+   "description": "",
+   "command": "[\"/tmp/gpu-platform/env/python\", \"/root/autodl-tmp/jobprep/mcp-tool-router/run/lab-ops2/lab_train.py\", \"--data\", \"/tmp/gpu-platform/data/corpus.txt\", \"--epochs\", \"{epochs}\", \"--batch\", \"{batch}\"]",
+   "params": "{\"batch\": {\"max\": 65536, \"min\": 1, \"type\": \"int\", \"default\": 64}, \"epochs\": {\"max\": 500, \"min\": 1, \"type\": \"int\", \"default\": 3}}",
+   "metrics": "{}"
+  },
+  {
+   "id": 3,
+   "name": "超分模型评测",
+   "description": "",
+   "command": "[\"/tmp/gpu-platform/env/python\", \"/root/autodl-tmp/jobprep/mcp-tool-router/run/lab-ops2/lab_eval.py\", \"--data\", \"/tmp/gpu-platform/data/reference.txt\", \"--epochs\", \"{epochs}\", \"--batch\", \"{batch}\"]",
+   "params": "{\"batch\": {\"max\": 65536, \"min\": 1, \"type\": \"int\", \"default\": 64}, \"epochs\": {\"max\": 500, \"min\": 1, \"type\": \"int\", \"default\": 3}}",
+   "metrics": "{}"
+  }
+ ]
+}

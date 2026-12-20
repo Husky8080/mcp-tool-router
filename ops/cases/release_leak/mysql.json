@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-20 15:42:17",
+ "data": {
+  "transactions": [],
+  "lock_waits": [],
+  "status": [
+   {
+    "Variable_name": "Threads_connected",
+    "Value": "41"
+   },
+   {
+    "Variable_name": "Threads_running",
+    "Value": "2"
+   },
+   {
+    "Variable_name": "Uptime",
+    "Value": "89160"
+   }
+  ]
+ }
+}
