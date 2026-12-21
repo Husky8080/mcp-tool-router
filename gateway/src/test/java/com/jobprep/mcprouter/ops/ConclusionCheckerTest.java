@@ -120,10 +120,22 @@ class ConclusionCheckerTest {
         assertThat(Evidence.numbered("41│x\n40│y")).isFalse();
         all.record(inv, "code", "read_code", "{}", Status.COMPLETE, null, text, "notice/Notifier.java");
         ConclusionChecker.Result r = check("confirmed", "E2:41", Map.of("cite", "E2:41", "code", "Notifier.java:41"));
-        assertThat(r.problems()).isEmpty();
+        assertThat(r.problems()).singleElement().asString().contains("没有改过这个文件");
         assertThat(((Map<String, Object>) r.report().get("location")).get("quote")).isEqualTo("notice/Notifier.java:41         send();");
         assertThat(check("confirmed", "E2:2", HERE).problems()).anyMatch(p -> p.contains("没有第 2 行"));
         assertThat(check("confirmed", "E2:41", Map.of("cite", "E2:41", "code", "Other.java:41")).problems()).anyMatch(p -> p.contains("对不上"));
+    }
+
+    /** 一直没变的代码以前是正常的，不能说“已确认”是它的问题。评测里错得很肯定的 5 次，有 4 次是这样。 */
+    @Test
+    void unchangedCodeCannotBeConfirmed() {
+        all.record(inv, "code", "read_code", "{}", Status.COMPLETE, null, "40│  if (a) {\n41│- send();", "notice/Notifier.java");
+        record(inv, "code", "show_commit", Status.COMPLETE, null, "notice/Other.java:41 + x\nnotice/Notifier.java:41   没改的行\nnotice/MyNotifier.java:41 + x");
+        Map<String, Object> here = Map.of("cite", "E2:41", "code", "Notifier.java:41");
+        assertThat(check("confirmed", "E1:2", here).problems()).singleElement().asString().contains("没有改过这个文件");
+        assertThat(check("uncertain", "E1:2", here).problems()).isEmpty();
+        record(inv, "code", "show_commit", Status.COMPLETE, null, "notice/Notifier.java:39 - old");
+        assertThat(check("confirmed", "E1:2", here).problems()).isEmpty();
     }
 
     @Test

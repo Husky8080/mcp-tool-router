@@ -494,7 +494,7 @@ router:
 | 运行故障：错了还写“已确认” | 0 | 0 | 4 |
 | 运行故障：平均花费 | ¥0.017 | ¥0.030 | ¥0.016 |
 
-**结果**：能指到提交、文件和行号，花费比第一版少了一半左右；**正确率没有提高**，而且工具返回旧数据时，会很肯定地怪到没变过的旧代码上。能保证的是：报告里的引用都是原文，写操作必须有人批准。
+**结果**：能指到提交、文件和行号，花费比第一版少了一半左右；**正确率没有提高**，而且工具返回旧数据时，会很肯定地怪到没变过的旧代码上（评测之后加了一条规则来挡，还没有重新评测）。能保证的是：报告里的引用都是原文，写操作必须有人批准。
 
 设计、运行方法和局限见 [ops/README.md](ops/README.md)。
 
@@ -542,7 +542,7 @@ bash scripts/chaos_b2.sh <网关 jar> <pre|post>   # 上线演练：上游挂起
 
 网关的准入配置在 `router.guard.*`：`mode`（enforce / monitor / off）、`pin-file`、`threshold`、`wrap-results`、`llm-review`（需要检索服务以 `GUARD_REVIEW=1` 启动）。查看准入状态：`GET /admin/guard`；审批：`POST /admin/guard/approve?server=…&tool=…`（配置了 API Key 时与 /mcp 共用鉴权）。
 
-单测：`(cd gateway && mvn test)` 跑 Java 网关的 78 个测试（证据核对、人工审批、投毒扫描、准入与定义锁定、限流、熔断、服务器名纠正、结果包裹、调用方权限、指标、分级降级，以及上游挂起 / 崩溃、失败提示、检索服务暂停与恢复），`python -m pytest router-service/tests testbed/tests` 跑检索和评测计分的 24 个测试（用假向量模型，不需要 GPU）。每次 push 由 GitHub Actions 自动运行（`.github/workflows/ci.yml`）。排查部分另有 19 个测试（`python -m unittest discover -s ops/tests`，用假模型，要先构建网关），不在自动运行里。LiveMCPBench 原始数据的获取方式见 [data/README.md](data/README.md)。
+单测：`(cd gateway && mvn test)` 跑 Java 网关的 79 个测试（证据核对、人工审批、投毒扫描、准入与定义锁定、限流、熔断、服务器名纠正、结果包裹、调用方权限、指标、分级降级，以及上游挂起 / 崩溃、失败提示、检索服务暂停与恢复），`python -m pytest router-service/tests testbed/tests` 跑检索和评测计分的 24 个测试（用假向量模型，不需要 GPU）。每次 push 由 GitHub Actions 自动运行（`.github/workflows/ci.yml`）。排查部分另有 19 个测试（`python -m unittest discover -s ops/tests`，用假模型，要先构建网关），不在自动运行里。LiveMCPBench 原始数据的获取方式见 [data/README.md](data/README.md)。
 
 查询分解和选工具实验需要 DeepSeek API Key，写在仓库外的 `.env` 文件里（`DEEPSEEK_API_KEY=...`）。所有 LLM 调用都按请求内容缓存在本地，重跑不会重复计费。
 

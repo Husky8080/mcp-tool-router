@@ -67,7 +67,7 @@ public final class ConclusionChecker {
         report.put("claims", claims);
         report.put("ruled_out", resolveAll("ruled_out", args.get("ruled_out")));
         if (args.get("location") instanceof Map<?, ?> location) {
-            report.put("location", locate(location));
+            report.put("location", locate(location, confirmed));
         }
         else if (confirmed) {
             problems.add("写 confirmed 要有 location：指出问题出在哪一行证据");
@@ -80,7 +80,7 @@ public final class ConclusionChecker {
     }
 
     /** 代码类的位置还要和引用的那一行对得上，免得文件名和行号是编的。 */
-    private Map<String, Object> locate(Map<?, ?> location) {
+    private Map<String, Object> locate(Map<?, ?> location, boolean confirmed) {
         Map<String, Object> out = resolve("location", location);
         Matcher code = CODE.matcher(str(location.get("code")).trim());
         if (!str(location.get("code")).isBlank() && out.containsKey("quote")
@@ -88,7 +88,18 @@ public final class ConclusionChecker {
                         .matcher(str(out.get("quote"))).find())) {
             problems.add("location 的 code 在引用的那一行里对不上，请引用 show_commit 或 read_code 结果里的那一行，格式是 文件:行号");
         }
+        else if (confirmed && code.reset().find() && !changed(code.group(1))) {
+            problems.add("location 指到了 " + code.group(1) + "，但查到的提交里没有改过这个文件。一直没变的代码以前是正常的，"
+                    + "先查这次是什么变了：最近的提交、配置、机器、数据；确实只有它说得通，就写 uncertain，并说明为什么现在才出问题");
+        }
         return out;
+    }
+
+    /** 看过的证据里，有没有哪次提交改过这个文件。改动的行写成“文件:行号 +内容”或“文件:行号 -内容”。 */
+    private boolean changed(String file) {
+        Pattern line = Pattern.compile("(^|/)" + Pattern.quote(file) + ":\\d+ [+-]");
+        return inv.getEvidence().stream().filter(e -> e.status() != Status.FAILED && e.file() == null)
+                .flatMap(e -> e.lines(1, Integer.MAX_VALUE).stream()).anyMatch(l -> line.matcher(l).find());
     }
 
     private List<Map<String, Object>> resolveAll(String field, Object list) {
