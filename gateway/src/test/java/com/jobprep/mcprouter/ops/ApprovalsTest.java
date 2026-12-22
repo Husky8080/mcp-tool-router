@@ -32,7 +32,7 @@ class ApprovalsTest {
     }
 
     private Approvals open() {
-        return new Approvals(new OpsProperties(false, "unused", true, dir.resolve("a.jsonl").toString(), List.of("admin"), 0),
+        return new Approvals(new OpsProperties(false, "unused", true, dir.resolve("a.jsonl").toString(), List.of("admin"), 0, List.of("knowledge"), "unused"),
                 new ObjectMapper().registerModule(new JavaTimeModule()));
     }
 
@@ -124,6 +124,6 @@ class ApprovalsTest {
 
     @Test
     void cannotEnableWithoutAnApprover() {
-        assertThatThrownBy(() -> new OpsProperties(false, "x", true, "y", List.of(" "), 0)).hasMessageContaining("admin-keys");
+        assertThatThrownBy(() -> new OpsProperties(false, "x", true, "y", List.of(" "), 0, List.of(), "z")).hasMessageContaining("admin-keys");
     }
 }

@@ -98,7 +98,7 @@ public final class ConclusionChecker {
     /** 看过的证据里，有没有哪次提交改过这个文件。改动的行写成“文件:行号 +内容”或“文件:行号 -内容”。 */
     private boolean changed(String file) {
         Pattern line = Pattern.compile("(^|/)" + Pattern.quote(file) + ":\\d+ [+-]");
-        return inv.getEvidence().stream().filter(e -> e.status() != Status.FAILED && e.file() == null)
+        return inv.getEvidence().stream().filter(e -> e.status() != Status.FAILED && e.status() != Status.HINT && e.file() == null)
                 .flatMap(e -> e.lines(1, Integer.MAX_VALUE).stream()).anyMatch(l -> line.matcher(l).find());
     }
 
@@ -126,6 +126,10 @@ public final class ConclusionChecker {
             Evidence e = inv.find("E" + m.group(1)).orElse(null);
             if (e == null) {
                 problems.add(where + "：没有证据 E" + m.group(1));
+                continue;
+            }
+            if (e.status() == Status.HINT) {        // 上次的原因不一定是这次的：经验库只能帮着想到查什么
+                problems.add(where + "：" + e.id() + " 是经验库或文档里的线索，不是这次查到的，不能当依据；请引用这次查到的证据");
                 continue;
             }
             if (e.status() == Status.FAILED) {      // 可以引用“没取到”这件事，但它不能证明别的
@@ -166,7 +170,7 @@ public final class ConclusionChecker {
             Evidence e = all.get(i);
             boolean fixedLater = all.subList(i + 1, all.size()).stream()
                     .anyMatch(x -> x.status() == Status.COMPLETE && x.server().equals(e.server()) && x.tool().equals(e.tool()));
-            if (e.status() != Status.COMPLETE && !fixedLater) {
+            if (e.status() != Status.COMPLETE && e.status() != Status.HINT && !fixedLater) {
                 out.add(e);
             }
         }

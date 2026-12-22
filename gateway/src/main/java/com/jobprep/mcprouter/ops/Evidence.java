@@ -24,7 +24,9 @@ public record Evidence(String id, Instant at, String server, String tool, String
         /** 只拿到一部分：被截断、数据有缺口、数据不是最新的 */
         PARTIAL,
         /** 没拿到：超时、服务不在线、工具报错 */
-        FAILED
+        FAILED,
+        /** 线索：以前的排查记录或文档，不是这次查到的运行状态。可以据此决定查什么，不能当依据 */
+        HINT
     }
 
     /** 加在工具结果最前面，让 Agent 知道这份证据能不能信、能信多少。 */
@@ -33,6 +35,7 @@ public record Evidence(String id, Instant at, String server, String tool, String
             case COMPLETE -> "[证据 " + id + "｜完整]";
             case PARTIAL -> "[证据 " + id + "｜不完整：" + note + "。没看到的内容不等于没有发生]";
             case FAILED -> "[证据 " + id + "｜没有取到：" + note + "。不能据此推断系统状态]";
+            case HINT -> "[证据 " + id + "｜线索：以前的记录或文档，不是这次查到的。可以据此决定查什么，结论不能引用它]";
         };
     }
 

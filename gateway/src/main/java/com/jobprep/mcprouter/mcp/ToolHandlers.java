@@ -18,6 +18,7 @@ import com.jobprep.mcprouter.ops.Approvals;
 import com.jobprep.mcprouter.ops.ConclusionChecker;
 import com.jobprep.mcprouter.ops.Evidence;
 import com.jobprep.mcprouter.ops.Investigations;
+import com.jobprep.mcprouter.ops.JsonView;
 import com.jobprep.mcprouter.ops.OpsProperties;
 import com.jobprep.mcprouter.policy.AccessPolicy;
 import com.jobprep.mcprouter.policy.TokenBucketRateLimiter;
@@ -155,7 +156,8 @@ public class ToolHandlers {
                 "ruled_out", Map.of("type", "array", "maxItems", 2, "items", ruledOut, "description", "说得通、但已经排除的其他解释，最多 2 条"),
                 "fix", text("怎么改，具体到改哪里"),
                 "verify", text("改完之后做什么、看到什么，就说明修好了")));
-        Map<String, Object> schema = object(fields, "symptom", "verdict", "root_cause", "impact", "claims", "fix", "verify");
+        // location 必填：以前不填时，写了“已确认”却漏掉位置被退回的最多（174 次评测里 24 次）
+        Map<String, Object> schema = object(fields, "symptom", "verdict", "root_cause", "location", "impact", "claims", "fix", "verify");
         return McpSchema.Tool.builder("submit_conclusion", schema)
                 .description("排查结束时提交结论。网关核对引用的证据和行号是否存在，再补上原文生成报告；不通过会说明原因，改好后重新提交。").build();
     }
@@ -177,6 +179,9 @@ public class ToolHandlers {
         List<String> problems = checked.problems();
         if (problems.isEmpty()) {
             investigations.conclude(inv, checked.report());
+        }
+        else {
+            investigations.rejected(inv, problems);
         }
         metrics.inc(problems.isEmpty() ? "conclusion.accepted" : "conclusion.rejected");
         McpSchema.CallToolResult r = problems.isEmpty()
@@ -204,7 +209,7 @@ public class ToolHandlers {
      * 工具自己说明数据不全时（结果的 _meta.partial），或者网关截断了结果时，返回原因；完整时返回 null。
      * 只认固定的几种代码，不照抄上游写的文字：证据标签在“不可信”标签外面，照抄等于给了上游一条写指令的通道。
      */
-    private String partialReason(McpSchema.CallToolResult r) {
+    private String partialReason(McpSchema.CallToolResult r, McpSchema.CallToolResult shown) {
         Object code = r.meta() == null ? null : r.meta().get("partial");
         String declared = code == null ? null : switch (code.toString()) {
             case "stale" -> "数据不是最新的";
@@ -212,9 +217,44 @@ public class ToolHandlers {
             case "truncated" -> "工具只返回了一部分";
             default -> "工具说明数据不全";
         };
-        int total = textOf(r).length();
+        int total = textOf(shown).length();
         String cut = total > props.resultMaxChars() ? "结果共 " + total + " 字符，只显示前 " + props.resultMaxChars() + " 字符" : null;
         return declared == null ? cut : cut == null ? declared.toString() : declared + "；" + cut;
+    }
+
+    /** 开启证据功能时，JSON 结果展开成一行一行的文字（见 JsonView），结论才能指到具体哪一项。不是 JSON 就原样返回。 */
+    private McpSchema.CallToolResult expandJson(McpSchema.CallToolResult r) {
+        if (!investigations.enabled() || r.content() == null) {
+            return r;
+        }
+        boolean changed = false;
+        McpSchema.CallToolResult.Builder b = McpSchema.CallToolResult.builder().isError(r.isError());
+        for (McpSchema.Content c : r.content()) {
+            String lines = c instanceof McpSchema.TextContent tc ? JsonView.render(tc.text()) : null;
+            if (lines != null) {
+                b.addTextContent(lines);
+                changed = true;
+            }
+            else {
+                b.addContent(c);
+            }
+        }
+        if (r.structuredContent() != null) {
+            b.structuredContent(r.structuredContent());
+        }
+        return changed ? b.build() : r;
+    }
+
+    /** 展开过的 JSON 结果里，要做注入扫描的文字：字段名和字符串值（见 {@link JsonView#strings}）。 */
+    private static String jsonStrings(McpSchema.CallToolResult r) {
+        StringBuilder all = new StringBuilder();
+        for (McpSchema.Content c : r.content()) {
+            if (c instanceof McpSchema.TextContent tc && tc.text() != null) {
+                String strings = JsonView.strings(tc.text());
+                all.append(strings == null ? tc.text() : strings).append('\n');
+            }
+        }
+        return all.toString();
     }
 
     /** 工具返回的是一个源文件、并且每行已经带着文件里的行号时，返回文件名。这时不再重复编号，结论里引用的就是真正的行号。 */
@@ -405,12 +445,14 @@ public class ToolHandlers {
             if (approvalId != null) {
                 approvals.finish(approvalId, toolError ? Approvals.State.FAILED : Approvals.State.DONE, textOf(r));
             }
-            String partial = partialReason(r);
+            McpSchema.CallToolResult shown = expandJson(r);
+            String partial = partialReason(r, shown);
             String file = fileOf(r);
             McpSchema.CallToolResult out = withEvidence(ex, server, tool, toolArgs,
-                    toolError ? Evidence.Status.FAILED : partial == null ? Evidence.Status.COMPLETE : Evidence.Status.PARTIAL,
+                    toolError ? Evidence.Status.FAILED : ops.hintServers().contains(server) ? Evidence.Status.HINT
+                            : partial == null ? Evidence.Status.COMPLETE : Evidence.Status.PARTIAL,
                     toolError ? "工具返回错误" : partial, file,
-                    withNote(note, markUntrusted(server, tool, truncate(r), file == null)));
+                    withNote(note, markUntrusted(server, tool, truncate(shown), file == null, shown == r ? null : jsonStrings(r))));
             if (!Boolean.TRUE.equals(r.isError()) && props.search().relatedOnCall() > 0) {
                 out = withRelated(principal, server, tool, def.get(), out);
             }
@@ -620,8 +662,9 @@ public class ToolHandlers {
      * 把上游结果包进 untrusted 标签，并扫描结果里有没有写给模型的指令（间接提示注入）。
      * 命中时不拦截结果（结果可能就是用户要的网页内容），只在前面加一行提示，并记指标和审计。
      * 开启证据功能时给每行加行号，供结论引用；先扫描再加，行号不影响扫描规则。
+     * @param toScan 扫描这段文字而不是 r 的内容（r 是展开过的 JSON 时用）；null 表示扫描 r
      */
-    private McpSchema.CallToolResult markUntrusted(String server, String tool, McpSchema.CallToolResult r, boolean addNumbers) {
+    private McpSchema.CallToolResult markUntrusted(String server, String tool, McpSchema.CallToolResult r, boolean addNumbers, String toScan) {
         boolean wrap = !guard.off() && guard.wrapResults();
         boolean number = investigations.enabled() && addNumbers;
         if (!wrap && !number) {
@@ -633,7 +676,7 @@ public class ToolHandlers {
                 all.append(tc.text()).append('\n');
             }
         }
-        ToolScanner.Result scan = guard.scanResult(all.toString());
+        ToolScanner.Result scan = guard.scanResult(toScan == null ? all.toString() : toScan);
         boolean flagged = wrap && scan.score() >= guard.threshold();
         if (flagged) {
             metrics.inc("call.result_injection_flagged");

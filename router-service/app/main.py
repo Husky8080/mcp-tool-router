@@ -56,6 +56,16 @@ class SearchReq(BaseModel):
     decompose: bool = False
 
 
+class RerankReq(BaseModel):
+    query: str
+    texts: list[str] = Field(..., max_length=64)
+
+
+class EmbedReq(BaseModel):
+    texts: list[str] = Field(..., max_length=256)
+    instruct: str | None = None       # 查询加说明，文档不加；排查经验库用，和工具检索的说明不同
+
+
 def _build() -> Retriever:
     device = os.environ.get("DEVICE", "cuda")
     emb = LocalEmbedder(os.environ["EMBED_MODEL"], device)
@@ -143,6 +153,23 @@ def search(req: SearchReq):
     r["latency_ms"] = round(ms, 1)
     r["indexed"] = len(retriever.tools)   # 刚重启时索引是空的；网关据此发现结果不全，改用关键词检索并重推索引
     return r
+
+
+@app.post("/v1/embed")
+def embed(req: EmbedReq):
+    """给别的检索（排查经验库、平台文档）复用同一个向量模型，免得每个进程各加载一份。返回归一化后的向量。"""
+    inner = getattr(retriever.embedder, "inner", retriever.embedder)     # 合批包装只管工具查询，这里直接用模型
+    kw = {"prompt": req.instruct} if req.instruct else {}
+    vecs = inner.m.encode(req.texts, batch_size=32, normalize_embeddings=True, convert_to_numpy=True, **kw)
+    return {"vectors": [[round(float(x), 6) for x in v] for v in vecs]}
+
+
+@app.post("/v1/rerank")
+def rerank(req: RerankReq):
+    """给排查经验库复用重排模型（交叉编码器）：返回每段文字和查询的相关分数，越大越相关。没配重排模型时返回 503。"""
+    if retriever.reranker is None:
+        raise HTTPException(503, "reranker disabled (set RERANK_MODEL)")
+    return {"scores": [round(float(x), 6) for x in retriever.reranker.score(req.query, req.texts)]}
 
 
 @app.post("/v1/guard/review")

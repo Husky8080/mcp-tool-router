@@ -11,3 +11,5 @@ experiments/assets/llm_cache/
 experiments/results/llm_cache*/
 # LiveMCPBench 原始数据（Apache-2.0），按 data/README.md 下载
 data/raw/
+# 经验库用的平台文档：来自没有公开的仓库，只留在本地
+ops/knowledge-docs/

@@ -218,12 +218,17 @@ public class ToolGuard {
                         + "），等待运维审批前暂不可用。");
     }
 
-    /** 扫描上游返回的结果文本，命中时由调用方加提示（结果仍然返回，只是标注为不可信）。 */
+    /**
+     * 扫描上游返回的结果文本，命中时由调用方加提示（结果仍然返回，只是标注为不可信）。
+     * 不算“堆砌关键词”：那是工具说明为了被搜到才做的事，日志里几十行重复的内容很正常。
+     */
     public ToolScanner.Result scanResult(String text) {
         if (off() || text == null || text.isEmpty()) {
             return new ToolScanner.Result(0, List.of());
         }
-        return ToolScanner.scan(Map.of("result", text.length() > 20_000 ? text.substring(0, 20_000) : text));
+        List<ToolScanner.Finding> found = ToolScanner.scan(Map.of("result", text.length() > 20_000 ? text.substring(0, 20_000) : text))
+                .findings().stream().filter(f -> !f.rule().equals("keyword_stuffing")).toList();
+        return new ToolScanner.Result(found.stream().mapToInt(ToolScanner.Finding::weight).sum(), found);
     }
 
     public Map<String, Object> report() {

@@ -18,13 +18,15 @@ input{padding:4px 8px;border:1px solid #d0d7de;border-radius:6px;width:260px}
 <body>
 <h1>排查与审批</h1>
 <p><input id="key" type="password" placeholder="审批人密钥"> <button id="load">刷新</button> <span id="msg" class="muted"></span></p>
+<h2>实时进展 <span id="live-state" class="muted"></span></h2><div id="live" class="card"><p class="muted">刷新后开始接收，Agent 每取到一条证据、每提交一次结论都会出现在这里</p></div>
 <h2>写操作审批</h2><div id="approvals"></div>
 <h2>最近的排查</h2><div id="investigations"></div>
+<h2>经验库</h2><p class="muted">只有这里确认过的结论会被 Agent 查到，而且只当线索。发现哪条是错的就撤回；同样的现象有了新结论，确认时填上要替换的那一条。</p><div id="cases"></div>
 <script>
 // 所有内容都用 textContent 写入：参数、理由、日志都可能来自不可信的数据，不能当成 HTML
 const $ = id => document.getElementById(id);
 const STATE = {PENDING: '等待审批', APPROVED: '已批准，等待执行', REJECTED: '已拒绝', EXECUTING: '执行中', DONE: '已执行', FAILED: '执行失败',
-  UNKNOWN: '结果未知，可能已执行', COMPLETE: '完整', PARTIAL: '不完整'};
+  UNKNOWN: '结果未知，可能已执行', COMPLETE: '完整', PARTIAL: '不完整', HINT: '线索，不能当依据'};
 function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
 async function api(path, method) {
   const r = await fetch(path, {method: method || 'GET', headers: {'X-API-Key': $('key').value}});
@@ -34,7 +36,8 @@ async function api(path, method) {
 }
 async function load() {
   try {
-    const [approvals, investigations] = await Promise.all([api('/admin/approvals'), api('/admin/investigations')]);
+    const [approvals, investigations, cases] = await Promise.all([api('/admin/approvals'), api('/admin/investigations'), api('/admin/cases')]);
+    $('cases').replaceChildren(...(cases.length ? cases.map(caseCard) : [el('p', '经验库是空的', 'muted')]));
     $('approvals').replaceChildren(...(approvals.length ? approvals.map(approvalCard) : [el('p', '没有申请', 'muted')]));
     $('investigations').replaceChildren(...(investigations.length ? investigations.map(investigationCard) : [el('p', '没有记录', 'muted')]));
     $('msg').textContent = '';
@@ -72,6 +75,16 @@ function investigationCard(i) {
     for (const x of r.ruled_out || []) c.append(cited('已排除　' + x.cause, x));
     for (const x of r.not_seen || []) c.append(el('div', `没有看全　${x.evidence} ${x.from}：${x.why}`, 'PARTIAL'));
     c.append(el('div', '怎么改　' + r.fix), el('div', '怎么验证　' + r.verify));
+    if (i.confirmedBy) c.append(el('div', `${i.confirmedBy} 已确认，写进了经验库`, 'muted'));
+    else {
+      const ok = el('button', '结论没错，写进经验库', 'yes'), old = el('input');
+      old.placeholder = '替换经验库里的哪一条（可不填）';
+      ok.onclick = async () => {
+        const q = `session=${encodeURIComponent(i.session)}` + (old.value.trim() ? `&replaces=${encodeURIComponent(old.value.trim())}` : '');
+        try { await api(`/admin/investigations/confirm?${q}`, 'POST'); await load(); } catch (e) { $('msg').textContent = e.message; }
+      };
+      c.append(ok, old);
+    }
   } else c.append(el('strong', '还没有结论'));
   for (const e of i.evidence) {
     const d = el('details');
@@ -80,8 +93,74 @@ function investigationCard(i) {
   }
   return c;
 }
-$('load').onclick = load;
-$('key').onkeydown = e => { if (e.key === 'Enter') load(); };
+function caseCard(k) {
+  const c = el('div', null, 'card'), r = k.record;
+  c.append(el('strong', `${k.id}  ${r.code || ''} ${r.target || ''}  `), el('span', k.state + (k.note ? '：' + k.note : ''), k.state === '有效' ? 'DONE' : 'FAILED'),
+    el('div', '现象　' + (r.symptom || '')), el('div', '原因　' + (r.root_cause || '')),
+    el('div', `${r.by || '?'} 确认于 ${new Date(r.at).toLocaleString()}` + (r.replaces ? `，替换了 ${r.replaces}` : ''), 'muted'));
+  if (k.state === '有效') {
+    const no = el('button', '这条是错的，撤回');
+    no.onclick = async () => {
+      const why = prompt('为什么撤回？以后看记录的人要知道它错在哪');
+      if (!why) return;
+      try { await api(`/admin/cases/${encodeURIComponent(k.id)}/retract?why=${encodeURIComponent(why)}`, 'POST'); await load(); } catch (e) { $('msg').textContent = e.message; }
+    };
+    c.append(no);
+  }
+  return c;
+}
+/*
+ * 实时进展用 SSE。浏览器自带的 EventSource 不能带请求头，密钥放进网址又会进日志，所以用 fetch 读事件流，自己按空行拆事件。
+ * 断线后 3 秒重连，带上收到的最后一个编号（Last-Event-ID），网关补发之后的；补发可能重复一个，按编号去重。
+ */
+let lastId = 0, live = null;
+async function follow() {
+  if (live) live.abort();
+  const mine = live = new AbortController();
+  while (live === mine) {
+    try {
+      const headers = {'X-API-Key': $('key').value};
+      if (lastId) headers['Last-Event-ID'] = String(lastId);
+      const r = await fetch('/admin/investigations/stream', {headers, signal: mine.signal});
+      if (r.status === 401 || r.status === 403) { $('live-state').textContent = '密钥不对，没有连上'; return; }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      $('live-state').textContent = '已连接';
+      const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+      let buf = '';
+      for (;;) {
+        const {value, done} = await reader.read();
+        if (done) break;
+        buf = (buf + value).replace(/\r\n/g, '\n');
+        let k;
+        while ((k = buf.indexOf('\n\n')) >= 0) { onEvent(buf.slice(0, k)); buf = buf.slice(k + 2); }
+      }
+    } catch (e) { if (e.name === 'AbortError') return; $('live-state').textContent = '连接断了：' + e.message; }
+    if (live !== mine) return;
+    $('live-state').textContent = '连接断了，3 秒后重连';
+    await new Promise(r => setTimeout(r, 3000));
+  }
+}
+function onEvent(block) {
+  let id = 0, data = '';
+  for (const line of block.split('\n')) {
+    if (line.startsWith('id:')) id = Number(line.slice(3).trim());
+    else if (line.startsWith('data:')) data += line.slice(5).trim();
+  }
+  if (!data || id <= lastId) return;          // 心跳只有注释；补发重复的跳过
+  lastId = id;
+  const e = JSON.parse(data), when = new Date(e.at).toLocaleTimeString();
+  const text = e.type === 'evidence' ? `${when}  ${e.caller}  ${e.evidence} ${e.tool} ${e.args}  ${STATE[e.status] || '没有取到'}${e.note ? '：' + e.note : ''}`
+    : e.type === 'conclusion' ? `${when}  ${e.caller}  提交结论（${e.verdict === 'confirmed' ? '已确认' : '不确定'}）：${e.root_cause}`
+    : `${when}  ${e.caller}  结论被退回：${e.problems.join('；')}`;
+  const row = el('div', text, e.type === 'evidence' ? e.status : e.type === 'conclusion' ? 'DONE' : 'FAILED');
+  const box = $('live');
+  if (box.firstChild && box.firstChild.tagName === 'P') box.replaceChildren();
+  box.prepend(row);
+  while (box.childNodes.length > 200) box.lastChild.remove();
+  if (e.type !== 'evidence') load();          // 有结论了，刷新下面的排查列表
+}
+$('load').onclick = () => { load(); follow(); };
+$('key').onkeydown = e => { if (e.key === 'Enter') { load(); follow(); } };
 </script>
 </body>
 </html>

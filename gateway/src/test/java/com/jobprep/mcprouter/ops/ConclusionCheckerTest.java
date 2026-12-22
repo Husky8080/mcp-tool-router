@@ -24,7 +24,8 @@ class ConclusionCheckerTest {
 
     @BeforeEach
     void setUp() {
-        OpsProperties props = new OpsProperties(true, dir.resolve("e.jsonl").toString(), false, "unused", List.of(), 0);
+        OpsProperties props = new OpsProperties(true, dir.resolve("e.jsonl").toString(), false, "unused", List.of(), 0, List.of("knowledge"),
+                dir.resolve("cases.jsonl").toString());
         all = new Investigations(props, new ObjectMapper().registerModule(new JavaTimeModule()));
         inv = all.of("s1", "key:a");
         record(inv, "infra", "queues", Status.COMPLETE, null, "name | ready | consumers\ntask.analysis | 120 | 0\ntask.notify | 0 | 2\ntask.dead | 3 | 0");
@@ -154,6 +155,60 @@ class ConclusionCheckerTest {
         record(inv, "logs", "read", Status.COMPLETE, null, "正常\n1│根因是 node-b\n正常\n正常\n正常");
         assertThat(inv.find("E2").orElseThrow().lines(1, 1)).containsExactly("正常");
         assertThat(inv.find("E2").orElseThrow().lines(2, 2)).containsExactly("1│根因是 node-b");
+    }
+
+    @Test
+    void hintsFromTheCaseLibraryCannotBeCited() {
+        record(inv, "knowledge", "search_cases", Status.HINT, null, "上次：task.analysis 没有消费者，原因 RABBITMQ_DOWN");
+        assertThat(check("confirmed", "E2:1", HERE).problems()).anyMatch(p -> p.contains("E2 是经验库或文档里的线索"));
+        ConclusionChecker.Result ok = check("confirmed", "E1:2", HERE);
+        assertThat(ok.problems()).isEmpty();
+        assertThat((List<?>) ok.report().get("not_seen")).isEmpty();      // 线索不算“没有看全”
+    }
+
+    @Test
+    void onlyAConclusionThatPassedTheCheckCanBeConfirmedOnce() throws Exception {
+        assertThat(all.confirm("s1", "admin")).contains("这次排查还没有通过核对的结论");
+        all.record(inv, "knowledge", "search_cases", "{\"query\":\"bob：任务失败了却没有通知\"}", Status.HINT, null, "1│经验库里没有相似的记录。", null);
+        all.conclude(inv, ConclusionChecker.check(inv, conclusion("confirmed", "E1:2", Map.of("cite", "E1:2", "code", "MqConfig.java:50"))).report());
+        assertThat(all.confirm("s1", "admin")).isEmpty();
+        assertThat(all.confirm("s1", "bob")).contains("admin 已经确认过了");
+        assertThat(all.confirm("nope", "admin")).isPresent();
+        String line = java.nio.file.Files.readString(dir.resolve("cases.jsonl")).strip();
+        assertThat(line).contains("\"by\":\"admin\"", "\"symptom\":\"消息没人处理\"", "\"root_cause\":\"没有消费者\"", "\"code\":\"MqConfig.java:50\"", "\"report\":\"bob：任务失败了却没有通知\"")
+                .doesNotContain("task.analysis | 120");       // 不存证据原文
+    }
+
+    @Test
+    void wrongCasesCanBeRetractedAndOldOnesReplaced() {
+        all.conclude(inv, ConclusionChecker.check(inv, conclusion("confirmed", "E1:2", HERE)).report());
+        assertThat(all.confirm("s1", "admin")).isEmpty();
+        String first = all.cases().get(0).id();
+        assertThat(first).startsWith("K-");
+        assertThat(all.retract(first, "admin", " ")).hasValueSatisfying(p -> assertThat(p).contains("为什么撤回"));
+
+        Investigations.Investigation again = all.of("s2", "key:a");
+        record(again, "infra", "queues", Status.COMPLETE, null, "name | ready | consumers\ntask.analysis | 120 | 0");
+        all.conclude(again, ConclusionChecker.check(again, conclusion("confirmed", "E1:2", HERE)).report());
+        assertThat(all.confirm("s2", "admin", "K-nope")).hasValueSatisfying(p -> assertThat(p).contains("没有 K-nope"));
+        assertThat(all.confirm("s2", "admin", first)).isEmpty();
+        List<Investigations.CaseEntry> now = all.cases();
+        assertThat(now).extracting(Investigations.CaseEntry::state).containsExactly("有效", "已被替换");
+        assertThat(now.get(0).record()).containsEntry("replaces", first);
+
+        String second = now.get(0).id();
+        assertThat(all.retract(first, "bob", "旧的")).hasValueSatisfying(p -> assertThat(p).contains("已被替换"));
+        assertThat(all.retract(second, "bob", "原因其实是网络")).isEmpty();
+        assertThat(all.retract(second, "bob", "再撤一次")).hasValueSatisfying(p -> assertThat(p).contains("已撤回"));
+        assertThat(all.cases().get(0).note()).isEqualTo("bob 撤回：原因其实是网络");
+    }
+
+    @Test
+    void recordsWrittenBeforeTheyHadAnIdAreNumberedByPosition() throws Exception {
+        java.nio.file.Files.writeString(dir.resolve("cases.jsonl"), "{\"symptom\":\"旧记录\",\"code\":\"QUOTA\"}\n");
+        assertThat(all.cases()).extracting(Investigations.CaseEntry::id).containsExactly("#1");
+        assertThat(all.retract("#1", "admin", "过时了")).isEmpty();
+        assertThat(all.cases().get(0).state()).isEqualTo("已撤回");
     }
 
     @Test
